@@ -16,7 +16,7 @@
     .preview-panel {
       position: relative;
       overflow: hidden;
-      padding-bottom: 22%;
+      padding-bottom: 38%;
       background: #fbd9bc url('assets/app/section-bg.webp') center top / 100% 2px repeat-y;
     }
     .carousel {
@@ -58,7 +58,7 @@
       list-style: none;
       will-change: transform;
     }
-    .carousel__card { flex: 0 0 auto; width: min(54vw, 567px); aspect-ratio: 2 / 3; }
+    .carousel__card { flex: 0 0 auto; width: min(64.8vw, 680px); aspect-ratio: 2 / 3; }
     .carousel__face {
       position: relative;
       display: block;
@@ -115,13 +115,14 @@
       position: absolute;
       z-index: 4;
       left: 50%;
-      bottom: 16px;
-      width: min(24%, 220px);
-      height: 5px;
+      bottom: 18px;
+      width: min(32%, 300px);
+      height: 10px;
       overflow: hidden;
       border-radius: 999px;
-      background: rgba(136, 69, 12, .25);
-      box-shadow: 0 1px 4px rgba(87, 40, 8, .14);
+      border: 1px solid rgba(255, 241, 217, .9);
+      background: #804414;
+      box-shadow: 0 3px 10px rgba(87, 40, 8, .36), 0 0 0 3px rgba(255, 250, 238, .22);
       transform: translateX(-50%);
       pointer-events: none;
     }
@@ -130,8 +131,9 @@
       width: 100%;
       height: 100%;
       border-radius: inherit;
-      background: linear-gradient(90deg, #ad5b0b, #e19a26);
-      transform: scaleX(0);
+      background: linear-gradient(90deg, #ffe19a, #ffb12c 65%, #f1870c);
+      opacity: 0;
+      transform: scaleX(.04);
       transform-origin: left center;
     }
     .app-section {
@@ -242,17 +244,17 @@
       .app-phone__screen img, .app-phone__annotation, .app-section__dots button::before { transition: none; }
     }
     @media (max-width: 600px) {
-      .preview-panel { padding-bottom: 34%; }
+      .preview-panel { padding-bottom: 60%; }
       .carousel { top: 47.3vw; }
       .carousel__track { gap: 9px; }
-      .carousel__card { width: 59.4vw; }
+      .carousel__card { width: 71.28vw; }
       .carousel__face { padding: 3px; border-radius: 8px; }
       .carousel__card img { border-radius: 5px; }
       .carousel__name { inset: auto 3px 3px; padding: 18% 5px 6px; border-radius: 0 0 5px 5px; font-size: clamp(11px, 3.1vw, 17px); }
       .carousel__arrow { width: 32px; height: 32px; font-size: 26px; line-height: 26px; }
       .carousel__arrow--prev { left: 4px; }
       .carousel__arrow--next { right: 4px; }
-      .carousel__progress { bottom: 2px; width: 28%; height: 4px; }
+      .carousel__progress { bottom: 10px; width: 40%; height: 8px; }
       .app-section { min-height: 0; padding: 48px 17px 64px; }
       .app-section__heading img { aspect-ratio: 390 / 295; }
       .app-phone { width: min(79vw, 340px); min-width: 0; margin-top: 38px; padding: 6px; border-width: 5px; border-radius: 34px; }
@@ -376,10 +378,15 @@
       function schedule() {
         clearTimeout(timer);
         progressAnimation?.cancel();
-        progressFill.style.transform = 'scaleX(0)';
+        progressFill.style.opacity = reducedMotion.matches ? '1' : '0';
+        progressFill.style.transform = reducedMotion.matches ? 'scaleX(1)' : 'scaleX(.04)';
         if (visible && !document.hidden && !reducedMotion.matches && !moving) {
           progressAnimation = progressFill.animate(
-            [{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }],
+            [
+              { transform: 'scaleX(.04)', opacity: 0, offset: 0 },
+              { transform: 'scaleX(.04)', opacity: 1, offset: .12 },
+              { transform: 'scaleX(1)', opacity: 1, offset: 1 }
+            ],
             { duration: 3000, easing: 'linear', fill: 'forwards' }
           );
           timer = setTimeout(() => move(1), 3000);
@@ -399,7 +406,8 @@
         if (moving) return;
         clearTimeout(timer);
         progressAnimation?.cancel();
-        progressFill.style.transform = 'scaleX(0)';
+        progressFill.style.opacity = '0';
+        progressFill.style.transform = 'scaleX(.04)';
         moving = true;
         index += direction;
         preloadNearby();
