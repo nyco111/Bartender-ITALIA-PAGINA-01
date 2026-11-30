@@ -12,7 +12,8 @@
     html { background: #fce2ca; }
     body { margin: 0; min-width: 280px; }
     main { width: 100%; max-width: 1058px; margin: 0 auto; }
-    main > img, .preview-panel > img { display: block; width: 100%; height: auto; }
+    main > picture { display: block; }
+    main > img, main > picture > img, .preview-panel > img { display: block; width: 100%; height: auto; }
     .preview-panel {
       position: relative;
       overflow: hidden;
@@ -281,7 +282,10 @@
 <body>
   <main aria-label="Presentazione del Kit Completo Barman Rispettato">
     <img src="assets/01-hero.webp" alt="Barman Rispettato: 312 schede visive sui cocktail e app per consultarle rapidamente." width="1058" height="1487" fetchpriority="high">
-    <img src="assets/02-dores.webp" alt="Situazioni dietro al bancone in cui il kit può aiutarti, con una presentazione delle schede visive." width="1058" height="2726">
+    <picture>
+      <source type="image/avif" srcset="assets/02-dores.avif">
+      <img src="assets/02-dores.webp" alt="Situazioni dietro al bancone in cui il kit può aiutarti, con una presentazione delle schede visive." width="1058" height="2726">
+    </picture>
     <img src="assets/03-beneficios.webp" alt="Come consultare le schede e quali vantaggi offre il kit durante il servizio." width="1058" height="1734" loading="lazy">
     <img src="assets/04-volumi.webp" alt="I tredici volumi illustrati del kit, allineati in una colonna con esempi di cocktail e descrizioni accanto." width="1058" height="4850" loading="lazy">
     <section class="preview-panel" aria-label="Anteprima delle schede visive">
