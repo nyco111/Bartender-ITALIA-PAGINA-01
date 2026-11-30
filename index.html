@@ -225,10 +225,11 @@
       stroke-linejoin: round;
     }
     .app-section__caption {
-      min-height: 1.4em;
-      margin: 22px 0 7px;
+      max-width: 790px;
+      min-height: 4.2em;
+      margin: 22px auto 7px;
       color: #63380f;
-      font: 700 clamp(16px, 2.2vw, 22px)/1.35 Arial, sans-serif;
+      font: 700 clamp(20px, 2.7vw, 27px)/1.28 Arial, sans-serif;
     }
     .app-section__dots { display: flex; justify-content: center; gap: 4px; }
     .app-section__dots button {
@@ -273,7 +274,7 @@
       .app-section__rule { margin-bottom: 20px; }
       .app-phone { width: min(79vw, 340px); min-width: 0; margin-top: 38px; padding: 6px; border-width: 5px; border-radius: 34px; }
       .app-phone__screen { border-radius: 23px; }
-      .app-section__caption { margin-top: 18px; }
+      .app-section__caption { min-height: 6.4em; margin-top: 18px; }
     }
   </style>
 </head>
@@ -340,7 +341,7 @@
           </svg>
         </div>
       </div>
-      <p class="app-section__caption" data-app-caption>Sfoglia il ricettario</p>
+      <p class="app-section__caption" data-app-caption>Sfoglia il ricettario nell’app e scopri le schede visive organizzate per volume, con i cocktail sempre a portata di mano quando sei al bancone.</p>
       <div class="app-section__dots" aria-label="Schermate dell'app">
         <button type="button" aria-label="Mostra il ricettario" aria-current="true"></button>
         <button type="button" aria-label="Mostra la ricerca" aria-current="false"></button>
@@ -439,7 +440,12 @@
       const annotations = [...section.querySelectorAll('.app-phone__annotation')];
       const dots = [...section.querySelectorAll('.app-section__dots button')];
       const caption = section.querySelector('[data-app-caption]');
-      const captions = ['Sfoglia il ricettario', 'Cerca il cocktail per nome', 'Consulta la scheda completa', 'Ritrova i tuoi preferiti'];
+      const captions = [
+        'Sfoglia il ricettario nell’app e scopri le schede visive organizzate per volume, con i cocktail sempre a portata di mano quando sei al bancone.',
+        'Digita il nome del cocktail nella ricerca e trova subito la scheda giusta, senza perdere tempo tra video o ricette diverse durante il servizio.',
+        'Apri ogni scheda per consultare ingredienti, dosi, bicchiere, ghiaccio e preparazione passo dopo passo, così puoi preparare il drink con più sicurezza.',
+        'Salva i cocktail che consulti più spesso tra i preferiti e ritrovali in pochi tocchi quando arrivano nuovi ordini al bancone.'
+      ];
       const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
       let current = 0;
       let visible = false;
