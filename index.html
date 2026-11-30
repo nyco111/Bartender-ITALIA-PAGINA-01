@@ -202,6 +202,24 @@
       transition: opacity 650ms ease;
     }
     .app-phone__screen img.is-active { z-index: 1; opacity: 1; }
+    .app-phone__annotation {
+      position: absolute;
+      z-index: 2;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 500ms ease;
+    }
+    .app-phone__annotation.is-active { opacity: 1; }
+    .app-phone__annotation path {
+      fill: none;
+      stroke: #ef332c;
+      stroke-width: 5.5;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
     .app-section__caption {
       min-height: 1.4em;
       margin: 22px 0 7px;
@@ -231,7 +249,7 @@
     .app-section__dots button[aria-current='true']::before { width: 24px; background: #a75008; }
     .app-section__dots button:focus-visible { outline: 2px solid #663408; border-radius: 8px; }
     @media (prefers-reduced-motion: reduce) {
-      .app-phone__screen img, .app-section__dots button::before { transition: none; }
+      .app-phone__screen img, .app-phone__annotation, .app-section__dots button::before { transition: none; }
     }
     @media (max-width: 600px) {
       .carousel { inset: 40% 0 0; }
@@ -300,17 +318,29 @@
       <div class="app-phone" aria-label="Anteprima dell'app sul cellulare">
         <div class="app-phone__screen">
           <img class="is-active" src="assets/app/01-ricettario.webp" alt="Ricettario con le schede cocktail da sfogliare" width="366" height="793" loading="lazy" decoding="async">
+          <img src="assets/app/04-ricerca.webp" alt="Ricerca di un cocktail per nome" width="364" height="792" loading="lazy" decoding="async" aria-hidden="true">
           <img src="assets/app/02-scheda.webp" alt="Scheda visiva aperta con ingredienti e preparazione" width="364" height="792" loading="lazy" decoding="async" aria-hidden="true">
           <img src="assets/app/03-preferiti.webp" alt="Cocktail salvati tra i preferiti" width="363" height="793" loading="lazy" decoding="async" aria-hidden="true">
-          <img src="assets/app/04-ricerca.webp" alt="Ricerca di un cocktail per nome" width="364" height="792" loading="lazy" decoding="async" aria-hidden="true">
+          <svg class="app-phone__annotation" data-annotation-index="1" viewBox="0 0 364 792" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M 17 161 C 52 145, 155 144, 210 155 C 239 161, 240 187, 213 199 C 168 214, 58 206, 19 189 C 6 182, 8 170, 17 161 Z" />
+            <path d="M 339 616 C 341 561, 321 514, 287 472 C 263 443, 225 428, 193 417" />
+            <path d="M 222 411 C 212 412, 202 414, 190 417 C 198 425, 205 432, 211 441" />
+          </svg>
+          <svg class="app-phone__annotation" data-annotation-index="3" viewBox="0 0 363 793" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M 145 448 C 155 441, 172 446, 177 458 C 184 474, 165 483, 151 477 C 137 472, 134 457, 145 448 Z" />
+            <path d="M 314 623 C 291 566, 262 518, 210 489 C 195 479, 184 473, 171 465" />
+            <path d="M 200 460 C 189 461, 180 463, 169 465 C 177 474, 184 482, 188 492" />
+            <path d="M 223 546 C 235 596, 250 646, 279 729" />
+            <path d="M 260 707 C 267 715, 274 723, 280 733 C 283 721, 286 711, 290 703" />
+          </svg>
         </div>
       </div>
       <p class="app-section__caption" data-app-caption>Sfoglia il ricettario</p>
       <div class="app-section__dots" aria-label="Schermate dell'app">
         <button type="button" aria-label="Mostra il ricettario" aria-current="true"></button>
+        <button type="button" aria-label="Mostra la ricerca" aria-current="false"></button>
         <button type="button" aria-label="Mostra una scheda visiva" aria-current="false"></button>
         <button type="button" aria-label="Mostra i preferiti" aria-current="false"></button>
-        <button type="button" aria-label="Mostra la ricerca" aria-current="false"></button>
       </div>
     </section>
   </main>
@@ -427,9 +457,10 @@
     (() => {
       const section = document.querySelector('[data-app-preview]');
       const screens = [...section.querySelectorAll('.app-phone__screen img')];
+      const annotations = [...section.querySelectorAll('.app-phone__annotation')];
       const dots = [...section.querySelectorAll('.app-section__dots button')];
       const caption = section.querySelector('[data-app-caption]');
-      const captions = ['Sfoglia il ricettario', 'Consulta la scheda completa', 'Ritrova i tuoi preferiti', 'Cerca il cocktail per nome'];
+      const captions = ['Sfoglia il ricettario', 'Cerca il cocktail per nome', 'Consulta la scheda completa', 'Ritrova i tuoi preferiti'];
       const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
       let current = 0;
       let visible = false;
@@ -448,6 +479,7 @@
           screen.classList.toggle('is-active', index === current);
           screen.setAttribute('aria-hidden', index === current ? 'false' : 'true');
         });
+        annotations.forEach(annotation => annotation.classList.toggle('is-active', Number(annotation.dataset.annotationIndex) === current));
         dots.forEach((dot, index) => dot.setAttribute('aria-current', index === current ? 'true' : 'false'));
         caption.textContent = captions[current];
         schedule();
@@ -456,7 +488,13 @@
       dots.forEach((dot, index) => dot.addEventListener('click', () => show(index)));
       document.addEventListener('visibilitychange', schedule);
       reducedMotion.addEventListener('change', schedule);
-      new IntersectionObserver(entries => { visible = entries[0].isIntersecting; schedule(); }, { threshold: .25 }).observe(section);
+      new IntersectionObserver(entries => {
+        const entered = entries[0].isIntersecting;
+        const wasVisible = visible;
+        visible = entered;
+        if (entered && !wasVisible) show(0);
+        else schedule();
+      }, { threshold: .35 }).observe(section.querySelector('.app-phone'));
     })();
   </script>
 </body>
