@@ -78,7 +78,7 @@
       min-height: 27%;
       padding: 22% 10px 12px;
       color: #fff;
-      background: linear-gradient(180deg, transparent 0%, rgba(0, 0, 0, .68) 48%, rgba(0, 0, 0, .96) 100%);
+      background: linear-gradient(180deg, transparent 0%, rgba(0, 0, 0, .8) 48%, rgba(0, 0, 0, .98) 100%);
       border-radius: 0 0 9px 9px;
       font: 400 clamp(14px, 2.4vw, 25px)/1.05 Impact, "Arial Narrow", sans-serif;
       letter-spacing: .02em;
@@ -130,6 +130,109 @@
     .card-dialog::backdrop { background: rgba(0, 0, 0, .82); }
     .card-dialog img { display: block; width: 100%; height: auto; }
     .card-dialog__close { position: sticky; z-index: 1; top: 8px; float: right; margin: 8px 8px -52px 0; width: 44px; height: 44px; border: 0; border-radius: 50%; background: #fff; color: #111; font-size: 28px; cursor: pointer; }
+    .app-section {
+      min-height: 1050px;
+      padding: 80px 28px 90px;
+      background: #fbd9bc url('assets/app/section-bg.webp') center top / 100% 2px repeat-y;
+      text-align: center;
+    }
+    .app-section__eyebrow {
+      margin: 0 0 16px;
+      color: #97500e;
+      font: 400 clamp(22px, 3.1vw, 31px)/1 Impact, 'Arial Narrow', sans-serif;
+      text-transform: uppercase;
+    }
+    .app-section h2 {
+      max-width: 900px;
+      margin: 0 auto 17px;
+      color: #ab5b0d;
+      font: 400 clamp(48px, 8.2vw, 91px)/.98 Impact, 'Arial Narrow', sans-serif;
+      letter-spacing: -.012em;
+      text-shadow: 0 5px 0 #6e350a;
+    }
+    .app-section__rule {
+      display: block;
+      width: min(76%, 750px);
+      height: 2px;
+      margin: 0 auto 24px;
+      background: linear-gradient(90deg, transparent, #b56312 15%, #b56312 85%, transparent);
+    }
+    .app-section__subtitle {
+      max-width: 790px;
+      margin: 0 auto;
+      color: #1a1511;
+      font: 400 clamp(21px, 3.1vw, 31px)/1.28 Arial, sans-serif;
+    }
+    .app-phone {
+      position: relative;
+      width: min(42vw, 384px);
+      min-width: 270px;
+      margin: 54px auto 0;
+      padding: 8px;
+      border: 6px solid #1e1b18;
+      border-radius: 43px;
+      background: #0b0b0a;
+      box-shadow: 0 22px 40px rgba(87, 42, 9, .32), inset 0 0 0 1px #696057;
+    }
+    .app-phone::before {
+      content: '';
+      position: absolute;
+      top: 18%;
+      right: -9px;
+      width: 3px;
+      height: 11%;
+      border-radius: 0 3px 3px 0;
+      background: #37322c;
+    }
+    .app-phone__screen {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 366 / 793;
+      overflow: hidden;
+      border-radius: 30px;
+      background: #f4efe7;
+    }
+    .app-phone__screen img {
+      position: absolute;
+      inset: 0;
+      display: block;
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+      transition: opacity 650ms ease;
+    }
+    .app-phone__screen img.is-active { z-index: 1; opacity: 1; }
+    .app-section__caption {
+      min-height: 1.4em;
+      margin: 22px 0 7px;
+      color: #63380f;
+      font: 700 clamp(16px, 2.2vw, 22px)/1.35 Arial, sans-serif;
+    }
+    .app-section__dots { display: flex; justify-content: center; gap: 4px; }
+    .app-section__dots button {
+      display: grid;
+      place-items: center;
+      width: 32px;
+      height: 32px;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      cursor: pointer;
+    }
+    .app-section__dots button::before {
+      content: '';
+      display: block;
+      width: 9px;
+      height: 9px;
+      border-radius: 999px;
+      background: #bb8b5a;
+      transition: width 300ms ease, background-color 300ms ease;
+    }
+    .app-section__dots button[aria-current='true']::before { width: 24px; background: #a75008; }
+    .app-section__dots button:focus-visible { outline: 2px solid #663408; border-radius: 8px; }
+    @media (prefers-reduced-motion: reduce) {
+      .app-phone__screen img, .app-section__dots button::before { transition: none; }
+    }
     @media (max-width: 600px) {
       .carousel { inset: 40% 0 0; }
       .carousel__track { gap: 9px; }
@@ -141,6 +244,13 @@
       .carousel__arrow--prev { left: 4px; }
       .carousel__arrow--next { right: 4px; }
       .carousel__progress { bottom: 2px; width: 28%; height: 4px; }
+      .app-section { min-height: 0; padding: 48px 17px 64px; }
+      .app-section__eyebrow { margin-bottom: 13px; }
+      .app-section h2 { margin-bottom: 16px; text-shadow: 0 3px 0 #6e350a; }
+      .app-section__rule { margin-bottom: 20px; }
+      .app-phone { width: min(79vw, 340px); min-width: 0; margin-top: 38px; padding: 6px; border-width: 5px; border-radius: 34px; }
+      .app-phone__screen { border-radius: 23px; }
+      .app-section__caption { margin-top: 18px; }
     }
   </style>
 </head>
@@ -180,6 +290,27 @@
         <button class="carousel__arrow carousel__arrow--prev" type="button" aria-label="Scheda precedente">‹</button>
         <button class="carousel__arrow carousel__arrow--next" type="button" aria-label="Scheda successiva">›</button>
         <div class="carousel__progress" aria-hidden="true"><span class="carousel__progress-fill"></span></div>
+      </div>
+    </section>
+    <section class="app-section" aria-labelledby="app-title" data-app-preview>
+      <p class="app-section__eyebrow">L'app del Barman Rispettato</p>
+      <h2 id="app-title">Le tue schede visive<br>sempre con te</h2>
+      <span class="app-section__rule" aria-hidden="true"></span>
+      <p class="app-section__subtitle">Cerca un cocktail, apri la ricetta visiva e ritrova i tuoi preferiti direttamente dall'app.</p>
+      <div class="app-phone" aria-label="Anteprima dell'app sul cellulare">
+        <div class="app-phone__screen">
+          <img class="is-active" src="assets/app/01-ricettario.webp" alt="Ricettario con le schede cocktail da sfogliare" width="366" height="793" loading="lazy" decoding="async">
+          <img src="assets/app/02-scheda.webp" alt="Scheda visiva aperta con ingredienti e preparazione" width="364" height="792" loading="lazy" decoding="async" aria-hidden="true">
+          <img src="assets/app/03-preferiti.webp" alt="Cocktail salvati tra i preferiti" width="363" height="793" loading="lazy" decoding="async" aria-hidden="true">
+          <img src="assets/app/04-ricerca.webp" alt="Ricerca di un cocktail per nome" width="364" height="792" loading="lazy" decoding="async" aria-hidden="true">
+        </div>
+      </div>
+      <p class="app-section__caption" data-app-caption>Sfoglia il ricettario</p>
+      <div class="app-section__dots" aria-label="Schermate dell'app">
+        <button type="button" aria-label="Mostra il ricettario" aria-current="true"></button>
+        <button type="button" aria-label="Mostra una scheda visiva" aria-current="false"></button>
+        <button type="button" aria-label="Mostra i preferiti" aria-current="false"></button>
+        <button type="button" aria-label="Mostra la ricerca" aria-current="false"></button>
       </div>
     </section>
   </main>
@@ -292,6 +423,40 @@
       setPosition(false);
       updateFocus();
       preloadNearby();
+    })();
+    (() => {
+      const section = document.querySelector('[data-app-preview]');
+      const screens = [...section.querySelectorAll('.app-phone__screen img')];
+      const dots = [...section.querySelectorAll('.app-section__dots button')];
+      const caption = section.querySelector('[data-app-caption]');
+      const captions = ['Sfoglia il ricettario', 'Consulta la scheda completa', 'Ritrova i tuoi preferiti', 'Cerca il cocktail per nome'];
+      const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+      let current = 0;
+      let visible = false;
+      let timer;
+
+      function schedule() {
+        clearTimeout(timer);
+        if (visible && !document.hidden && !reducedMotion.matches) {
+          timer = setTimeout(() => show((current + 1) % screens.length), 3800);
+        }
+      }
+
+      function show(next) {
+        current = next;
+        screens.forEach((screen, index) => {
+          screen.classList.toggle('is-active', index === current);
+          screen.setAttribute('aria-hidden', index === current ? 'false' : 'true');
+        });
+        dots.forEach((dot, index) => dot.setAttribute('aria-current', index === current ? 'true' : 'false'));
+        caption.textContent = captions[current];
+        schedule();
+      }
+
+      dots.forEach((dot, index) => dot.addEventListener('click', () => show(index)));
+      document.addEventListener('visibilitychange', schedule);
+      reducedMotion.addEventListener('change', schedule);
+      new IntersectionObserver(entries => { visible = entries[0].isIntersecting; schedule(); }, { threshold: .25 }).observe(section);
     })();
   </script>
 </body>
