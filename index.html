@@ -13,10 +13,18 @@
     body { margin: 0; min-width: 280px; }
     main { width: 100%; max-width: 1058px; margin: 0 auto; }
     main > img, .preview-panel > img { display: block; width: 100%; height: auto; }
-    .preview-panel { position: relative; overflow: hidden; }
+    .preview-panel {
+      position: relative;
+      overflow: hidden;
+      padding-bottom: 22%;
+      background: #fbd9bc url('assets/app/section-bg.webp') center top / 100% 2px repeat-y;
+    }
     .carousel {
       position: absolute;
-      inset: 42% 0 1%;
+      top: min(49.6vw, 525px);
+      right: 0;
+      bottom: 1%;
+      left: 0;
       overflow: hidden;
       touch-action: pan-y;
     }
@@ -50,7 +58,7 @@
       list-style: none;
       will-change: transform;
     }
-    .carousel__card { flex: 0 0 auto; width: min(40vw, 420px); aspect-ratio: 2 / 3; }
+    .carousel__card { flex: 0 0 auto; width: min(54vw, 567px); aspect-ratio: 2 / 3; }
     .carousel__card button {
       position: relative;
       display: block;
@@ -252,9 +260,10 @@
       .app-phone__screen img, .app-phone__annotation, .app-section__dots button::before { transition: none; }
     }
     @media (max-width: 600px) {
-      .carousel { inset: 40% 0 0; }
+      .preview-panel { padding-bottom: 34%; }
+      .carousel { top: 47.3vw; }
       .carousel__track { gap: 9px; }
-      .carousel__card { width: 44vw; }
+      .carousel__card { width: 59.4vw; }
       .carousel__card button { padding: 3px; border-radius: 8px; }
       .carousel__card img { border-radius: 5px; }
       .carousel__name { inset: auto 3px 3px; padding: 18% 5px 6px; border-radius: 0 0 5px 5px; font-size: clamp(11px, 3.1vw, 17px); }
