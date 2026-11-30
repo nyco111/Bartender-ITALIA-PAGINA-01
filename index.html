@@ -59,7 +59,7 @@
       will-change: transform;
     }
     .carousel__card { flex: 0 0 auto; width: min(54vw, 567px); aspect-ratio: 2 / 3; }
-    .carousel__card button {
+    .carousel__face {
       position: relative;
       display: block;
       width: 100%;
@@ -70,9 +70,8 @@
       border-radius: 14px;
       background: #fff6e9;
       box-shadow: 0 8px 24px rgba(99, 44, 6, .22);
-      cursor: zoom-in;
     }
-    .carousel__card button:focus-visible, .carousel__arrow:focus-visible, .card-dialog__close:focus-visible {
+    .carousel__arrow:focus-visible {
       outline: 3px solid #663408;
       outline-offset: 2px;
     }
@@ -134,10 +133,6 @@
       transform: scaleX(0);
       transform-origin: left center;
     }
-    .card-dialog { max-width: min(90vw, 720px); max-height: 90vh; padding: 0; border: 0; border-radius: 12px; overflow: auto; background: #090909; }
-    .card-dialog::backdrop { background: rgba(0, 0, 0, .82); }
-    .card-dialog img { display: block; width: 100%; height: auto; }
-    .card-dialog__close { position: sticky; z-index: 1; top: 8px; float: right; margin: 8px 8px -52px 0; width: 44px; height: 44px; border: 0; border-radius: 50%; background: #fff; color: #111; font-size: 28px; cursor: pointer; }
     .app-section {
       min-height: 1050px;
       padding: 80px 28px 90px;
@@ -264,7 +259,7 @@
       .carousel { top: 47.3vw; }
       .carousel__track { gap: 9px; }
       .carousel__card { width: 59.4vw; }
-      .carousel__card button { padding: 3px; border-radius: 8px; }
+      .carousel__face { padding: 3px; border-radius: 8px; }
       .carousel__card img { border-radius: 5px; }
       .carousel__name { inset: auto 3px 3px; padding: 18% 5px 6px; border-radius: 0 0 5px 5px; font-size: clamp(11px, 3.1vw, 17px); }
       .carousel__arrow { width: 32px; height: 32px; font-size: 26px; line-height: 26px; }
@@ -292,26 +287,26 @@
       <div class="carousel" data-carousel role="region" aria-roledescription="carosello" aria-label="20 esempi di schede cocktail">
         <div class="carousel__viewport">
           <ul class="carousel__track" aria-live="off">
-            <li class="carousel__card"><button type="button" aria-label="Apri la scheda Aperol Spritz"><img src="assets/drinks/01-aperol-spritz.webp" alt="" width="720" height="1080" loading="lazy" decoding="async"><span class="carousel__name">Aperol Spritz</span></button></li>
-            <li class="carousel__card"><button type="button" aria-label="Apri la scheda Blue Lagoon"><img src="assets/drinks/02-blue-lagoon.webp" alt="" width="720" height="1080" loading="lazy" decoding="async"><span class="carousel__name">Blue Lagoon</span></button></li>
-            <li class="carousel__card"><button type="button" aria-label="Apri la scheda Tequila Sunrise"><img src="assets/drinks/03-tequila-sunrise.webp" alt="" width="720" height="1080" loading="lazy" decoding="async"><span class="carousel__name">Tequila Sunrise</span></button></li>
-            <li class="carousel__card"><button type="button" aria-label="Apri la scheda Negroni"><img src="assets/drinks/04-negroni.webp" alt="" width="720" height="1080" loading="lazy" decoding="async"><span class="carousel__name">Negroni</span></button></li>
-            <li class="carousel__card"><button type="button" aria-label="Apri la scheda Caipirinha alla fragola e lime"><img src="assets/drinks/05-caipirinha-fragola-lime.webp" alt="" width="720" height="1080" loading="lazy" decoding="async"><span class="carousel__name">Caipirinha alla fragola e lime</span></button></li>
-            <li class="carousel__card"><button type="button" aria-label="Apri la scheda Moscow Mule"><img src="assets/drinks/06-moscow-mule.webp" alt="" width="720" height="1080" loading="lazy" decoding="async"><span class="carousel__name">Moscow Mule</span></button></li>
-            <li class="carousel__card"><button type="button" aria-label="Apri la scheda Aviation"><img src="assets/drinks/07-aviation.webp" alt="" width="720" height="1080" loading="lazy" decoding="async"><span class="carousel__name">Aviation</span></button></li>
-            <li class="carousel__card"><button type="button" aria-label="Apri la scheda Clover Club"><img src="assets/drinks/08-clover-club.webp" alt="" width="720" height="1080" loading="lazy" decoding="async"><span class="carousel__name">Clover Club</span></button></li>
-            <li class="carousel__card"><button type="button" aria-label="Apri la scheda Bramble"><img src="assets/drinks/09-bramble.webp" alt="" width="720" height="1080" loading="lazy" decoding="async"><span class="carousel__name">Bramble</span></button></li>
-            <li class="carousel__card"><button type="button" aria-label="Apri la scheda Espresso Martini"><img src="assets/drinks/10-espresso-martini.webp" alt="" width="720" height="1080" loading="lazy" decoding="async"><span class="carousel__name">Espresso Martini</span></button></li>
-            <li class="carousel__card"><button type="button" aria-label="Apri la scheda Bloody Mary"><img src="assets/drinks/11-bloody-mary.webp" alt="" width="720" height="1080" loading="lazy" decoding="async"><span class="carousel__name">Bloody Mary</span></button></li>
-            <li class="carousel__card"><button type="button" aria-label="Apri la scheda Porn Star Martini"><img src="assets/drinks/12-porn-star-martini.webp" alt="" width="720" height="1080" loading="lazy" decoding="async"><span class="carousel__name">Porn Star Martini</span></button></li>
-            <li class="carousel__card"><button type="button" aria-label="Apri la scheda Mai Tai"><img src="assets/drinks/13-mai-tai.webp" alt="" width="720" height="1080" loading="lazy" decoding="async"><span class="carousel__name">Mai Tai</span></button></li>
-            <li class="carousel__card"><button type="button" aria-label="Apri la scheda Zombie"><img src="assets/drinks/14-zombie.webp" alt="" width="720" height="1080" loading="lazy" decoding="async"><span class="carousel__name">Zombie</span></button></li>
-            <li class="carousel__card"><button type="button" aria-label="Apri la scheda Jungle Bird"><img src="assets/drinks/15-jungle-bird.webp" alt="" width="720" height="1080" loading="lazy" decoding="async"><span class="carousel__name">Jungle Bird</span></button></li>
-            <li class="carousel__card"><button type="button" aria-label="Apri la scheda Cantarito"><img src="assets/drinks/16-cantarito.webp" alt="" width="720" height="1080" loading="lazy" decoding="async"><span class="carousel__name">Cantarito</span></button></li>
-            <li class="carousel__card"><button type="button" aria-label="Apri la scheda New York Sour"><img src="assets/drinks/17-new-york-sour.webp" alt="" width="720" height="1080" loading="lazy" decoding="async"><span class="carousel__name">New York Sour</span></button></li>
-            <li class="carousel__card"><button type="button" aria-label="Apri la scheda Tiramisù Martini"><img src="assets/drinks/18-tiramisu-martini.webp" alt="" width="720" height="1080" loading="lazy" decoding="async"><span class="carousel__name">Tiramisù Martini</span></button></li>
-            <li class="carousel__card"><button type="button" aria-label="Apri la scheda Shirley Temple senza alcol"><img src="assets/drinks/19-shirley-temple.webp" alt="" width="720" height="1080" loading="lazy" decoding="async"><span class="carousel__name">Shirley Temple 0.0</span></button></li>
-            <li class="carousel__card"><button type="button" aria-label="Apri la scheda Passion Fruit Butterfly Pea Fizz senza alcol"><img src="assets/drinks/20-passion-fruit-butterfly-pea-fizz.webp" alt="" width="720" height="1080" loading="lazy" decoding="async"><span class="carousel__name">Passion Fruit Butterfly Pea Fizz 0.0</span></button></li>
+            <li class="carousel__card"><div class="carousel__face"><img src="assets/drinks/01-aperol-spritz.webp" alt="" width="720" height="1080" loading="lazy" decoding="async"><span class="carousel__name">Aperol Spritz</span></div></li>
+            <li class="carousel__card"><div class="carousel__face"><img src="assets/drinks/02-blue-lagoon.webp" alt="" width="720" height="1080" loading="lazy" decoding="async"><span class="carousel__name">Blue Lagoon</span></div></li>
+            <li class="carousel__card"><div class="carousel__face"><img src="assets/drinks/03-tequila-sunrise.webp" alt="" width="720" height="1080" loading="lazy" decoding="async"><span class="carousel__name">Tequila Sunrise</span></div></li>
+            <li class="carousel__card"><div class="carousel__face"><img src="assets/drinks/04-negroni.webp" alt="" width="720" height="1080" loading="lazy" decoding="async"><span class="carousel__name">Negroni</span></div></li>
+            <li class="carousel__card"><div class="carousel__face"><img src="assets/drinks/05-caipirinha-fragola-lime.webp" alt="" width="720" height="1080" loading="lazy" decoding="async"><span class="carousel__name">Caipirinha alla fragola e lime</span></div></li>
+            <li class="carousel__card"><div class="carousel__face"><img src="assets/drinks/06-moscow-mule.webp" alt="" width="720" height="1080" loading="lazy" decoding="async"><span class="carousel__name">Moscow Mule</span></div></li>
+            <li class="carousel__card"><div class="carousel__face"><img src="assets/drinks/07-aviation.webp" alt="" width="720" height="1080" loading="lazy" decoding="async"><span class="carousel__name">Aviation</span></div></li>
+            <li class="carousel__card"><div class="carousel__face"><img src="assets/drinks/08-clover-club.webp" alt="" width="720" height="1080" loading="lazy" decoding="async"><span class="carousel__name">Clover Club</span></div></li>
+            <li class="carousel__card"><div class="carousel__face"><img src="assets/drinks/09-bramble.webp" alt="" width="720" height="1080" loading="lazy" decoding="async"><span class="carousel__name">Bramble</span></div></li>
+            <li class="carousel__card"><div class="carousel__face"><img src="assets/drinks/10-espresso-martini.webp" alt="" width="720" height="1080" loading="lazy" decoding="async"><span class="carousel__name">Espresso Martini</span></div></li>
+            <li class="carousel__card"><div class="carousel__face"><img src="assets/drinks/11-bloody-mary.webp" alt="" width="720" height="1080" loading="lazy" decoding="async"><span class="carousel__name">Bloody Mary</span></div></li>
+            <li class="carousel__card"><div class="carousel__face"><img src="assets/drinks/12-porn-star-martini.webp" alt="" width="720" height="1080" loading="lazy" decoding="async"><span class="carousel__name">Porn Star Martini</span></div></li>
+            <li class="carousel__card"><div class="carousel__face"><img src="assets/drinks/13-mai-tai.webp" alt="" width="720" height="1080" loading="lazy" decoding="async"><span class="carousel__name">Mai Tai</span></div></li>
+            <li class="carousel__card"><div class="carousel__face"><img src="assets/drinks/14-zombie.webp" alt="" width="720" height="1080" loading="lazy" decoding="async"><span class="carousel__name">Zombie</span></div></li>
+            <li class="carousel__card"><div class="carousel__face"><img src="assets/drinks/15-jungle-bird.webp" alt="" width="720" height="1080" loading="lazy" decoding="async"><span class="carousel__name">Jungle Bird</span></div></li>
+            <li class="carousel__card"><div class="carousel__face"><img src="assets/drinks/16-cantarito.webp" alt="" width="720" height="1080" loading="lazy" decoding="async"><span class="carousel__name">Cantarito</span></div></li>
+            <li class="carousel__card"><div class="carousel__face"><img src="assets/drinks/17-new-york-sour.webp" alt="" width="720" height="1080" loading="lazy" decoding="async"><span class="carousel__name">New York Sour</span></div></li>
+            <li class="carousel__card"><div class="carousel__face"><img src="assets/drinks/18-tiramisu-martini.webp" alt="" width="720" height="1080" loading="lazy" decoding="async"><span class="carousel__name">Tiramisù Martini</span></div></li>
+            <li class="carousel__card"><div class="carousel__face"><img src="assets/drinks/19-shirley-temple.webp" alt="" width="720" height="1080" loading="lazy" decoding="async"><span class="carousel__name">Shirley Temple 0.0</span></div></li>
+            <li class="carousel__card"><div class="carousel__face"><img src="assets/drinks/20-passion-fruit-butterfly-pea-fizz.webp" alt="" width="720" height="1080" loading="lazy" decoding="async"><span class="carousel__name">Passion Fruit Butterfly Pea Fizz 0.0</span></div></li>
           </ul>
         </div>
         <button class="carousel__arrow carousel__arrow--prev" type="button" aria-label="Scheda precedente">‹</button>
@@ -353,10 +348,6 @@
       </div>
     </section>
   </main>
-  <dialog class="card-dialog" aria-label="Scheda cocktail ingrandita">
-    <button class="card-dialog__close" type="button" aria-label="Chiudi la scheda">×</button>
-    <img alt="" width="720" height="1080">
-  </dialog>
   <script>
     (() => {
       const carousel = document.querySelector('[data-carousel]');
@@ -374,8 +365,6 @@
       track.prepend(lastClone);
       track.append(firstClone);
 
-      const dialog = document.querySelector('.card-dialog');
-      const dialogImage = dialog.querySelector('img');
       const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
       let index = 1;
       let timer;
@@ -390,12 +379,6 @@
         track.style.transform = `translate3d(${Math.round(x)}px,0,0)`;
       }
 
-      function updateFocus() {
-        [...track.querySelectorAll('.carousel__card button')].forEach((button, i) => {
-          button.tabIndex = i === index ? 0 : -1;
-        });
-      }
-
       function preloadNearby() {
         for (const offset of [-1, 0, 1, 2]) {
           const image = track.children[index + offset]?.querySelector('img');
@@ -407,7 +390,7 @@
         clearTimeout(timer);
         progressAnimation?.cancel();
         progressFill.style.transform = 'scaleX(0)';
-        if (visible && !document.hidden && !dialog.open && !reducedMotion.matches && !moving) {
+        if (visible && !document.hidden && !reducedMotion.matches && !moving) {
           progressAnimation = progressFill.animate(
             [{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }],
             { duration: 3000, easing: 'linear', fill: 'forwards' }
@@ -421,7 +404,6 @@
         if (index === 0) index = count;
         setPosition(false);
         moving = false;
-        updateFocus();
         preloadNearby();
         schedule();
       }
@@ -443,24 +425,11 @@
       });
       carousel.querySelector('.carousel__arrow--prev').addEventListener('click', () => move(-1));
       carousel.querySelector('.carousel__arrow--next').addEventListener('click', () => move(1));
-      track.addEventListener('click', event => {
-        const button = event.target.closest('.carousel__card button');
-        if (!button) return;
-        const image = button.querySelector('img');
-        dialogImage.src = image.src;
-        dialogImage.alt = button.getAttribute('aria-label');
-        clearTimeout(timer);
-        dialog.showModal();
-      });
-      dialog.querySelector('.card-dialog__close').addEventListener('click', () => dialog.close());
-      dialog.addEventListener('click', event => { if (event.target === dialog) dialog.close(); });
-      dialog.addEventListener('close', schedule);
       document.addEventListener('visibilitychange', schedule);
       reducedMotion.addEventListener('change', schedule);
       new ResizeObserver(() => setPosition(false)).observe(viewport);
       new IntersectionObserver(entries => { visible = entries[0].isIntersecting; schedule(); }, { threshold: .25 }).observe(carousel);
       setPosition(false);
-      updateFocus();
       preloadNearby();
     })();
     (() => {
