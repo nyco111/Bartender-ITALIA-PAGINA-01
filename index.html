@@ -211,6 +211,8 @@
       stroke-linecap: round;
       stroke-linejoin: round;
     }
+    .app-phone__arrow--prev { left: -22px; }
+    .app-phone__arrow--next { right: -22px; }
     .app-section__caption {
       max-width: 790px;
       min-height: 4.2em;
@@ -240,6 +242,13 @@
     }
     .app-section__dots button[aria-current='true']::before { width: 24px; background: #a75008; }
     .app-section__dots button:focus-visible { outline: 2px solid #663408; border-radius: 8px; }
+    .app-section__progress {
+      position: relative;
+      left: auto;
+      bottom: auto;
+      margin: 10px auto 0;
+      transform: none;
+    }
     @media (prefers-reduced-motion: reduce) {
       .app-phone__screen img, .app-phone__annotation, .app-section__dots button::before { transition: none; }
     }
@@ -259,7 +268,10 @@
       .app-section__heading img { aspect-ratio: 390 / 295; }
       .app-phone { width: min(79vw, 340px); min-width: 0; margin-top: 38px; padding: 6px; border-width: 5px; border-radius: 34px; }
       .app-phone__screen { border-radius: 23px; }
+      .app-phone__arrow--prev { left: -17px; }
+      .app-phone__arrow--next { right: -17px; }
       .app-section__caption { min-height: 6.4em; margin-top: 18px; }
+      .app-section__progress { bottom: auto; }
     }
   </style>
 </head>
@@ -330,6 +342,8 @@
             <path d="M 260 707 C 267 715, 274 723, 280 733 C 283 721, 286 711, 290 703" />
           </svg>
         </div>
+        <button class="carousel__arrow app-phone__arrow--prev" type="button" aria-label="Schermata precedente">‹</button>
+        <button class="carousel__arrow app-phone__arrow--next" type="button" aria-label="Schermata successiva">›</button>
       </div>
       <p class="app-section__caption" data-app-caption>Sfoglia il ricettario nell’app e scopri le schede visive organizzate per volume, con i cocktail sempre a portata di mano quando sei al bancone.</p>
       <div class="app-section__dots" aria-label="Schermate dell'app">
@@ -341,6 +355,7 @@
         <button type="button" aria-label="Mostra il login" aria-current="false"></button>
         <button type="button" aria-label="Mostra la guida alla cristalleria" aria-current="false"></button>
       </div>
+      <div class="carousel__progress app-section__progress" aria-hidden="true"><span class="carousel__progress-fill"></span></div>
     </section>
   </main>
   <script>
@@ -366,6 +381,7 @@
       let progressAnimation;
       let moving = false;
       let visible = false;
+      let nextDelay = 3000;
 
       function setPosition(animate) {
         const slide = track.children[index];
@@ -393,9 +409,9 @@
               { transform: 'scaleX(.04)', opacity: 1, offset: .12 },
               { transform: 'scaleX(1)', opacity: 1, offset: 1 }
             ],
-            { duration: 3000, easing: 'linear', fill: 'forwards' }
+            { duration: nextDelay, easing: 'linear', fill: 'forwards' }
           );
-          timer = setTimeout(() => move(1), 3000);
+          timer = setTimeout(() => move(1), nextDelay);
         }
       }
 
@@ -408,8 +424,9 @@
         schedule();
       }
 
-      function move(direction) {
+      function move(direction, manual = false) {
         if (moving) return;
+        nextDelay = manual ? 6000 : 3000;
         clearTimeout(timer);
         progressAnimation?.cancel();
         progressFill.style.opacity = '0';
@@ -424,8 +441,8 @@
       track.addEventListener('transitionend', event => {
         if (event.target === track && event.propertyName === 'transform') finishMove();
       });
-      carousel.querySelector('.carousel__arrow--prev').addEventListener('click', () => move(-1));
-      carousel.querySelector('.carousel__arrow--next').addEventListener('click', () => move(1));
+      carousel.querySelector('.carousel__arrow--prev').addEventListener('click', () => move(-1, true));
+      carousel.querySelector('.carousel__arrow--next').addEventListener('click', () => move(1, true));
       document.addEventListener('visibilitychange', schedule);
       reducedMotion.addEventListener('change', schedule);
       new ResizeObserver(() => setPosition(false)).observe(viewport);
@@ -439,6 +456,7 @@
       const annotations = [...section.querySelectorAll('.app-phone__annotation')];
       const dots = [...section.querySelectorAll('.app-section__dots button')];
       const caption = section.querySelector('[data-app-caption]');
+      const progressFill = section.querySelector('.app-section__progress .carousel__progress-fill');
       const captions = [
         'Sfoglia il ricettario nell’app e scopri le schede visive organizzate per volume, con i cocktail sempre a portata di mano quando sei al bancone.',
         'Digita il nome del cocktail nella ricerca e trova subito la scheda giusta, senza perdere tempo tra video o ricette diverse durante il servizio.',
@@ -452,16 +470,30 @@
       let current = 0;
       let visible = false;
       let timer;
+      let progressAnimation;
+      let nextDelay = 3800;
 
       function schedule() {
         clearTimeout(timer);
+        progressAnimation?.cancel();
+        progressFill.style.opacity = reducedMotion.matches ? '1' : '0';
+        progressFill.style.transform = reducedMotion.matches ? 'scaleX(1)' : 'scaleX(.04)';
         if (visible && !document.hidden && !reducedMotion.matches) {
-          timer = setTimeout(() => show((current + 1) % screens.length), 3800);
+          progressAnimation = progressFill.animate(
+            [
+              { transform: 'scaleX(.04)', opacity: 0, offset: 0 },
+              { transform: 'scaleX(.04)', opacity: 1, offset: .12 },
+              { transform: 'scaleX(1)', opacity: 1, offset: 1 }
+            ],
+            { duration: nextDelay, easing: 'linear', fill: 'forwards' }
+          );
+          timer = setTimeout(() => show((current + 1) % screens.length), nextDelay);
         }
       }
 
-      function show(next) {
+      function show(next, manual = false) {
         current = next;
+        nextDelay = manual ? 6000 : 3800;
         screens.forEach((screen, index) => {
           screen.classList.toggle('is-active', index === current);
           screen.setAttribute('aria-hidden', index === current ? 'false' : 'true');
@@ -472,7 +504,9 @@
         schedule();
       }
 
-      dots.forEach((dot, index) => dot.addEventListener('click', () => show(index)));
+      dots.forEach((dot, index) => dot.addEventListener('click', () => show(index, true)));
+      section.querySelector('.app-phone__arrow--prev').addEventListener('click', () => show((current - 1 + screens.length) % screens.length, true));
+      section.querySelector('.app-phone__arrow--next').addEventListener('click', () => show((current + 1) % screens.length, true));
       document.addEventListener('visibilitychange', schedule);
       reducedMotion.addEventListener('change', schedule);
       new IntersectionObserver(entries => {
@@ -481,7 +515,7 @@
         visible = entered;
         if (entered && !wasVisible) show(0);
         else schedule();
-      }, { threshold: .35 }).observe(section.querySelector('.app-phone'));
+      }, { threshold: .15 }).observe(section);
     })();
   </script>
 </body>
