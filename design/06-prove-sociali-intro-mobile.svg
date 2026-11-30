@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="720" height="870" viewBox="0 0 720 870">
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="790" viewBox="0 0 720 790">
   <defs>
     <linearGradient id="background" x2="0" y2="1">
       <stop stop-color="#fbd9bc"/>
@@ -35,33 +35,30 @@
       <path d="M23 1 29.2 15.3 44.8 16.7 33 27 36.6 42.2 23 34.4 9.4 42.2 13 27 1.2 16.7 16.8 15.3Z"/>
     </g>
   </defs>
-  <rect width="720" height="870" fill="url(#background)"/>
+  <rect width="720" height="790" fill="url(#background)"/>
   <ellipse cx="360" cy="360" rx="380" ry="510" fill="url(#glow)"/>
-  <text x="360" y="72" text-anchor="middle" font-family="Impact, Arial Narrow, sans-serif" font-size="29" fill="#925012" letter-spacing="1">PROVE SOCIALI</text>
   <g font-family="Impact, Arial Narrow, sans-serif" font-size="79" text-anchor="middle" fill="url(#copper)" filter="url(#shadow)">
-    <text x="360" y="175">Cosa dicono</text>
-    <text x="360" y="264">del Kit Completo?</text>
+    <text x="360" y="135">Cosa dicono</text>
+    <text x="360" y="224">del Kit Completo?</text>
   </g>
-  <rect x="48" y="297" width="624" height="3" fill="url(#rule)"/>
+  <rect x="48" y="257" width="624" height="3" fill="url(#rule)"/>
   <g fill="#26180f" font-family="Arial, sans-serif" font-size="33" text-anchor="middle">
-    <text x="360" y="360">Le schede visive e l'app,</text>
-    <text x="360" y="403">raccontate da chi le usa</text>
-    <text x="360" y="446">al banco.</text>
+    <text x="360" y="320">Le schede visive e l'app,</text>
+    <text x="360" y="363">raccontate da chi le usa</text>
+    <text x="360" y="406">al banco.</text>
   </g>
-  <rect x="71" y="486" width="578" height="98" rx="49" fill="#fff4e4" stroke="#fffaf0" stroke-width="3" filter="url(#shadow)"/>
-  <g transform="translate(112 514) scale(.86)">
+  <rect x="71" y="446" width="578" height="98" rx="49" fill="#fff4e4" stroke="#fffaf0" stroke-width="3" filter="url(#shadow)"/>
+  <g transform="translate(112 474) scale(.86)">
     <use href="#star-shape" x="0"/>
     <use href="#star-shape" x="50"/>
     <use href="#star-shape" x="100"/>
     <use href="#star-shape" x="150"/>
     <use href="#star-shape" x="200"/>
   </g>
-  <text x="375" y="552" font-family="Arial, sans-serif" font-size="46" font-weight="700" fill="#342013">4,9/5.0</text>
-  <g fill="#26180f" font-family="Arial, sans-serif" font-size="31" text-anchor="middle">
-    <text x="360" y="653">Oltre 2.400 baristi, mixologi</text>
-    <text x="360" y="696">e appassionati impegnati a</text>
-    <text x="360" y="739">preparare cocktail perfetti</text>
-    <text x="360" y="782">con la massima rapidità</text>
-    <text x="360" y="825">e precisione.</text>
+  <text x="375" y="512" font-family="Arial, sans-serif" font-size="46" font-weight="700" fill="#342013">4,9/5.0</text>
+  <g fill="#26180f" font-family="Arial, sans-serif" font-size="27" text-anchor="middle">
+    <text x="360" y="620">Oltre 2.400 baristi, mixologi e appassionati</text>
+    <text x="360" y="662">impegnati a preparare cocktail perfetti</text>
+    <text x="360" y="704">con la massima rapidità e precisione.</text>
   </g>
 </svg>
