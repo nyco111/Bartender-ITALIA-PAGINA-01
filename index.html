@@ -140,33 +140,18 @@
       background: #fbd9bc url('assets/app/section-bg.webp') center top / 100% 2px repeat-y;
       text-align: center;
     }
-    .app-section__eyebrow {
-      margin: 0 0 16px;
-      color: #97500e;
-      font: 400 clamp(22px, 3.1vw, 31px)/1 Impact, 'Arial Narrow', sans-serif;
-      text-transform: uppercase;
+    .visually-hidden {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
     }
-    .app-section h2 {
-      max-width: 900px;
-      margin: 0 auto 17px;
-      color: #ab5b0d;
-      font: 400 clamp(48px, 8.2vw, 91px)/.98 Impact, 'Arial Narrow', sans-serif;
-      letter-spacing: -.012em;
-      text-shadow: 0 5px 0 #6e350a;
-    }
-    .app-section__rule {
-      display: block;
-      width: min(76%, 750px);
-      height: 2px;
-      margin: 0 auto 24px;
-      background: linear-gradient(90deg, transparent, #b56312 15%, #b56312 85%, transparent);
-    }
-    .app-section__subtitle {
-      max-width: 790px;
-      margin: 0 auto;
-      color: #1a1511;
-      font: 400 clamp(21px, 3.1vw, 31px)/1.28 Arial, sans-serif;
-    }
+    .app-section__heading, .app-section__heading img { display: block; width: 100%; }
+    .app-section__heading img { height: auto; aspect-ratio: 1058 / 350; }
     .app-phone {
       position: relative;
       width: min(42vw, 384px);
@@ -269,9 +254,7 @@
       .carousel__arrow--next { right: 4px; }
       .carousel__progress { bottom: 2px; width: 28%; height: 4px; }
       .app-section { min-height: 0; padding: 48px 17px 64px; }
-      .app-section__eyebrow { margin-bottom: 13px; }
-      .app-section h2 { margin-bottom: 16px; text-shadow: 0 3px 0 #6e350a; }
-      .app-section__rule { margin-bottom: 20px; }
+      .app-section__heading img { aspect-ratio: 390 / 295; }
       .app-phone { width: min(79vw, 340px); min-width: 0; margin-top: 38px; padding: 6px; border-width: 5px; border-radius: 34px; }
       .app-phone__screen { border-radius: 23px; }
       .app-section__caption { min-height: 6.4em; margin-top: 18px; }
@@ -317,10 +300,12 @@
       </div>
     </section>
     <section class="app-section" aria-labelledby="app-title" data-app-preview>
-      <p class="app-section__eyebrow">L'app del Barman Rispettato</p>
-      <h2 id="app-title">Le tue schede visive<br>sempre con te</h2>
-      <span class="app-section__rule" aria-hidden="true"></span>
-      <p class="app-section__subtitle">Cerca un cocktail, apri la ricetta visiva e ritrova i tuoi preferiti direttamente dall'app.</p>
+      <h2 id="app-title" class="visually-hidden">Le tue schede visive sempre con te</h2>
+      <p class="visually-hidden">Cerca un cocktail, apri la ricetta visiva e ritrova i tuoi preferiti direttamente dall'app.</p>
+      <picture class="app-section__heading" aria-hidden="true">
+        <source media="(max-width: 600px)" srcset="assets/app/heading-mobile.webp">
+        <img src="assets/app/heading-desktop.webp" alt="" width="1058" height="350" loading="lazy" decoding="async">
+      </picture>
       <div class="app-phone" aria-label="Anteprima dell'app sul cellulare">
         <div class="app-phone__screen">
           <img class="is-active" src="assets/app/01-ricettario.webp" alt="Ricettario con le schede cocktail da sfogliare" width="366" height="793" loading="lazy" decoding="async">
