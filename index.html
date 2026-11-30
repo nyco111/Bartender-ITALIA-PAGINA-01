@@ -183,7 +183,6 @@
       --join-after: 4%;
     }
     .offer {
-      padding-bottom: clamp(42px, 8vw, 92px);
       text-align: center;
       background: #ffe5ce linear-gradient(90deg, #f7d7b7, #fce0c3 16%, #ffebd8 50%, #fce0c3 84%, #f7d7b7);
     }
@@ -207,6 +206,10 @@
       text-underline-offset: .16em;
     }
     .offer__today time[hidden] { display: none; }
+    .offer__action {
+      padding: clamp(8px, 1.5vw, 16px) 0 clamp(42px, 8vw, 92px);
+      background: linear-gradient(180deg, rgb(202 118 45 / 0), rgb(202 118 45 / .14) 43%, rgb(202 118 45 / .34));
+    }
     .offer__checkout {
       display: flex;
       align-items: center;
@@ -214,24 +217,32 @@
       gap: clamp(9px, 2.5vw, 19px);
       width: min(92%, 740px);
       min-height: clamp(84px, 10vw, 118px);
-      margin: clamp(8px, 1.5vw, 16px) auto 0;
+      margin: 0 auto;
       padding: clamp(17px, 2.4vw, 27px) 16px;
       border: 1px solid #177c2b;
       border-radius: 999px;
-      box-shadow: 0 5px 12px #14312138;
-      background: linear-gradient(180deg, #d5ffdc26, #004e1024 48%, transparent 68%, #09c52099), #13772b;
+      box-shadow: inset 0 -3px #0e522740, 0 8px 19px -8px #16401f80;
+      background: #12752c linear-gradient(180deg, #469e54, #197c31 37%, #096d29 60%, #0bb32a);
+      background-size: 100% 155%;
+      background-position: center 43%;
       color: #fff;
       font: 800 clamp(19px, 5.6vw, 39px)/1.15 Arial, sans-serif;
       text-decoration: none;
-      animation: offer-checkout-pulse 2s ease-in-out infinite;
+      animation: offer-checkout-pulse 2.2s ease-in-out infinite;
     }
     .offer__checkout svg { width: 1.12em; height: 1.12em; flex-shrink: 0; }
     .offer__checkout:hover { filter: brightness(1.07); }
     @keyframes offer-checkout-pulse {
-      0% { background-color: #13772b; box-shadow: 0 5px 12px #14312138, 0 0 0 0 #16943560; }
-      55% { background-color: #1b8a36; }
-      72% { box-shadow: 0 5px 12px #14312138, 0 0 0 9px #16943500; }
-      100% { background-color: #13772b; box-shadow: 0 5px 12px #14312138, 0 0 0 9px #16943500; }
+      0%, 100% {
+        background-position: center 0%;
+        transform: translateY(0);
+        box-shadow: inset 0 -3px #0e522740, 0 8px 19px -8px #16401f80, 0 0 0 2px #168b344a;
+      }
+      50% {
+        background-position: center 100%;
+        transform: translateY(-1px) scale(1.015);
+        box-shadow: inset 0 -3px #0e522740, 0 12px 23px -8px #17652b89, 0 0 0 clamp(7px, 3vw, 13px) #168b3447;
+      }
     }
     .offer__checkout:focus-visible { outline: 3px solid #653615; outline-offset: 4px; }
     .visually-hidden {
@@ -478,14 +489,16 @@
       </picture>
       <p class="offer__today">Offerta solo oggi <time data-offer-date hidden></time></p>
       <img src="assets/08-prezzo.webp" alt="Prezzo dell’offerta: 19 euro e 99 centesimi." width="1058" height="218" loading="lazy" decoding="async">
-      <a class="offer__checkout" href="https://pay.hotmart.com/S108727623L?off=lvzuefsq&amp;checkoutMode=10">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-          <path d="M2 3h3l3 12h11l2-8H6"/>
-          <circle cx="9" cy="20" r="1"/>
-          <circle cx="18" cy="20" r="1"/>
-        </svg>
-        <span>SÌ, VOGLIO IL KIT COMPLETO</span>
-      </a>
+      <div class="offer__action">
+        <a class="offer__checkout" href="https://pay.hotmart.com/S108727623L?off=lvzuefsq&amp;checkoutMode=10">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+            <path d="M2 3h3l3 12h11l2-8H6"/>
+            <circle cx="9" cy="20" r="1"/>
+            <circle cx="18" cy="20" r="1"/>
+          </svg>
+          <span>SÌ, VOGLIO IL KIT COMPLETO</span>
+        </a>
+      </div>
     </section>
     <section class="bonus-guides" aria-label="Bonus esclusivi">
       <picture>
