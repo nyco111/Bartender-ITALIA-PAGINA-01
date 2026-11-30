@@ -182,6 +182,48 @@
       --join-before: 5%;
       --join-after: 5%;
     }
+    .art-join--offer {
+      --join-bg: linear-gradient(90deg, #f4e8de, #f2e3da 28%, #f2e3d8 50%, #f2e3da 76%, #f5e6dd);
+      --join-before: 3.5%;
+      --join-after: 4%;
+    }
+    .offer {
+      padding-bottom: clamp(42px, 8vw, 92px);
+      text-align: center;
+      background: #ffe5ce linear-gradient(90deg, #f7d7b7, #fce0c3 16%, #ffebd8 50%, #fce0c3 84%, #f7d7b7);
+    }
+    .offer picture, .offer img { display: block; }
+    .offer img { width: 100%; height: auto; }
+    .offer__today {
+      margin: clamp(10px, 2vw, 21px) 12px clamp(4px, 1vw, 10px);
+      color: #9a2c1f;
+      font: 700 clamp(14px, 3.6vw, 34px)/1.3 Arial, sans-serif;
+      text-transform: uppercase;
+    }
+    .offer__today time {
+      display: block;
+      margin-top: .12em;
+      font-variant-numeric: tabular-nums;
+    }
+    .offer__today time[hidden] { display: none; }
+    .offer__checkout {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: min(88%, 680px);
+      min-height: 50px;
+      margin: clamp(8px, 1.5vw, 16px) auto 0;
+      padding: clamp(14px, 2.4vw, 24px) 16px;
+      border: 1px solid #1f633f;
+      border-radius: 48px;
+      box-shadow: 0 5px 12px #14312138;
+      background: linear-gradient(#28754a, #175031);
+      color: #fff;
+      font: 700 clamp(14px, 3.7vw, 32px)/1.2 Arial, sans-serif;
+      text-decoration: none;
+    }
+    .offer__checkout:hover { background: #194e33; }
+    .offer__checkout:focus-visible { outline: 3px solid #653615; outline-offset: 4px; }
     .visually-hidden {
       position: absolute;
       width: 1px;
@@ -424,6 +466,16 @@
       <span class="art-join" style="--join-bg: #f2e2d7" aria-hidden="true"></span>
       <img src="assets/social/05-prova.webp" alt="Luca racconta che le schede chiare lo aiutano a preparare cocktail con più sicurezza; sul tavolo, il suo drink accanto all'app aperta su un iPhone." width="1058" height="1058" loading="lazy" decoding="async">
     </section>
+    <span class="art-join art-join--offer" aria-hidden="true"></span>
+    <section class="offer" aria-label="Offerta Kit Completo">
+      <picture>
+        <source type="image/avif" srcset="assets/08-offerta.avif">
+        <img src="assets/08-offerta.webp" alt="Porta il Kit Completo dietro al bancone. Solo oggi, il Kit Completo è a un prezzo speciale, con un unico pagamento e accesso immediato. Sconto a tempo limitato. Prezzo di riferimento: 57 euro." width="1058" height="1260" loading="lazy" decoding="async">
+      </picture>
+      <p class="offer__today">Offerta solo oggi <time data-offer-date hidden></time></p>
+      <img src="assets/08-prezzo.webp" alt="Prezzo dell’offerta: 19 euro e 99 centesimi." width="1058" height="218" loading="lazy" decoding="async">
+      <a class="offer__checkout" href="https://pay.hotmart.com/S108727623L?off=lvzuefsq&amp;checkoutMode=10">SÌ, VOGLIO IL KIT COMPLETO</a>
+    </section>
   </main>
   <script>
     (() => {
@@ -583,6 +635,27 @@
         if (entered && !wasVisible) show(0);
         else schedule();
       }, { threshold: .15 }).observe(section);
+    })();
+    (() => {
+      const date = document.querySelector('[data-offer-date]');
+      const formatter = new Intl.DateTimeFormat('it-IT', {
+        timeZone: 'Europe/Rome',
+        day: '2-digit',
+        month: '2-digit',
+        year: 'numeric',
+      });
+      const updateDate = () => {
+        const parts = Object.fromEntries(formatter.formatToParts(new Date()).map(({ type, value }) => [type, value]));
+        const isoDate = `${parts.year}-${parts.month}-${parts.day}`;
+        if (date.dateTime === isoDate) return;
+        date.dateTime = isoDate;
+        date.textContent = `${parts.day}/${parts.month}/${parts.year}`;
+        date.hidden = false;
+      };
+      updateDate();
+      window.addEventListener('pageshow', updateDate);
+      document.addEventListener('visibilitychange', updateDate);
+      window.setInterval(updateDate, 60_000);
     })();
   </script>
 </body>
