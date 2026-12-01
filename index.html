@@ -7,6 +7,13 @@
   <meta name="description" content="Barman Rispettato: 312 schede visive di cocktail, 13 volumi illustrati e accesso all'app.">
   <title>Barman Rispettato — Kit Completo</title>
   <style>
+    @font-face {
+      font-family: "Oswald Garanzia";
+      src: url("assets/oswald-garanzia.woff2") format("woff2");
+      font-style: normal;
+      font-weight: 600;
+      font-display: swap;
+    }
     :root { color-scheme: light; }
     * { box-sizing: border-box; }
     html { background: #fce2ca; }
@@ -177,8 +184,22 @@
       --join-before: 5%;
       --join-after: 5%;
     }
-    .art-join--offer, .guarantee {
+    .art-join--offer, .guarantee, .preview-panel--more {
       --join-bg: linear-gradient(90deg, #f4e8de, #f2e3da 28%, #f2e3d8 50%, #f2e3da 76%, #f5e6dd);
+    }
+    .preview-panel--more::after {
+      content: "";
+      position: absolute;
+      inset: auto 0 0;
+      height: clamp(50px, 11vw, 128px);
+      background: var(--join-bg);
+      mask-image: linear-gradient(transparent, #000 98%);
+      pointer-events: none;
+    }
+    .preview-panel--more .carousel { z-index: 1; }
+    .preview-panel--more .carousel__viewport::before,
+    .preview-panel--more .carousel__viewport::after {
+      mask-image: linear-gradient(#000 calc(100% - 32px), transparent);
     }
     .art-join--offer {
       --join-before: 3.5%;
@@ -194,7 +215,7 @@
       margin: 0 auto clamp(12px, 2.5vw, 25px);
       max-width: 820px;
       color: #80410d;
-      font: 700 clamp(26px, 4.7vw, 48px)/1.14 Arial, sans-serif;
+      font: 600 clamp(30px, 5.1vw, 52px)/1.13 "Oswald Garanzia", "Arial Narrow", Arial, sans-serif;
       text-wrap: balance;
     }
     .guarantee img {
@@ -510,8 +531,8 @@
       <img src="assets/social/05-prova.webp" alt="Luca racconta che le schede chiare lo aiutano a preparare cocktail con più sicurezza; sul tavolo, il suo drink accanto all'app aperta su un iPhone." width="1058" height="1058" loading="lazy" decoding="async">
     </section>
     <span class="art-join art-join--offer" aria-hidden="true"></span>
-    <section class="preview-panel" aria-label="Altri cocktail del kit">
-      <img src="assets/11-anteprima-extra.webp" alt="Altre schede da scoprire. Altri 20 esempi dalle 312 schede visive, dagli aperitivi ai cocktail moderni." width="1058" height="1250" loading="lazy" decoding="async">
+    <section class="preview-panel preview-panel--more" aria-label="Altri cocktail del kit">
+      <img src="assets/11-anteprima-extra.webp" alt="Non hai ancora deciso? Guarda altri esempi di ciò che riceverai. Sfoglia altre 20 schede tra le 312 del kit, dagli aperitivi ai cocktail moderni." width="1058" height="1250" loading="lazy" decoding="async">
       <div class="carousel" data-carousel role="region" aria-roledescription="carosello" aria-label="Altri 20 esempi di schede cocktail">
         <div class="carousel__viewport">
           <ul class="carousel__track" aria-live="off">
