@@ -320,6 +320,8 @@
     .preview-panel--more .carousel { z-index: 1; }
     .preview-panel--more .carousel__viewport::before,
     .preview-panel--more .carousel__viewport::after {
+      width: min(8%, 64px);
+      opacity: .7;
       mask-image: linear-gradient(#000 calc(100% - 32px), transparent);
     }
     .art-join--offer {
