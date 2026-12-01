@@ -24,7 +24,8 @@
     * { box-sizing: border-box; }
     html { background: #fce2ca; }
     body { margin: 0; min-width: 280px; }
-    main { width: 100%; max-width: 1058px; margin: 0 auto; container-type: inline-size; }
+    main, .site-footer { width: 100%; max-width: 1058px; margin: 0 auto; }
+    main { container-type: inline-size; }
     .section-title {
       margin: 0;
       color: var(--heading-brown);
@@ -314,12 +315,23 @@
       --join-before: 3.5%;
       --join-after: 4%;
     }
-    .faq {
-      padding: clamp(34px, 6vw, 68px) clamp(16px, 5vw, 58px) clamp(46px, 8vw, 86px);
+    .faq, .site-footer {
       background: linear-gradient(90deg, #f0c79f, #f7dabb 20%, #f9e0c2 30%, #ffe9d2 50%, #f9e0c3 70%, #f7dabb 80%, #f1c79f);
-      color: #34251c;
       font-family: Arial, sans-serif;
     }
+    .faq {
+      padding: clamp(34px, 6vw, 68px) clamp(16px, 5vw, 58px) clamp(30px, 5vw, 54px);
+      color: #34251c;
+    }
+    .site-footer {
+      padding: 0 16px clamp(21px, 4vw, 40px);
+      color: #5d3d2a;
+      font-size: clamp(13px, 1.6vw, 15px);
+      line-height: 1.5;
+      text-align: center;
+    }
+    .site-footer p { margin: 0; }
+    .site-footer strong { display: block; color: var(--heading-brown); }
     .faq__inner { max-width: 820px; margin: 0 auto; }
     .faq h2 {
       margin: 0 0 clamp(18px, 4vw, 34px);
@@ -901,6 +913,9 @@
       </div>
     </section>
   </main>
+  <footer class="site-footer">
+    <p><strong>Il Barman Rispettato</strong> Prodotto digitale. Pagamento tramite Hotmart.</p>
+  </footer>
   <script>
     document.querySelectorAll('[data-carousel]').forEach(carousel => {
       const viewport = carousel.querySelector('.carousel__viewport');
