@@ -205,6 +205,67 @@
       --join-before: 3.5%;
       --join-after: 4%;
     }
+    .faq {
+      padding: clamp(34px, 6vw, 68px) clamp(16px, 5vw, 58px) clamp(46px, 8vw, 86px);
+      background: linear-gradient(90deg, #f0c79f, #f7dabb 20%, #f9e0c2 30%, #ffe9d2 50%, #f9e0c3 70%, #f7dabb 80%, #f1c79f);
+      color: #34251c;
+      font-family: Arial, sans-serif;
+    }
+    .faq__inner { max-width: 820px; margin: 0 auto; }
+    .faq h2 {
+      margin: 0 0 clamp(18px, 4vw, 34px);
+      color: #80410d;
+      font: 400 clamp(32px, 5.8vw, 61px)/1.05 Impact, "Arial Narrow", Arial, sans-serif;
+      text-align: center;
+      text-wrap: balance;
+    }
+    .faq details {
+      border: 1px solid #fff5e7;
+      border-radius: 15px;
+      background: linear-gradient(#fff4e4, #ffead2);
+      box-shadow: 0 2px 5px #7b451923;
+    }
+    .faq details + details { margin-top: 10px; }
+    .faq summary {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: clamp(12px, 2.5vw, 20px) clamp(13px, 2.9vw, 24px);
+      border-radius: 14px;
+      color: #60300e;
+      font-size: clamp(15px, 2.4vw, 22px);
+      font-weight: 700;
+      line-height: 1.3;
+      list-style: none;
+      cursor: pointer;
+    }
+    .faq summary::-webkit-details-marker { display: none; }
+    .faq summary:focus-visible { outline: 2px solid #80410d; outline-offset: -4px; }
+    .faq__chevron {
+      display: grid;
+      place-items: center;
+      flex: 0 0 29px;
+      height: 29px;
+      border-radius: 7px;
+      background: #f1d4ae;
+    }
+    .faq__chevron::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border: solid #80410d;
+      border-width: 0 2px 2px 0;
+      transform: translateX(-1px) rotate(-45deg);
+    }
+    .faq details[open] .faq__chevron::before { transform: translateY(-1px) rotate(45deg); }
+    .faq__answer {
+      margin: 0;
+      padding: 0 clamp(13px, 2.9vw, 24px) clamp(15px, 2.5vw, 22px);
+      font-size: clamp(15px, 2.1vw, 19px);
+      line-height: 1.55;
+    }
+    .faq__answer a { color: #80410d; font-weight: 700; text-underline-offset: .16em; }
     .guarantee {
       padding: clamp(22px, 5vw, 48px) 0 clamp(25px, 5vw, 48px);
       background: var(--join-bg);
@@ -599,6 +660,44 @@
         <source type="image/avif" srcset="assets/10-riepilogo.avif">
         <img src="assets/10-riepilogo.webp" alt="Ecco cosa ricevi con il Kit Completo. 312 schede visive di cocktail con ingredienti, dosi, bicchiere, ghiaccio e preparazione passo dopo passo. 13 volumi illustrati, dai classici agli analcolici, organizzati per stile. Accesso all’app per barman, per cercare ricette e salvare i preferiti da cellulare o computer. 4 guide bonus su cristalleria, conversazioni al banco, gestione del turno e 20 cocktail per iniziare. Accesso digitale immediato dopo la conferma di Hotmart con l’e-mail dell’acquisto." width="1058" height="1072" loading="lazy" decoding="async">
       </picture>
+    </section>
+    <section class="faq" id="faq" aria-labelledby="faq-title">
+      <div class="faq__inner">
+        <h2 id="faq-title">Domande frequenti</h2>
+
+        <details name="faq">
+          <summary>Cosa include il Kit Completo?<span class="faq__chevron" aria-hidden="true"></span></summary>
+          <p class="faq__answer">Ricevi 312 schede visive in 13 volumi illustrati e l’accesso all’app per cercare ricette e salvare i preferiti. Sono incluse 4 guide bonus: Il Codice della Cristalleria, Conversazioni da Bartender, Operazione Senza Caos e I 20 Cocktail per Iniziare.</p>
+        </details>
+        <details name="faq">
+          <summary>Serve esperienza per iniziare?<span class="faq__chevron" aria-hidden="true"></span></summary>
+          <p class="faq__answer">Puoi partire da zero. Le schede mostrano ingredienti, dosi, bicchiere, ghiaccio e preparazione passo dopo passo. La guida ai primi 20 cocktail ti dà un punto di partenza per fare pratica.</p>
+        </details>
+        <details name="faq">
+          <summary>È utile anche se lavoro già al bar?<span class="faq__chevron" aria-hidden="true"></span></summary>
+          <p class="faq__answer">Sì. Puoi usarlo per ripassare le ricette e consultare dosi, tecniche, bicchieri e guarnizioni. Le guide ti aiutano anche con il servizio e l’organizzazione del turno.</p>
+        </details>
+        <details name="faq">
+          <summary>Posso usarlo dal cellulare al bar?<span class="faq__chevron" aria-hidden="true"></span></summary>
+          <p class="faq__answer">Sì. Puoi cercare un cocktail dal cellulare e aprire la sua scheda per controllare dosi e passaggi durante il turno. L’app è disponibile anche da computer.</p>
+        </details>
+        <details name="faq">
+          <summary>È un corso con attestato?<span class="faq__chevron" aria-hidden="true"></span></summary>
+          <p class="faq__answer">Il Kit Completo è un ricettario digitale con schede illustrate e guide pratiche da studiare e consultare. Non rilascia un attestato.</p>
+        </details>
+        <details name="faq">
+          <summary>Come e quando ricevo l’accesso?<span class="faq__chevron" aria-hidden="true"></span></summary>
+          <p class="faq__answer">Dopo la conferma del pagamento, Hotmart invia le istruzioni di accesso all’indirizzo che hai usato per acquistare. Usa lo stesso indirizzo per creare il tuo account nell’app.</p>
+        </details>
+        <details name="faq">
+          <summary>Il pagamento è unico?<span class="faq__chevron" aria-hidden="true"></span></summary>
+          <p class="faq__answer">Il Kit Completo si acquista con un solo pagamento su Hotmart, senza rinnovi mensili o annuali.</p>
+        </details>
+        <details name="faq">
+          <summary>Come posso chiedere un rimborso?<span class="faq__chevron" aria-hidden="true"></span></summary>
+          <p class="faq__answer">Puoi richiedere il rimborso integrale entro 7 giorni dall’acquisto. Accedi al <a href="https://refund.hotmart.com/">portale rimborsi di Hotmart</a> e inserisci il numero di transazione che trovi nell’e-mail di conferma.</p>
+        </details>
+      </div>
     </section>
   </main>
   <script>
