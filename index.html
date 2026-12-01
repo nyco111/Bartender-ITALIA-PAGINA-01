@@ -43,10 +43,10 @@
       .section-title__accent { background: none; color: CanvasText; }
     }
     .section-kicker {
-      margin: 0 0 .5em;
+      margin: 0 0 .45em;
       color: var(--heading-brown);
-      font: 400 clamp(8px, 2.25cqw, 24px)/1.1 var(--heading-font);
-      letter-spacing: .04em;
+      font: 400 clamp(16px, 4.5cqw, 42px)/1.1 var(--heading-font);
+      letter-spacing: .025em;
       text-transform: uppercase;
     }
     .art-titled { position: relative; }
@@ -95,9 +95,12 @@
       --art-background: radial-gradient(ellipse at 50% 85%, #fceadb 10%, #fee4c9 62%, #fbd5b2);
     }
     .art-title--volumes {
-      --art-start: 4.3cqw;
+      --art-start: 0cqw;
       --art-end: 27.9cqw;
-      --art-background: radial-gradient(ellipse at 50% 75%, #ffe8cf 8%, #fce1c5 66%, #f9daba);
+      --art-fade-top: 0px;
+      --art-fade-bottom: 3cqw;
+      --art-background: linear-gradient(90deg, #ffe0c0, #fdddbd 5%, #fde6cc 25%, #fde8cf 50%, #fde6cc 75%, #fcdbb8 95%, #ffdfbb);
+      padding-top: 2cqw;
     }
     .art-title--preview {
       --art-start: 2.6cqw;
@@ -508,11 +511,6 @@
       }
     }
     .offer__checkout:focus-visible { outline: 3px solid #653615; outline-offset: 4px; }
-    .app-section .section-kicker {
-      margin-bottom: .45em;
-      font-size: clamp(16px, 4.5cqw, 42px);
-      letter-spacing: .025em;
-    }
     .app-section__intro {
       max-width: 30em;
       margin: .65em auto 0;
