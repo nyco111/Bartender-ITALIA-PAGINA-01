@@ -78,9 +78,13 @@
       --art-start: 13.7cqw;
       --art-end: 37cqw;
       --art-fade-top: 1.4cqw;
-      --art-fade-bottom: 1.7cqw;
+      --art-fade-bottom: .6cqw;
       --heading-size: 10cqw;
       --art-background: linear-gradient(90deg, #f8d8bd, #fcebdc 28%, #fef0e3 50%, #fceadd 72%, #f3ceb1);
+    }
+    .art-title--hero::before {
+      /* End the fade in the gap above the subtitle in the artwork. */
+      inset-block-end: 1cqw;
     }
     .art-title--pain {
       --art-start: 9.8cqw;
