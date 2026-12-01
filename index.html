@@ -1048,95 +1048,150 @@
       const progressFill = carousel.querySelector('.carousel__progress-fill');
       const slides = [...track.children];
       const count = slides.length;
-      const firstClone = slides[0].cloneNode(true);
-      const lastClone = slides[count - 1].cloneNode(true);
-      firstClone.setAttribute('aria-hidden', 'true');
-      lastClone.setAttribute('aria-hidden', 'true');
-      firstClone.inert = true;
-      lastClone.inert = true;
-      track.prepend(lastClone);
-      track.append(firstClone);
-
+      const cycleDuration = 52_000;
+      const cardDuration = cycleDuration / count;
+      const pauseDuration = 6000;
       const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
-      let index = 1;
-      let timer;
-      let progressAnimation;
-      let moving = false;
-      let visible = false;
-      let nextDelay = 3000;
 
-      function setPosition(animate) {
-        const slide = track.children[index];
-        const x = (viewport.clientWidth - slide.offsetWidth) / 2 - slide.offsetLeft;
-        track.style.transition = animate ? 'transform 650ms cubic-bezier(.2,.7,.2,1)' : 'none';
-        track.style.transform = `translate3d(${Math.round(x)}px,0,0)`;
+      function cloneSlide(slide) {
+        const clone = slide.cloneNode(true);
+        clone.setAttribute('aria-hidden', 'true');
+        clone.inert = true;
+        return clone;
       }
 
-      function preloadNearby() {
+      // Keep both neighboring cards visible when the loop or an arrow crosses the seam.
+      const trailingClones = slides.slice(0, 2).map(cloneSlide);
+      const leadingClones = slides.slice(-2).map(cloneSlide);
+      track.prepend(...leadingClones);
+      track.append(...trailingClones);
+
+      const drift = track.animate([], { duration: cycleDuration, iterations: Infinity });
+      const cycleProgress = progressFill.animate(
+        [
+          { transform: 'scaleX(.04)', opacity: 1 },
+          { transform: 'scaleX(1)', opacity: 1 }
+        ],
+        { duration: cycleDuration, iterations: Infinity }
+      );
+      drift.pause();
+      cycleProgress.pause();
+
+      let startX;
+      let cardStep;
+      let visible = false;
+      let manualMove;
+      let manualPause;
+
+      function position() {
+        return ((drift.currentTime ?? 0) % cycleDuration) / cardDuration;
+      }
+
+      function transform(cardPosition) {
+        return 'translate3d(' + (startX - cardPosition * cardStep) + 'px,0,0)';
+      }
+
+      function preloadNearby(cardPosition) {
+        const index = Math.floor(cardPosition) + leadingClones.length;
         for (const offset of [-1, 0, 1, 2]) {
           const image = track.children[index + offset]?.querySelector('img');
           if (image) image.loading = 'eager';
         }
       }
 
-      function schedule() {
-        clearTimeout(timer);
-        progressAnimation?.cancel();
-        progressFill.style.opacity = reducedMotion.matches ? '1' : '0';
-        progressFill.style.transform = reducedMotion.matches ? 'scaleX(1)' : 'scaleX(.04)';
-        if (visible && !document.hidden && !reducedMotion.matches && !moving) {
-          progressAnimation = progressFill.animate(
-            [
-              { transform: 'scaleX(.04)', opacity: 0, offset: 0 },
-              { transform: 'scaleX(.04)', opacity: 1, offset: .12 },
-              { transform: 'scaleX(1)', opacity: 1, offset: 1 }
-            ],
-            { duration: nextDelay, easing: 'linear', fill: 'forwards' }
-          );
-          timer = setTimeout(() => move(1), nextDelay);
+      function updatePlayback() {
+        const canDrift = visible && !document.hidden && !reducedMotion.matches && !manualMove && !manualPause;
+        if (!canDrift) {
+          drift.pause();
+          cycleProgress.pause();
+        } else if (drift.playState !== 'running') {
+          cycleProgress.currentTime = drift.currentTime;
+          drift.play();
+          cycleProgress.play();
         }
       }
 
-      function finishMove() {
-        if (index === count + 1) index = 1;
-        if (index === 0) index = count;
-        setPosition(false);
-        moving = false;
-        preloadNearby();
-        schedule();
+      function updateLayout() {
+        const first = slides[0].getBoundingClientRect();
+        const firstRepeat = trailingClones[0].getBoundingClientRect();
+        startX = (viewport.clientWidth - first.width) / 2 - (first.left - track.getBoundingClientRect().left);
+        cardStep = (firstRepeat.left - first.left) / count;
+        drift.effect.setKeyframes([{ transform: transform(0) }, { transform: transform(count) }]);
+        manualMove?.finish();
       }
 
-      function move(direction, manual = false) {
-        if (moving) return;
-        nextDelay = manual ? 6000 : 3000;
-        clearTimeout(timer);
-        progressAnimation?.cancel();
-        progressFill.style.opacity = '0';
-        progressFill.style.transform = 'scaleX(.04)';
-        moving = true;
-        index += direction;
-        preloadNearby();
-        setPosition(!reducedMotion.matches);
-        if (reducedMotion.matches) finishMove();
+      function move(direction) {
+        if (manualMove) return;
+
+        manualPause?.cancel();
+        manualPause = undefined;
+        drift.pause();
+        cycleProgress.pause();
+        cycleProgress.currentTime = 0;
+
+        const current = position();
+        const target = direction > 0 ? Math.floor(current) + 1 : Math.ceil(current) - 1;
+        preloadNearby(target);
+
+        function finishMove() {
+          drift.currentTime = ((target + count) % count) * cardDuration;
+          manualMove?.cancel();
+          manualMove = undefined;
+
+          if (!reducedMotion.matches) {
+            const pauseProgress = progressFill.animate(
+              [
+                { transform: 'scaleX(.04)', opacity: 0, offset: 0 },
+                { transform: 'scaleX(.04)', opacity: 1, offset: .12 },
+                { transform: 'scaleX(1)', opacity: 1, offset: 1 }
+              ],
+              { duration: pauseDuration, fill: 'both' }
+            );
+            manualPause = pauseProgress;
+            pauseProgress.onfinish = () => {
+              if (manualPause !== pauseProgress) return;
+              pauseProgress.cancel();
+              manualPause = undefined;
+              cycleProgress.currentTime = drift.currentTime;
+              updatePlayback();
+            };
+          } else {
+            cycleProgress.currentTime = drift.currentTime;
+          }
+          updatePlayback();
+        }
+
+        if (reducedMotion.matches) {
+          finishMove();
+          return;
+        }
+
+        manualMove = track.animate(
+          [{ transform: transform(current) }, { transform: transform(target) }],
+          { duration: 650, easing: 'cubic-bezier(.2,.7,.2,1)', fill: 'both' }
+        );
+        manualMove.onfinish = finishMove;
       }
 
-      track.addEventListener('transitionend', event => {
-        if (event.target === track && event.propertyName === 'transform') finishMove();
+      carousel.querySelector('.carousel__arrow--prev').addEventListener('click', () => move(-1));
+      carousel.querySelector('.carousel__arrow--next').addEventListener('click', () => move(1));
+      document.addEventListener('visibilitychange', updatePlayback);
+      reducedMotion.addEventListener('change', () => {
+        if (reducedMotion.matches) {
+          manualPause?.cancel();
+          manualPause = undefined;
+          manualMove?.finish();
+          cycleProgress.currentTime = drift.currentTime;
+        }
+        updatePlayback();
       });
-      carousel.querySelector('.carousel__arrow--prev').addEventListener('click', () => move(-1, true));
-      carousel.querySelector('.carousel__arrow--next').addEventListener('click', () => move(1, true));
-      document.addEventListener('visibilitychange', schedule);
-      reducedMotion.addEventListener('change', schedule);
-      new ResizeObserver(() => {
-        if (moving) finishMove();
-        else setPosition(false);
-      }).observe(viewport);
-      new IntersectionObserver(entries => {
-        visible = entries[0].isIntersecting;
-        if (visible) preloadNearby();
-        schedule();
+      new ResizeObserver(updateLayout).observe(viewport);
+      new IntersectionObserver(([entry]) => {
+        visible = entry.isIntersecting;
+        if (visible) preloadNearby(position());
+        updatePlayback();
       }, { threshold: .25 }).observe(carousel);
-      setPosition(false);
+      updateLayout();
     });
     (() => {
       const section = document.querySelector('[data-app-preview]');
