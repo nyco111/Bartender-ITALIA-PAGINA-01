@@ -28,6 +28,7 @@
       --heading-amber: linear-gradient(180deg, #be6e12 14%, #ab5809 54%, #803b09 94%);
       --offer-background: linear-gradient(90deg, #f7d7b7, #fce0c3 16%, #ffebd8 50%, #fce0c3 84%, #f7d7b7);
       --offer-join-tint: rgb(202 118 45 / .23);
+      --preview-background: #fbd9bc url('assets/app/section-bg.webp') center top / 100% 2px repeat-y;
       --reviews-intro-background: linear-gradient(90deg, #fce2c9, #ffefdc 50%, #fce2c9);
     }
     * { box-sizing: border-box; }
@@ -109,6 +110,10 @@
       --heading-size: 7.7cqw;
       --art-background: radial-gradient(ellipse at 50% 85%, #fceadb 10%, #fee4c9 62%, #fbd5b2);
     }
+    .volumes-panel { background: var(--preview-background); }
+    .volumes-panel > img {
+      mask-image: linear-gradient(#000 calc(100% - 2.7cqw), transparent);
+    }
     .art-title--volumes {
       --art-start: 0cqw;
       --art-end: 27.9cqw;
@@ -120,7 +125,7 @@
     .art-title--preview {
       --art-start: 2.6cqw;
       --art-end: 30.5cqw;
-      --art-background: radial-gradient(ellipse at 50% 52%, #ffe9d3 12%, #fee5c8 66%, #ffe0bd);
+      --art-background: var(--preview-background);
     }
     .art-title--reviews {
       --art-start: 7.1cqw;
@@ -148,7 +153,7 @@
       position: relative;
       overflow: hidden;
       padding-bottom: 38%;
-      background: #fbd9bc url('assets/app/section-bg.webp') center top / 100% 2px repeat-y;
+      background: var(--preview-background);
     }
     .carousel {
       position: absolute;
@@ -768,7 +773,7 @@
         <h2 class="section-title">Quando arriva un ordine, sai <span class="section-title__accent">subito dove trovare la ricetta.</span></h2>
       </header>
     </div>
-    <div class="art-titled">
+    <div class="art-titled volumes-panel">
       <img src="assets/04-volumi.webp" alt="I tredici volumi illustrati del kit, allineati in una colonna con esempi di cocktail e descrizioni accanto." width="1058" height="4850" loading="lazy">
       <header class="art-title art-title--volumes">
         <p class="section-kicker">Il Kit Completo</p>
