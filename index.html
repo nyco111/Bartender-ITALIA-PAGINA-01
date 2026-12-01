@@ -685,7 +685,54 @@
       .app-section__progress { bottom: auto; }
     }
   </style>
-<script async src="https://ufnidrfadatbtvfhektu.supabase.co/functions/v1/receiver/tk.js?site=st5a3d7202b76388f7"></script></head>
+<script async src="https://ufnidrfadatbtvfhektu.supabase.co/functions/v1/receiver/tk.js?site=st5a3d7202b76388f7"></script><!-- genie:pixel:start -->
+<!-- Meta Pixel (rastreador próprio). Cole DEPOIS do código do tk.js. Se mudar IDs ou regras, gere e cole de novo. Purchase nunca sai do navegador: vem do servidor. -->
+<script>
+(function (w, d) {
+  var IDS = ["1849066186105445"], RULES = {"page_view":true,"view_content":true,"lead":{"type":"click","selector":"","texts":["SEE EVERYTHING INCLUDED IN THE KIT","VER TODO LO QUE INCLUYE EL KIT","SÌ VOGLIO IL KIT COMPLETO"]},"add_to_cart":false,"initiate_checkout":{"destinations":["pay.hotmart.com","B108557079V","G108562724X","W108163074I","E108129542E","S108727623L"],"keywords":[]}};
+  if (!w.fbq) { // biblioteca oficial da Meta (equivalente ao código-base padrão)
+    var q = w.fbq = function () { q.callMethod ? q.callMethod.apply(q, arguments) : q.queue.push(arguments); };
+    if (!w._fbq) w._fbq = q; q.push = q; q.loaded = true; q.version = '2.0'; q.queue = [];
+    var s = d.createElement('script'); s.async = true; s.src = 'https://connect.facebook.net/en_US/fbevents.js'; (d.head || d.documentElement).appendChild(s);
+  }
+  // já inicializado? olha o estado da biblioteca E a fila do código-base, que ainda não foi processada se o fbevents não carregou.
+  var known = (w.fbq.getState && w.fbq.getState().pixels || []).map(function (p) { return String(p.id); })
+    .concat([].slice.call(w.fbq.queue || []).filter(function (c) { return c && c[0] === 'init'; }).map(function (c) { return String(c[1]); }));
+  IDS.forEach(function (id) { if (known.indexOf(id) < 0) w.fbq('init', id); }); // não inicializa de novo um Pixel já presente na página
+  function track(name, id) { IDS.forEach(function (p) { w.fbq('trackSingle', p, name, {}, id ? { eventID: id } : undefined); }); } // só para os nossos Pixels
+  function hit(sel, e) { return e.target && e.target.closest && e.target.closest(sel); }
+  // Casa pelo texto visível do botão: acentos e caixa ignorados, basta o texto conter o trecho configurado.
+  function norm(s) { return String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\s+/g, ' ').trim().toLowerCase(); }
+  function hitText(list, e) {
+    if (!list || !list.length || !e.target || !e.target.closest) return false;
+    var el = e.target.closest('a,button,[role=button],input[type=submit],form') || e.target;
+    var txt = norm(el.innerText || el.textContent || el.value || '');
+    if (!txt) return false;
+    return list.some(function (x) { var n = norm(x); return n && txt.indexOf(n) > -1; });
+  }
+  function fired(key) { try { if (w.sessionStorage.getItem(key)) return true; w.sessionStorage.setItem(key, '1'); } catch (x) {} return false; }
+  if (RULES.page_view) track('PageView');
+  if (RULES.view_content) track('ViewContent');
+  if (RULES.lead) d.addEventListener(RULES.lead.type, function (e) {
+    if (!(RULES.lead.selector && hit(RULES.lead.selector, e)) && !hitText(RULES.lead.texts, e)) return;
+    if (fired('tk_lead_' + ((w.tk && w.tk.clickId && w.tk.clickId()) || 'x'))) return; // um Lead por visita
+    track('Lead', 'lead-' + Date.now());
+  }, true);
+  if (RULES.add_to_cart) d.addEventListener(RULES.add_to_cart.type, function (e) {
+    if (!(RULES.add_to_cart.selector && hit(RULES.add_to_cart.selector, e)) && !hitText(RULES.add_to_cart.texts, e)) return;
+    track('AddToCart', 'atc-' + Date.now());
+  }, true);
+  if (RULES.initiate_checkout) d.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest ? e.target.closest('a[href]') : null, cid = w.tk && w.tk.clickId && w.tk.clickId();
+    if (!a || !cid) return; // sem o ID do clique do tk.js não há como deduplicar com o servidor
+    var href = a.href.toLowerCase(), all = RULES.initiate_checkout.destinations.concat(RULES.initiate_checkout.keywords);
+    if (!all.some(function (x) { return href.indexOf(x.toLowerCase()) > -1; })) return;
+    try { if (w.sessionStorage.getItem('tk_ic_' + cid)) return; w.sessionStorage.setItem('tk_ic_' + cid, '1'); } catch (x) {}
+    track('InitiateCheckout', 'ic-' + cid); // mesmo event_id do evento de servidor => a Meta conta uma vez só
+  }, true);
+})(window, document);
+</script>
+<!-- genie:pixel:end --></head>
 <body>
   <main aria-label="Presentazione del Kit Completo Barman Rispettato">
     <div class="art-titled">
