@@ -134,10 +134,8 @@
     .art-title--bonuses {
       --art-start: 2.1cqw;
       --art-end: 16.6cqw;
-      --art-fade-top: 1.7cqw;
-      --art-fade-bottom: 1.35cqw;
       --heading-size: 6.25cqw;
-      --art-background: radial-gradient(ellipse at 50% 95%, #ffead6 15%, #f7d7b7 68%, #edc09a);
+      --art-background: transparent;
     }
     .art-title--recap {
       --art-start: 5.2cqw;
@@ -503,11 +501,16 @@
       background: linear-gradient(180deg, transparent, rgb(202 118 45 / .07) 48%, var(--offer-join-tint))
         center bottom / 100% clamp(32px, 5vw, 54px) no-repeat;
     }
+    .offer:has(+ .bonus-guides) .offer__action {
+      padding-bottom: clamp(104px, 15vw, 164px);
+      background: linear-gradient(transparent, rgb(202 118 45 / .17) 55%, transparent)
+        center bottom clamp(12px, 2cqw, 24px) / 100% clamp(36px, 5.5vw, 62px) no-repeat;
+    }
     .bonus-guides {
-      background: linear-gradient(var(--offer-join-tint), var(--offer-join-tint)), var(--offer-background);
+      background: var(--offer-background);
     }
     .bonus-guides img {
-      mask-image: linear-gradient(transparent, #000 min(2.75vw, 29px));
+      mask-image: linear-gradient(transparent 16.5cqw, #000 18cqw);
     }
     .offer__checkout {
       display: flex;
