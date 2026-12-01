@@ -77,7 +77,7 @@
       --art-fade-top: 1.4cqw;
       --art-fade-bottom: 1.7cqw;
       --heading-size: 10cqw;
-      --art-background: radial-gradient(ellipse at 50% 65%, #fff5ed 16%, #ffeddf 58%, #f6d3b8);
+      --art-background: linear-gradient(90deg, #f8d8bd, #fcebdc 28%, #fef0e3 50%, #fceadd 72%, #f3ceb1);
     }
     .art-title--pain {
       --art-start: 9.8cqw;
@@ -113,11 +113,6 @@
       --art-start: 3cqw;
       --art-end: 29.2cqw;
       --art-background: linear-gradient(#f4e7db, transparent 55%), radial-gradient(ellipse at 50% 90%, #fde8cf 15%, #fde6cc 55%, #ffdfbf);
-    }
-    .art-title--offer {
-      --art-start: 3.1cqw;
-      --art-end: 23cqw;
-      --art-background: radial-gradient(ellipse at 50% 90%, #ffebd8 18%, #f9dfc5 66%, #f4e5d6);
     }
     .art-title--bonuses {
       --art-start: 2.1cqw;
@@ -296,7 +291,7 @@
       --join-before: 5%;
       --join-after: 5%;
     }
-    .art-join--offer, .guarantee, .preview-panel--more {
+    .art-join--offer, .guarantee, .offer__intro, .preview-panel--more {
       --join-bg: linear-gradient(90deg, #f4e8de, #f2e3da 28%, #f2e3d8 50%, #f2e3da 76%, #f5e6dd);
     }
     .preview-panel--more::after {
@@ -422,8 +417,33 @@
       text-align: center;
       background: #ffe5ce var(--offer-background);
     }
+    .offer__intro {
+      position: relative;
+      display: grid;
+      align-content: center;
+      gap: clamp(10px, 2.4cqw, 25px);
+      min-height: 36.5cqw;
+      padding: clamp(19px, 4.5cqw, 48px) 5% clamp(12px, 2.7cqw, 28px);
+    }
+    .offer__intro::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: var(--join-bg);
+      mask-image: linear-gradient(#000, transparent 72%);
+    }
+    .offer__intro > * { position: relative; }
+    .offer__intro p {
+      max-width: 25em;
+      margin: 0 auto;
+      color: #34251c;
+      font: 400 clamp(13px, 3.4cqw, 36px)/1.32 Arial, sans-serif;
+      text-wrap: balance;
+    }
     .offer picture, .offer img { display: block; }
     .offer img { width: 100%; height: auto; }
+    .offer__art { overflow: hidden; }
+    .offer__art img { margin-top: -36.5cqw; }
     .offer__today {
       width: fit-content;
       margin: clamp(9px, 2vw, 20px) auto clamp(5px, 1vw, 11px);
@@ -488,6 +508,11 @@
       }
     }
     .offer__checkout:focus-visible { outline: 3px solid #653615; outline-offset: 4px; }
+    .app-section .section-kicker {
+      margin-bottom: .45em;
+      font-size: clamp(16px, 4.5cqw, 42px);
+      letter-spacing: .025em;
+    }
     .app-section__intro {
       max-width: 30em;
       margin: .65em auto 0;
@@ -810,17 +835,15 @@
       <img src="assets/09-garanzia.webp" alt="" width="640" height="628" loading="lazy" decoding="async">
       <p>Se il Kit Completo non fa per te, puoi richiedere il <strong>rimborso integrale entro 7 giorni dall’acquisto</strong>. Accedi al <a href="https://refund.hotmart.com/">portale rimborsi di Hotmart</a> con il numero di transazione che trovi nell’e-mail di conferma e segui le istruzioni.</p>
     </section>
-    <span class="art-join art-join--offer" aria-hidden="true"></span>
     <section class="offer" aria-label="Offerta Kit Completo">
-      <div class="art-titled">
-        <picture>
-          <source type="image/avif" srcset="assets/08-offerta.avif">
-          <img src="assets/08-offerta.webp" alt="Solo oggi, il Kit Completo è a un prezzo speciale, con un unico pagamento e accesso immediato. Sconto a tempo limitato. Prezzo di riferimento: 57 euro." width="1058" height="1260" loading="lazy" decoding="async">
-        </picture>
-        <header class="art-title art-title--offer">
-          <h2 class="section-title">Porta il Kit Completo <span class="section-title__accent">dietro al bancone</span></h2>
-        </header>
-      </div>
+      <header class="offer__intro">
+        <h2 class="section-title">Porta il Kit Completo <span class="section-title__accent">dietro al bancone</span></h2>
+        <p>Solo oggi, il Kit Completo è a un prezzo speciale, con un unico pagamento e accesso immediato.</p>
+      </header>
+      <picture class="offer__art">
+        <source type="image/avif" srcset="assets/08-offerta.avif">
+        <img src="assets/08-offerta.webp" alt="Mockup del Kit Completo. Sconto a tempo limitato. Prezzo di riferimento: 57 euro." width="1058" height="1260" loading="lazy" decoding="async">
+      </picture>
       <p class="offer__today">Offerta solo oggi <time data-offer-date hidden></time></p>
       <img src="assets/08-prezzo.webp" alt="Prezzo dell’offerta: 19 euro e 99 centesimi." width="1058" height="218" loading="lazy" decoding="async">
       <div class="offer__action">
