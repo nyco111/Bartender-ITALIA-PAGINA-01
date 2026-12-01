@@ -19,6 +19,7 @@
       --heading-font: Anton, Impact, "Arial Narrow", sans-serif;
       --heading-brown: #743b13;
       --heading-amber: linear-gradient(180deg, #be6e12 14%, #ab5809 54%, #803b09 94%);
+      --offer-background: linear-gradient(90deg, #f7d7b7, #fce0c3 16%, #ffebd8 50%, #fce0c3 84%, #f7d7b7);
     }
     * { box-sizing: border-box; }
     html { background: #fce2ca; }
@@ -294,15 +295,12 @@
       --join-before: 5%;
       --join-after: 5%;
     }
-    .art-join--offer, .guarantee, .offer__intro, .preview-panel--more {
-      --join-bg: linear-gradient(90deg, #f4e8de, #f2e3da 28%, #f2e3d8 50%, #f2e3da 76%, #f5e6dd);
-    }
     .preview-panel--more::after {
       content: "";
       position: absolute;
       inset: auto 0 0;
       height: clamp(50px, 11vw, 128px);
-      background: var(--join-bg);
+      background: var(--offer-background);
       mask-image: linear-gradient(transparent, #000 98%);
       pointer-events: none;
     }
@@ -312,6 +310,7 @@
       mask-image: linear-gradient(#000 calc(100% - 32px), transparent);
     }
     .art-join--offer {
+      --join-bg: linear-gradient(90deg, #f4e8de, #f2e3da 28%, #f2e3d8 50%, #f2e3da 76%, #f5e6dd);
       --join-before: 3.5%;
       --join-after: 4%;
     }
@@ -390,7 +389,7 @@
     }
     .guarantee {
       padding: clamp(22px, 5vw, 48px) 0 clamp(25px, 5vw, 48px);
-      background: var(--join-bg);
+      background: var(--offer-background);
       text-align: center;
     }
     .guarantee h2, .guarantee p { width: calc(100% - 36px); }
@@ -413,7 +412,6 @@
     }
     .guarantee a { color: #80410d; font-weight: 700; text-underline-offset: .16em; }
     .offer, .bonus-guides {
-      --offer-background: linear-gradient(90deg, #f7d7b7, #fce0c3 16%, #ffebd8 50%, #fce0c3 84%, #f7d7b7);
       --offer-join-tint: rgb(202 118 45 / .23);
     }
     .offer {
@@ -421,21 +419,12 @@
       background: #ffe5ce var(--offer-background);
     }
     .offer__intro {
-      position: relative;
       display: grid;
       align-content: center;
       gap: clamp(10px, 2.4cqw, 25px);
       min-height: 36.5cqw;
       padding: clamp(19px, 4.5cqw, 48px) 5% clamp(12px, 2.7cqw, 28px);
     }
-    .offer__intro::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: var(--join-bg);
-      mask-image: linear-gradient(#000, transparent 72%);
-    }
-    .offer__intro > * { position: relative; }
     .offer__intro p {
       max-width: 25em;
       margin: 0 auto;
@@ -827,7 +816,6 @@
         <div class="carousel__progress" aria-hidden="true"><span class="carousel__progress-fill"></span></div>
       </div>
     </section>
-    <span class="art-join art-join--offer" aria-hidden="true"></span>
     <section class="guarantee" aria-labelledby="garanzia-title">
       <h2 id="garanzia-title" class="section-title">Garanzia incondizionata di 7 giorni</h2>
       <img src="assets/09-garanzia.webp" alt="" width="640" height="628" loading="lazy" decoding="async">
