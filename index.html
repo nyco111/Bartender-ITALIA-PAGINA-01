@@ -478,6 +478,42 @@
       text-underline-offset: .16em;
     }
     .offer__today time[hidden] { display: none; }
+    .offer__price {
+      display: flex;
+      align-items: baseline;
+      justify-content: center;
+      margin: 0;
+      color: #008000;
+      font: 400 clamp(59px, 16cqw, 170px)/1.05 var(--heading-font);
+      white-space: nowrap;
+    }
+    .offer__price [data-offer-currency] { margin-right: .22em; font-size: .44em; }
+    .offer__price [data-offer-fraction] { font-size: .52em; }
+    .offer__price-note {
+      margin: clamp(6px, 1.4cqw, 14px) 16px 0;
+      color: #5b3c28;
+      font: 400 clamp(12px, 1.75cqw, 18px)/1.4 Arial, sans-serif;
+    }
+    .offer__market {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      max-width: calc(100% - 32px);
+      margin: clamp(8px, 1.8cqw, 18px) auto 5px;
+      color: #5b3c28;
+      font: 400 clamp(12px, 1.65cqw, 17px)/1.3 Arial, sans-serif;
+    }
+    .offer__market[hidden] { display: none; }
+    .offer__market select {
+      min-width: 0;
+      max-width: min(46vw, 240px);
+      padding: .48em .55em;
+      border: 1px solid #ad805f;
+      border-radius: 6px;
+      background: #fff4e7;
+      color: #34251c;
+      font: inherit;
+    }
     .offer__action {
       padding: clamp(8px, 1.5vw, 16px) 0 clamp(72px, 11vw, 118px);
       background: linear-gradient(180deg, transparent, rgb(202 118 45 / .07) 48%, var(--offer-join-tint))
@@ -848,14 +884,18 @@
     <section class="offer" aria-label="Offerta Kit Completo">
       <header class="offer__intro">
         <h2 class="section-title">Non perdere questa occasione! <span class="section-title__accent">312 ricette di cocktail spiegate passo per passo</span></h2>
-        <p>Solo oggi, il Kit Completo è tuo a <strong>19,99&nbsp;€ anziché 57,00&nbsp;€</strong>. Paghi una volta sola e accedi subito alle 312 schede illustrate, all’app e alle 4 guide bonus.</p>
+        <p>Solo oggi, il Kit Completo è tuo a <strong data-offer-inline-price>19,99&nbsp;€</strong>. Paghi una volta sola e accedi subito alle 312 schede illustrate, all’app e alle 4 guide bonus.</p>
       </header>
       <picture class="offer__art">
         <source type="image/avif" srcset="assets/08-offerta.avif">
         <img src="assets/08-offerta.webp" alt="Mockup del Kit Completo. Sconto a tempo limitato. Prezzo di riferimento: 57 euro." width="1058" height="1260" loading="lazy" decoding="async">
       </picture>
       <p class="offer__today">Offerta solo oggi <time data-offer-date hidden></time></p>
-      <img src="assets/08-prezzo.webp" alt="Prezzo dell’offerta: 19 euro e 99 centesimi." width="1058" height="218" loading="lazy" decoding="async">
+      <p class="offer__price"><span data-offer-currency>€</span><span data-offer-whole>19</span><span data-offer-fraction>,99</span></p>
+      <p class="offer__price-note" data-offer-price-note aria-live="polite">Prezzo base in euro. Totale e valuta confermati su Hotmart.</p>
+      <label class="offer__market" data-offer-market hidden>Paese di acquisto
+        <select data-offer-country><option value="">Seleziona</option></select>
+      </label>
       <div class="offer__action">
         <a class="offer__checkout" href="https://pay.hotmart.com/S108727623L?off=lvzuefsq&amp;checkoutMode=10">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
@@ -926,14 +966,18 @@
     <section class="offer" aria-label="Offerta Kit Completo">
       <header class="offer__intro">
         <h2 class="section-title">Non perdere questa occasione! <span class="section-title__accent">312 ricette di cocktail spiegate passo per passo</span></h2>
-        <p>Solo oggi, il Kit Completo è tuo a <strong>19,99&nbsp;€ anziché 57,00&nbsp;€</strong>. Paghi una volta sola e accedi subito alle 312 schede illustrate, all’app e alle 4 guide bonus.</p>
+        <p>Solo oggi, il Kit Completo è tuo a <strong data-offer-inline-price>19,99&nbsp;€</strong>. Paghi una volta sola e accedi subito alle 312 schede illustrate, all’app e alle 4 guide bonus.</p>
       </header>
       <picture class="offer__art">
         <source type="image/avif" srcset="assets/08-offerta.avif">
         <img src="assets/08-offerta.webp" alt="Mockup del Kit Completo. Sconto a tempo limitato. Prezzo di riferimento: 57 euro." width="1058" height="1260" loading="lazy" decoding="async">
       </picture>
       <p class="offer__today">Offerta solo oggi <time data-offer-date hidden></time></p>
-      <img src="assets/08-prezzo.webp" alt="Prezzo dell’offerta: 19 euro e 99 centesimi." width="1058" height="218" loading="lazy" decoding="async">
+      <p class="offer__price"><span data-offer-currency>€</span><span data-offer-whole>19</span><span data-offer-fraction>,99</span></p>
+      <p class="offer__price-note" data-offer-price-note aria-live="polite">Prezzo base in euro. Totale e valuta confermati su Hotmart.</p>
+      <label class="offer__market" data-offer-market hidden>Paese di acquisto
+        <select data-offer-country><option value="">Seleziona</option></select>
+      </label>
       <div class="offer__action">
         <a class="offer__checkout" href="https://pay.hotmart.com/S108727623L?off=lvzuefsq&amp;checkoutMode=10">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
@@ -1138,5 +1182,6 @@
       window.setInterval(updateDate, 60_000);
     })();
   </script>
+  <script src="scripts/offer-prices.js" defer></script>
 </body>
 </html>
