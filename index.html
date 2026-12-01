@@ -278,7 +278,10 @@
       background: #fbd9bc url('assets/app/section-bg.webp') center top / 100% 2px repeat-y;
       text-align: center;
     }
-    .social-proof { background: #f6e7da; }
+    .social-proof {
+      margin-block-start: clamp(-32px, -3cqw, -12px);
+      background: #f6e7da;
+    }
     .social-proof > .art-titled { background: var(--reviews-intro-background); }
     .social-proof > .art-titled img {
       mask-image: linear-gradient(transparent 9cqw, #000 25cqw);
