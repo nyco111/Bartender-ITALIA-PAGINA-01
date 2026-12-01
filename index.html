@@ -20,6 +20,7 @@
       --heading-brown: #743b13;
       --heading-amber: linear-gradient(180deg, #be6e12 14%, #ab5809 54%, #803b09 94%);
       --offer-background: linear-gradient(90deg, #f7d7b7, #fce0c3 16%, #ffebd8 50%, #fce0c3 84%, #f7d7b7);
+      --offer-join-tint: rgb(202 118 45 / .23);
     }
     * { box-sizing: border-box; }
     html { background: #fce2ca; }
@@ -315,16 +316,25 @@
       --join-before: 3.5%;
       --join-after: 4%;
     }
-    .faq, .site-footer {
-      background: linear-gradient(90deg, #f0c79f, #f7dabb 20%, #f9e0c2 30%, #ffe9d2 50%, #f9e0c3 70%, #f7dabb 80%, #f1c79f);
-      font-family: Arial, sans-serif;
-    }
+    .faq, .site-footer { font-family: Arial, sans-serif; }
     .faq {
+      position: relative;
+      background: linear-gradient(90deg, #f0c79f, #f7dabb 20%, #f9e0c2 30%, #ffe9d2 50%, #f9e0c3 70%, #f7dabb 80%, #f1c79f);
       padding: clamp(34px, 6vw, 68px) clamp(16px, 5vw, 58px) clamp(30px, 5vw, 54px);
       color: #34251c;
     }
+    .faq::after {
+      content: "";
+      position: absolute;
+      inset: auto 0 0;
+      height: clamp(20px, 4.5vw, 45px);
+      background: var(--offer-background);
+      mask-image: linear-gradient(transparent, #000);
+      pointer-events: none;
+    }
     .site-footer {
-      padding: 0 16px clamp(21px, 4vw, 40px);
+      padding: 8px 16px clamp(21px, 4vw, 40px);
+      background: linear-gradient(var(--offer-join-tint), transparent 44px), var(--offer-background);
       color: #5d3d2a;
       font-size: clamp(13px, 1.6vw, 15px);
       line-height: 1.5;
@@ -423,9 +433,6 @@
       font: 400 clamp(15px, 2.4vw, 22px)/1.5 Arial, sans-serif;
     }
     .guarantee a { color: #80410d; font-weight: 700; text-underline-offset: .16em; }
-    .offer, .bonus-guides {
-      --offer-join-tint: rgb(202 118 45 / .23);
-    }
     .offer {
       text-align: center;
       background: #ffe5ce var(--offer-background);
@@ -912,6 +919,28 @@
         </details>
       </div>
     </section>
+    <section class="offer" aria-label="Offerta Kit Completo">
+      <header class="offer__intro">
+        <h2 class="section-title">Non perdere questa occasione! <span class="section-title__accent">312 ricette di cocktail spiegate passo per passo</span></h2>
+        <p>Solo oggi, il Kit Completo è tuo a <strong>19,99&nbsp;€ anziché 57,00&nbsp;€</strong>. Paghi una volta sola e accedi subito alle 312 schede illustrate, all’app e alle 4 guide bonus.</p>
+      </header>
+      <picture class="offer__art">
+        <source type="image/avif" srcset="assets/08-offerta.avif">
+        <img src="assets/08-offerta.webp" alt="Mockup del Kit Completo. Sconto a tempo limitato. Prezzo di riferimento: 57 euro." width="1058" height="1260" loading="lazy" decoding="async">
+      </picture>
+      <p class="offer__today">Offerta solo oggi <time data-offer-date hidden></time></p>
+      <img src="assets/08-prezzo.webp" alt="Prezzo dell’offerta: 19 euro e 99 centesimi." width="1058" height="218" loading="lazy" decoding="async">
+      <div class="offer__action">
+        <a class="offer__checkout" href="https://pay.hotmart.com/S108727623L?off=lvzuefsq&amp;checkoutMode=10">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+            <path d="M2 3h3l3 12h11l2-8H6"/>
+            <circle cx="9" cy="20" r="1"/>
+            <circle cx="18" cy="20" r="1"/>
+          </svg>
+          <span>SÌ, VOGLIO IL KIT COMPLETO</span>
+        </a>
+      </div>
+    </section>
   </main>
   <footer class="site-footer">
     <p><strong>Il Barman Rispettato</strong> Prodotto digitale. Pagamento tramite Hotmart.</p>
@@ -1081,7 +1110,7 @@
       }, { threshold: .15 }).observe(section);
     })();
     (() => {
-      const date = document.querySelector('[data-offer-date]');
+      const dates = document.querySelectorAll('[data-offer-date]');
       const formatter = new Intl.DateTimeFormat('it-IT', {
         timeZone: 'Europe/Rome',
         day: '2-digit',
@@ -1091,10 +1120,13 @@
       const updateDate = () => {
         const parts = Object.fromEntries(formatter.formatToParts(new Date()).map(({ type, value }) => [type, value]));
         const isoDate = `${parts.year}-${parts.month}-${parts.day}`;
-        if (date.dateTime === isoDate) return;
-        date.dateTime = isoDate;
-        date.textContent = `${parts.day}/${parts.month}/${parts.year}`;
-        date.hidden = false;
+        const displayDate = `${parts.day}/${parts.month}/${parts.year}`;
+        dates.forEach(date => {
+          if (date.dateTime === isoDate) return;
+          date.dateTime = isoDate;
+          date.textContent = displayDate;
+          date.hidden = false;
+        });
       };
       updateDate();
       window.addEventListener('pageshow', updateDate);
