@@ -8,19 +8,131 @@
   <title>Barman Rispettato — Kit Completo</title>
   <style>
     @font-face {
-      font-family: "Oswald Garanzia";
-      src: url("assets/oswald-garanzia.woff2") format("woff2");
+      font-family: Anton;
+      src: url("assets/anton-latin.woff2") format("woff2");
       font-style: normal;
-      font-weight: 600;
+      font-weight: 400;
       font-display: swap;
     }
-    :root { color-scheme: light; }
+    :root {
+      color-scheme: light;
+      --heading-font: Anton, Impact, "Arial Narrow", sans-serif;
+      --heading-brown: #743b13;
+      --heading-amber: linear-gradient(180deg, #be6e12 14%, #ab5809 54%, #803b09 94%);
+    }
     * { box-sizing: border-box; }
     html { background: #fce2ca; }
     body { margin: 0; min-width: 280px; }
-    main { width: 100%; max-width: 1058px; margin: 0 auto; }
-    main > picture, .bonus-guides picture, .recap picture { display: block; }
-    main > img, main > picture > img, .bonus-guides img, .recap img, .preview-panel > img { display: block; width: 100%; height: auto; }
+    main { width: 100%; max-width: 1058px; margin: 0 auto; container-type: inline-size; }
+    .section-title {
+      margin: 0;
+      color: var(--heading-brown);
+      font: 400 var(--heading-size, clamp(21px, 7.6cqw, 80px))/1.12 var(--heading-font);
+      text-align: center;
+      text-wrap: balance;
+    }
+    .section-title span { display: block; }
+    @supports (background-clip: text) {
+      .section-title__accent {
+        background: var(--heading-amber);
+        background-clip: text;
+        color: transparent;
+      }
+    }
+    @media (forced-colors: active) {
+      .section-title__accent { background: none; color: CanvasText; }
+    }
+    .section-kicker {
+      margin: 0 0 .5em;
+      color: var(--heading-brown);
+      font: 400 clamp(8px, 2.25cqw, 24px)/1.1 var(--heading-font);
+      letter-spacing: .04em;
+      text-transform: uppercase;
+    }
+    .art-titled { position: relative; }
+    .art-titled picture, .art-titled img { display: block; width: 100%; height: auto; }
+    .art-title {
+      --art-fade-top: 2.6cqw;
+      --art-fade-bottom: 2.6cqw;
+      position: absolute;
+      inset: var(--art-start) 0 auto;
+      height: calc(var(--art-end) - var(--art-start));
+      display: grid;
+      align-content: center;
+      justify-items: center;
+      padding-inline: 3%;
+      text-align: center;
+    }
+    .art-title::before {
+      content: "";
+      position: absolute;
+      inset: calc(-1 * var(--art-fade-top)) 0 calc(-1 * var(--art-fade-bottom));
+      background: var(--art-background, linear-gradient(90deg, #f9dabb, #ffead5 50%, #f9dabb));
+      mask-image: linear-gradient(transparent, #000 var(--art-fade-top), #000 calc(100% - var(--art-fade-bottom)), transparent);
+    }
+    .art-title > * { position: relative; }
+    .art-title--hero {
+      --art-start: 13.7cqw;
+      --art-end: 37cqw;
+      --art-fade-top: 1.4cqw;
+      --art-fade-bottom: 1.7cqw;
+      --heading-size: 10cqw;
+      --art-background: radial-gradient(ellipse at 50% 65%, #fff5ed 16%, #ffeddf 58%, #f6d3b8);
+    }
+    .art-title--pain {
+      --art-start: 9.8cqw;
+      --art-end: 20.2cqw;
+      --art-fade-bottom: 1.35cqw;
+      --heading-size: 7.1cqw;
+      --art-background: linear-gradient(90deg, #ffe5c2, #feedda 50%, #ffe6c1);
+    }
+    .art-title--benefits {
+      --art-start: 16cqw;
+      --art-end: 35cqw;
+      --art-fade-top: 1.5cqw;
+      --art-fade-bottom: 1.4cqw;
+      --heading-size: 7.7cqw;
+      --art-background: radial-gradient(ellipse at 50% 85%, #fceadb 10%, #fee4c9 62%, #fbd5b2);
+    }
+    .art-title--volumes {
+      --art-start: 4.3cqw;
+      --art-end: 27.9cqw;
+      --art-background: radial-gradient(ellipse at 50% 75%, #ffe8cf 8%, #fce1c5 66%, #f9daba);
+    }
+    .art-title--preview {
+      --art-start: 2.6cqw;
+      --art-end: 30.5cqw;
+      --art-background: radial-gradient(ellipse at 50% 52%, #ffe9d3 12%, #fee5c8 66%, #ffe0bd);
+    }
+    .art-title--reviews {
+      --art-start: 7.1cqw;
+      --art-end: 28cqw;
+      --art-background: radial-gradient(ellipse at 50% 95%, #fff5e7 10%, #ffedda 64%, #fbdcc0);
+    }
+    .art-title--more {
+      --art-start: 3cqw;
+      --art-end: 29.2cqw;
+      --art-background: linear-gradient(#f4e7db, transparent 55%), radial-gradient(ellipse at 50% 90%, #fde8cf 15%, #fde6cc 55%, #ffdfbf);
+    }
+    .art-title--offer {
+      --art-start: 3.1cqw;
+      --art-end: 23cqw;
+      --art-background: radial-gradient(ellipse at 50% 90%, #ffebd8 18%, #f9dfc5 66%, #f4e5d6);
+    }
+    .art-title--bonuses {
+      --art-start: 2.1cqw;
+      --art-end: 16.6cqw;
+      --art-fade-top: 1.7cqw;
+      --art-fade-bottom: 1.35cqw;
+      --heading-size: 6.25cqw;
+      --art-background: radial-gradient(ellipse at 50% 95%, #ffead6 15%, #f7d7b7 68%, #edc09a);
+    }
+    .art-title--recap {
+      --art-start: 5.2cqw;
+      --art-end: 19.1cqw;
+      --heading-size: 6.05cqw;
+      --art-background: radial-gradient(ellipse at 50% 100%, #ffe9d1 10%, #f5d4b4 62%, #e9bf97);
+    }
     .preview-panel {
       position: relative;
       overflow: hidden;
@@ -214,10 +326,7 @@
     .faq__inner { max-width: 820px; margin: 0 auto; }
     .faq h2 {
       margin: 0 0 clamp(18px, 4vw, 34px);
-      color: #80410d;
-      font: 400 clamp(32px, 5.8vw, 61px)/1.05 Impact, "Arial Narrow", Arial, sans-serif;
-      text-align: center;
-      text-wrap: balance;
+      --heading-size: clamp(28px, 5.8cqw, 61px);
     }
     .faq details {
       border: 1px solid #fff5e7;
@@ -233,8 +342,8 @@
       gap: 12px;
       padding: clamp(12px, 2.5vw, 20px) clamp(13px, 2.9vw, 24px);
       border-radius: 14px;
-      color: #60300e;
-      font-size: clamp(15px, 2.4vw, 22px);
+      color: #50280e;
+      font-size: clamp(16px, 2.5cqw, 23px);
       font-weight: 700;
       line-height: 1.3;
       list-style: none;
@@ -257,6 +366,7 @@
       border: solid #80410d;
       border-width: 0 2px 2px 0;
       transform: translateX(-1px) rotate(-45deg);
+      transition: transform 230ms ease;
     }
     .faq details[open] .faq__chevron::before { transform: translateY(-1px) rotate(45deg); }
     .faq__answer {
@@ -266,6 +376,20 @@
       line-height: 1.55;
     }
     .faq__answer a { color: #80410d; font-weight: 700; text-underline-offset: .16em; }
+    .faq details[open] .faq__answer { animation: faq-answer-in 240ms ease-out both; }
+    @keyframes faq-answer-in {
+      from { opacity: 0; transform: translateY(-4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @supports (interpolate-size: allow-keywords) and selector(::details-content) {
+      .faq { interpolate-size: allow-keywords; }
+      .faq details::details-content {
+        block-size: 0;
+        overflow: clip;
+        transition: block-size 240ms ease, content-visibility 240ms allow-discrete;
+      }
+      .faq details[open]::details-content { block-size: auto; }
+    }
     .guarantee {
       padding: clamp(22px, 5vw, 48px) 0 clamp(25px, 5vw, 48px);
       background: var(--join-bg);
@@ -275,9 +399,7 @@
     .guarantee h2 {
       margin: 0 auto clamp(12px, 2.5vw, 25px);
       max-width: 820px;
-      color: #80410d;
-      font: 600 clamp(30px, 5.1vw, 52px)/1.13 "Oswald Garanzia", "Arial Narrow", Arial, sans-serif;
-      text-wrap: balance;
+      --heading-size: clamp(25px, 5.1cqw, 52px);
     }
     .guarantee img {
       display: block;
@@ -366,18 +488,20 @@
       }
     }
     .offer__checkout:focus-visible { outline: 3px solid #653615; outline-offset: 4px; }
-    .visually-hidden {
-      position: absolute;
-      width: 1px;
-      height: 1px;
-      padding: 0;
-      overflow: hidden;
-      clip: rect(0, 0, 0, 0);
-      white-space: nowrap;
-      border: 0;
+    .app-section__intro {
+      max-width: 30em;
+      margin: .65em auto 0;
+      color: #34251c;
+      font: 400 clamp(15px, 2.7cqw, 27px)/1.35 Arial, sans-serif;
     }
-    .app-section__heading, .app-section__heading img { display: block; width: 100%; }
-    .app-section__heading img { height: auto; aspect-ratio: 1058 / 350; }
+    .app-section__intro::before {
+      content: "";
+      display: block;
+      width: 85%;
+      height: 1px;
+      margin: 0 auto .65em;
+      background: linear-gradient(90deg, transparent, #b66a20, transparent);
+    }
     .app-phone {
       position: relative;
       width: min(42vw, 384px);
@@ -476,8 +600,17 @@
     @media (prefers-reduced-motion: reduce) {
       .app-phone__screen img, .app-phone__annotation, .app-section__dots button::before { transition: none; }
       .offer__checkout { animation: none; }
+      .faq details[open] .faq__answer { animation: none; }
+      .faq__chevron::before { transition: none; }
+      .faq details::details-content { transition: none; }
     }
     @media (max-width: 600px) {
+      .art-title--reviews {
+        --art-start: 7.9cqw;
+        --art-end: 34.2cqw;
+        --heading-size: 9cqw;
+      }
+      .guarantee h2 { max-width: 20ch; }
       .preview-panel { padding-bottom: 60%; }
       .carousel { top: 47.3vw; }
       .carousel__track { gap: 9px; }
@@ -490,7 +623,6 @@
       .carousel__arrow--next { right: 4px; }
       .carousel__progress { bottom: 10px; width: 40%; height: 8px; }
       .app-section { min-height: 0; padding: 48px 17px 64px; }
-      .app-section__heading img { aspect-ratio: 390 / 295; }
       .app-phone { width: min(79vw, 340px); min-width: 0; margin-top: 38px; padding: 6px; border-width: 5px; border-radius: 34px; }
       .app-phone__screen { border-radius: 23px; }
       .app-phone__arrow--prev { left: -17px; }
@@ -502,15 +634,42 @@
 </head>
 <body>
   <main aria-label="Presentazione del Kit Completo Barman Rispettato">
-    <img src="assets/01-hero.webp" alt="Barman Rispettato: 312 schede visive sui cocktail e app per consultarle rapidamente." width="1058" height="1487" fetchpriority="high">
-    <picture>
-      <source type="image/avif" srcset="assets/02-dores.avif">
-      <img src="assets/02-dores.webp" alt="Situazioni dietro al bancone in cui il kit può aiutarti, con una presentazione delle schede visive." width="1058" height="2726">
-    </picture>
-    <img src="assets/03-beneficios.webp" alt="Come consultare le schede e quali vantaggi offre il kit durante il servizio." width="1058" height="1734" loading="lazy">
-    <img src="assets/04-volumi.webp" alt="I tredici volumi illustrati del kit, allineati in una colonna con esempi di cocktail e descrizioni accanto." width="1058" height="4850" loading="lazy">
+    <div class="art-titled">
+      <img src="assets/01-hero.webp" alt="Barman Rispettato. Per una consultazione rapida in 5 secondi dietro al bancone." width="1058" height="1487" fetchpriority="high">
+      <header class="art-title art-title--hero">
+        <h1 class="section-title">+312 schede visive <span class="section-title__accent">sui cocktail + APP</span></h1>
+      </header>
+    </div>
+    <div class="art-titled">
+      <picture>
+        <source type="image/avif" srcset="assets/02-dores.avif">
+        <img src="assets/02-dores.webp" alt="Situazioni dietro al bancone in cui il kit può aiutarti, con una presentazione delle schede visive." width="1058" height="2726">
+      </picture>
+      <header class="art-title art-title--pain">
+        <h2 class="section-title section-title__accent">Questo kit fa per te se…</h2>
+      </header>
+    </div>
+    <div class="art-titled">
+      <img src="assets/03-beneficios.webp" alt="Come consultare le schede e quali vantaggi offre il kit durante il servizio." width="1058" height="1734" loading="lazy">
+      <header class="art-title art-title--benefits">
+        <h2 class="section-title">Quando arriva un ordine, <span class="section-title__accent">sai dove guardare.</span></h2>
+      </header>
+    </div>
+    <div class="art-titled">
+      <img src="assets/04-volumi.webp" alt="I tredici volumi illustrati del kit, allineati in una colonna con esempi di cocktail e descrizioni accanto." width="1058" height="4850" loading="lazy">
+      <header class="art-title art-title--volumes">
+        <p class="section-kicker">Il Kit Completo</p>
+        <h2 class="section-title">Cosa trovi nel <span class="section-title__accent">Kit Completo?</span></h2>
+      </header>
+    </div>
     <section class="preview-panel" aria-label="Anteprima delle schede visive">
-      <img src="assets/05-anteprima.webp" alt="Scopri le schede visive da vicino: ingredienti, dosi, bicchiere, ghiaccio e preparazione passo dopo passo." width="1058" height="1250" loading="lazy">
+      <div class="art-titled">
+        <img src="assets/05-anteprima.webp" alt="Ingredienti, dosi, bicchiere, ghiaccio e preparazione passo dopo passo." width="1058" height="1250" loading="lazy">
+        <header class="art-title art-title--preview">
+          <p class="section-kicker">Anteprima delle schede</p>
+          <h2 class="section-title">Scopri le schede <span class="section-title__accent">visive da vicino</span></h2>
+        </header>
+      </div>
       <div class="carousel" data-carousel role="region" aria-roledescription="carosello" aria-label="20 esempi di schede cocktail">
         <div class="carousel__viewport">
           <ul class="carousel__track" aria-live="off">
@@ -542,12 +701,11 @@
       </div>
     </section>
     <section class="app-section" aria-labelledby="app-title" data-app-preview>
-      <h2 id="app-title" class="visually-hidden">Le tue schede visive sempre con te</h2>
-      <p class="visually-hidden">Cerca un cocktail, apri la ricetta visiva e ritrova i tuoi preferiti direttamente dall'app.</p>
-      <picture class="app-section__heading" aria-hidden="true">
-        <source media="(max-width: 600px)" srcset="assets/app/heading-mobile.webp">
-        <img src="assets/app/heading-desktop.webp" alt="" width="1058" height="350" loading="lazy" decoding="async">
-      </picture>
+      <header>
+        <p class="section-kicker">L’app del Barman Rispettato</p>
+        <h2 id="app-title" class="section-title">Le tue schede visive <span class="section-title__accent">sempre con te</span></h2>
+        <p class="app-section__intro">Cerca un cocktail, apri la ricetta visiva e ritrova i tuoi preferiti direttamente dall’app.</p>
+      </header>
       <div class="app-phone" aria-label="Anteprima dell'app sul cellulare">
         <div class="app-phone__screen">
           <img class="is-active" src="assets/app/01-ricettario.webp" alt="Ricettario con le schede cocktail da sfogliare" width="366" height="793" loading="lazy" decoding="async">
@@ -587,10 +745,15 @@
     </section>
     <span class="art-join art-join--proof" aria-hidden="true"></span>
     <section class="social-proof" aria-label="Opinioni sul Kit Completo">
-      <picture>
-        <source media="(max-width: 600px)" srcset="assets/06-prove-sociali-intro-mobile.webp" width="720" height="790">
-        <img src="assets/06-prove-sociali-intro.webp" alt="Cosa dicono del Kit Completo? Cinque stelle, 4,9 su 5. Oltre 2.400 baristi, mixologi e appassionati impegnati a preparare cocktail perfetti con la massima rapidità e precisione." width="1058" height="720" loading="lazy" decoding="async">
-      </picture>
+      <div class="art-titled">
+        <picture>
+          <source media="(max-width: 600px)" srcset="assets/06-prove-sociali-intro-mobile.webp" width="720" height="790">
+          <img src="assets/06-prove-sociali-intro.webp" alt="Cinque stelle, 4,9 su 5. Oltre 2.400 baristi, mixologi e appassionati impegnati a preparare cocktail perfetti con la massima rapidità e precisione." width="1058" height="720" loading="lazy" decoding="async">
+        </picture>
+        <header class="art-title art-title--reviews">
+          <h2 class="section-title">Cosa dicono del <span class="section-title__accent">Kit Completo?</span></h2>
+        </header>
+      </div>
       <span class="art-join" style="--join-before: 3.5%" aria-hidden="true"></span>
       <img src="assets/social/01-prova.webp" alt="Tommaso racconta che l'app lo aiuta a consultare le quantità mentre si esercita; il ricettario è aperto sul MacBook al bar." width="1058" height="1058" loading="lazy" decoding="async">
       <span class="art-join" style="--join-bg: linear-gradient(90deg, #f6e8de, #f3e7dc, #f5e8de)" aria-hidden="true"></span>
@@ -604,7 +767,13 @@
     </section>
     <span class="art-join art-join--offer" aria-hidden="true"></span>
     <section class="preview-panel preview-panel--more" aria-label="Altri cocktail del kit">
-      <img src="assets/11-anteprima-extra.webp" alt="Non hai ancora deciso? Guarda altri esempi di ciò che riceverai. Sfoglia altre 20 schede tra le 312 del kit, dagli aperitivi ai cocktail moderni." width="1058" height="1250" loading="lazy" decoding="async">
+      <div class="art-titled">
+        <img src="assets/11-anteprima-extra.webp" alt="Guarda altri esempi di ciò che riceverai. Sfoglia altre 20 schede tra le 312 del kit, dagli aperitivi ai cocktail moderni." width="1058" height="1250" loading="lazy" decoding="async">
+        <header class="art-title art-title--more">
+          <p class="section-kicker">Altri cocktail del kit</p>
+          <h2 class="section-title">Non hai ancora <span class="section-title__accent">deciso?</span></h2>
+        </header>
+      </div>
       <div class="carousel" data-carousel role="region" aria-roledescription="carosello" aria-label="Altri 20 esempi di schede cocktail">
         <div class="carousel__viewport">
           <ul class="carousel__track" aria-live="off">
@@ -637,16 +806,21 @@
     </section>
     <span class="art-join art-join--offer" aria-hidden="true"></span>
     <section class="guarantee" aria-labelledby="garanzia-title">
-      <h2 id="garanzia-title">Garanzia incondizionata di 7 giorni</h2>
+      <h2 id="garanzia-title" class="section-title">Garanzia incondizionata di 7 giorni</h2>
       <img src="assets/09-garanzia.webp" alt="" width="640" height="628" loading="lazy" decoding="async">
       <p>Se il Kit Completo non fa per te, puoi richiedere il <strong>rimborso integrale entro 7 giorni dall’acquisto</strong>. Accedi al <a href="https://refund.hotmart.com/">portale rimborsi di Hotmart</a> con il numero di transazione che trovi nell’e-mail di conferma e segui le istruzioni.</p>
     </section>
     <span class="art-join art-join--offer" aria-hidden="true"></span>
     <section class="offer" aria-label="Offerta Kit Completo">
-      <picture>
-        <source type="image/avif" srcset="assets/08-offerta.avif">
-        <img src="assets/08-offerta.webp" alt="Porta il Kit Completo dietro al bancone. Solo oggi, il Kit Completo è a un prezzo speciale, con un unico pagamento e accesso immediato. Sconto a tempo limitato. Prezzo di riferimento: 57 euro." width="1058" height="1260" loading="lazy" decoding="async">
-      </picture>
+      <div class="art-titled">
+        <picture>
+          <source type="image/avif" srcset="assets/08-offerta.avif">
+          <img src="assets/08-offerta.webp" alt="Solo oggi, il Kit Completo è a un prezzo speciale, con un unico pagamento e accesso immediato. Sconto a tempo limitato. Prezzo di riferimento: 57 euro." width="1058" height="1260" loading="lazy" decoding="async">
+        </picture>
+        <header class="art-title art-title--offer">
+          <h2 class="section-title">Porta il Kit Completo <span class="section-title__accent">dietro al bancone</span></h2>
+        </header>
+      </div>
       <p class="offer__today">Offerta solo oggi <time data-offer-date hidden></time></p>
       <img src="assets/08-prezzo.webp" alt="Prezzo dell’offerta: 19 euro e 99 centesimi." width="1058" height="218" loading="lazy" decoding="async">
       <div class="offer__action">
@@ -660,21 +834,27 @@
         </a>
       </div>
     </section>
-    <section class="bonus-guides" aria-label="Bonus esclusivi">
+    <section class="bonus-guides art-titled" aria-labelledby="bonus-title">
       <picture>
         <source type="image/avif" srcset="assets/07-guide-bonus.avif">
-        <img src="assets/07-guide-bonus.webp" alt="Acquista oggi e ricevi 4 bonus esclusivi, ciascuno con la sua copertina. Il Codice della Cristalleria: scegli il bicchiere giusto, il ghiaccio e la temperatura. Operazione Senza Caos: organizza il turno e controlla costi, scorte e margini. I 20 Cocktail per Iniziare: impara le tecniche di base e prepara 20 classici passo dopo passo. Conversazioni da Bartender: fai le domande giuste, consiglia un cocktail e conferma l’ordine. Il bartender chiede: «Ti va un Daiquiri?». La cliente risponde: «Sì, perfetto!»." width="1058" height="1468" loading="lazy" decoding="async">
+        <img src="assets/07-guide-bonus.webp" alt="Il Codice della Cristalleria: scegli il bicchiere giusto, il ghiaccio e la temperatura. Operazione Senza Caos: organizza il turno e controlla costi, scorte e margini. I 20 Cocktail per Iniziare: impara le tecniche di base e prepara 20 classici passo dopo passo. Conversazioni da Bartender: fai le domande giuste, consiglia un cocktail e conferma l’ordine. Il bartender chiede: «Ti va un Daiquiri?». La cliente risponde: «Sì, perfetto!»." width="1058" height="1468" loading="lazy" decoding="async">
       </picture>
+      <header class="art-title art-title--bonuses">
+        <h2 class="section-title" id="bonus-title">Acquista oggi e ricevi <span class="section-title__accent">4 bonus esclusivi</span></h2>
+      </header>
     </section>
-    <section class="recap" aria-label="Riepilogo del Kit Completo">
+    <section class="recap art-titled" aria-labelledby="recap-title">
       <picture>
         <source type="image/avif" srcset="assets/10-riepilogo.avif">
-        <img src="assets/10-riepilogo.webp" alt="Ecco cosa ricevi con il Kit Completo. 312 schede visive di cocktail con ingredienti, dosi, bicchiere, ghiaccio e preparazione passo dopo passo. 13 volumi illustrati, dai classici agli analcolici, organizzati per stile. Accesso all’app per barman, per cercare ricette e salvare i preferiti da cellulare o computer. 4 guide bonus su cristalleria, conversazioni al banco, gestione del turno e 20 cocktail per iniziare. Accesso digitale immediato dopo la conferma di Hotmart con l’e-mail dell’acquisto." width="1058" height="1072" loading="lazy" decoding="async">
+        <img src="assets/10-riepilogo.webp" alt="312 schede visive di cocktail con ingredienti, dosi, bicchiere, ghiaccio e preparazione passo dopo passo. 13 volumi illustrati, dai classici agli analcolici, organizzati per stile. Accesso all’app per barman, per cercare ricette e salvare i preferiti da cellulare o computer. 4 guide bonus su cristalleria, conversazioni al banco, gestione del turno e 20 cocktail per iniziare. Accesso digitale immediato dopo la conferma di Hotmart con l’e-mail dell’acquisto." width="1058" height="1072" loading="lazy" decoding="async">
       </picture>
+      <header class="art-title art-title--recap">
+        <h2 class="section-title" id="recap-title">Ecco cosa ricevi <span class="section-title__accent">con il Kit Completo</span></h2>
+      </header>
     </section>
     <section class="faq" id="faq" aria-labelledby="faq-title">
       <div class="faq__inner">
-        <h2 id="faq-title">Domande frequenti</h2>
+        <h2 id="faq-title" class="section-title">Domande frequenti</h2>
 
         <details name="faq">
           <summary>Cosa include il Kit Completo?<span class="faq__chevron" aria-hidden="true"></span></summary>
