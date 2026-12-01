@@ -29,7 +29,7 @@
       --offer-background: linear-gradient(90deg, #f7d7b7, #fce0c3 16%, #ffebd8 50%, #fce0c3 84%, #f7d7b7);
       --offer-join-tint: rgb(202 118 45 / .23);
       --preview-background: #fbd9bc url('assets/app/section-bg.webp') center top / 100% 2px repeat-y;
-      --reviews-intro-background: linear-gradient(90deg, #fce2c9, #ffefdc 50%, #fce2c9);
+      --reviews-intro-background: linear-gradient(90deg, #fde8d2, #fff3e3 50%, #fde8d2);
     }
     * { box-sizing: border-box; }
     html { background: #fce2ca; }
@@ -312,12 +312,19 @@
       mask-image: linear-gradient(#000 5%, rgb(0 0 0 / 82%) 28%, rgb(0 0 0 / 12%) 76%, transparent);
     }
     .art-join--proof {
-      --join-bg: var(--reviews-intro-background);
+      --join-bg: linear-gradient(90deg, #fbe0c6, #fee8d3 50%, #fbe0c6);
       --join-before: clamp(48px, 8cqw, 84px);
-      height: clamp(14px, 3cqw, 32px);
-      background: var(--join-bg);
+      height: clamp(44px, 13cqw, 138px);
+      background: var(--reviews-intro-background);
     }
-    .art-join--proof::after { content: none; }
+    .art-join--proof::before {
+      mask-image: linear-gradient(transparent, rgb(0 0 0 / .25) 35%, rgb(0 0 0 / .8) 75%, #000);
+    }
+    .art-join--proof::after {
+      height: 100%;
+      padding-top: 0;
+      mask-image: linear-gradient(#000, rgb(0 0 0 / .8) 22%, rgb(0 0 0 / .3) 53%, transparent 85%);
+    }
     .preview-panel--more::after {
       content: "";
       position: absolute;
