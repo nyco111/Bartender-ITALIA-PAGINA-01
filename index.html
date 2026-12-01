@@ -292,9 +292,13 @@
       font: 400 clamp(15px, 2.4vw, 22px)/1.5 Arial, sans-serif;
     }
     .guarantee a { color: #80410d; font-weight: 700; text-underline-offset: .16em; }
+    .offer, .bonus-guides {
+      --offer-background: linear-gradient(90deg, #f7d7b7, #fce0c3 16%, #ffebd8 50%, #fce0c3 84%, #f7d7b7);
+      --offer-join-tint: rgb(202 118 45 / .23);
+    }
     .offer {
       text-align: center;
-      background: #ffe5ce linear-gradient(90deg, #f7d7b7, #fce0c3 16%, #ffebd8 50%, #fce0c3 84%, #f7d7b7);
+      background: #ffe5ce var(--offer-background);
     }
     .offer picture, .offer img { display: block; }
     .offer img { width: 100%; height: auto; }
@@ -317,8 +321,15 @@
     }
     .offer__today time[hidden] { display: none; }
     .offer__action {
-      padding: clamp(8px, 1.5vw, 16px) 0 clamp(42px, 8vw, 92px);
-      background: linear-gradient(180deg, rgb(202 118 45 / 0), rgb(202 118 45 / .14) 43%, rgb(202 118 45 / .34));
+      padding: clamp(8px, 1.5vw, 16px) 0 clamp(72px, 11vw, 118px);
+      background: linear-gradient(180deg, transparent, rgb(202 118 45 / .07) 48%, var(--offer-join-tint))
+        center bottom / 100% clamp(32px, 5vw, 54px) no-repeat;
+    }
+    .bonus-guides {
+      background: linear-gradient(var(--offer-join-tint), var(--offer-join-tint)), var(--offer-background);
+    }
+    .bonus-guides img {
+      mask-image: linear-gradient(transparent, #000 min(2.75vw, 29px));
     }
     .offer__checkout {
       display: flex;
