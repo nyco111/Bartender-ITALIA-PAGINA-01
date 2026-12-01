@@ -28,6 +28,7 @@
       --heading-amber: linear-gradient(180deg, #be6e12 14%, #ab5809 54%, #803b09 94%);
       --offer-background: linear-gradient(90deg, #f7d7b7, #fce0c3 16%, #ffebd8 50%, #fce0c3 84%, #f7d7b7);
       --offer-join-tint: rgb(202 118 45 / .23);
+      --reviews-intro-background: linear-gradient(90deg, #fce2c9, #ffefdc 50%, #fce2c9);
     }
     * { box-sizing: border-box; }
     html { background: #fce2ca; }
@@ -124,7 +125,7 @@
     .art-title--reviews {
       --art-start: 7.1cqw;
       --art-end: 28cqw;
-      --art-background: radial-gradient(ellipse at 50% 95%, #fff5e7 10%, #ffedda 64%, #fbdcc0);
+      --art-background: var(--reviews-intro-background);
     }
     .art-title--more {
       --art-start: 3cqw;
@@ -273,6 +274,10 @@
       text-align: center;
     }
     .social-proof { background: #f6e7da; }
+    .social-proof > .art-titled { background: var(--reviews-intro-background); }
+    .social-proof > .art-titled img {
+      mask-image: linear-gradient(transparent 9cqw, #000 25cqw);
+    }
     .social-proof picture { display: block; }
     .social-proof img { display: block; width: 100%; height: auto; }
     .art-join {
@@ -302,10 +307,12 @@
       mask-image: linear-gradient(#000 5%, rgb(0 0 0 / 82%) 28%, rgb(0 0 0 / 12%) 76%, transparent);
     }
     .art-join--proof {
-      --join-bg: linear-gradient(90deg, #fad8ba 14%, #fae0c8 50%, #fad8ba 86%);
-      --join-before: 5%;
-      --join-after: 5%;
+      --join-bg: var(--reviews-intro-background);
+      --join-before: clamp(48px, 8cqw, 84px);
+      height: clamp(14px, 3cqw, 32px);
+      background: var(--join-bg);
     }
+    .art-join--proof::after { content: none; }
     .preview-panel--more::after {
       content: "";
       position: absolute;
