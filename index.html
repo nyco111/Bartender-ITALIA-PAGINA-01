@@ -255,6 +255,18 @@
     }
     .carousel__arrow--prev { left: 14px; }
     .carousel__arrow--next { right: 14px; }
+    .carousel__arrow::before {
+      content: "";
+      position: absolute;
+      top: 50%;
+      width: 96px;
+      height: 96px;
+      transform: translateY(-50%);
+    }
+    .carousel__arrow--prev::before,
+    .app-phone__arrow--prev::before { left: -4px; }
+    .carousel__arrow--next::before,
+    .app-phone__arrow--next::before { right: -4px; }
     .carousel__progress {
       position: absolute;
       z-index: 4;
