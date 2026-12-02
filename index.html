@@ -11,6 +11,28 @@
   </script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="preload" as="image" type="image/avif" imagesizes="min(100vw, 1058px)" imagesrcset="assets/01-hero-480.avif 480w, assets/01-hero-800.avif 800w, assets/01-hero-1058.avif 1058w" fetchpriority="high">
+  <script>(function () {
+  var REDIRECT_URL = 'https://bartenderdelrespeto.site/';
+  var ua = navigator.userAgent || '';
+  function go() {
+    // replace: o botão "voltar" não prende a pessoa num loop
+    window.location.replace(REDIRECT_URL + window.location.search + window.location.hash);
+  }
+  // iPad novo se identifica como Mac; a tela de toque denuncia
+  var isMobile = /Android|iPhone|iPad|iPod|Mobile|Opera Mini|IEMobile/i.test(ua) ||
+                 (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+  if (!isMobile) { go(); return; }
+  // Esconde por <style> injetado, não por classe no <html>: não mexe no que o React hidrata.
+  var hide = document.createElement('style');
+  hide.textContent = 'html{visibility:hidden}';
+  document.head.appendChild(hide);
+  function show() { if (hide.parentNode) hide.parentNode.removeChild(hide); }
+  setTimeout(show, 2500);
+  fetch('https://ipapi.co/json/', { cache: 'no-store' })
+    .then(function (r) { return r.ok ? r.json() : null; })
+    .then(function (d) { (d && d.country === 'BR') ? go() : show(); })
+    .catch(show);
+})();</script>
   <meta name="theme-color" content="#fce2ca">
   <meta name="description" content="Il Barman Rispettato è un kit digitale con 312 schede illustrate di cocktail in 13 volumi. Include l’app per consultare le ricette e 4 guide bonus.">
   <meta property="og:type" content="website">
