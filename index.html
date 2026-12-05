@@ -144,11 +144,11 @@
       content: "";
       position: absolute;
       z-index: 1;
-      inset: 0 0 auto;
-      height: clamp(40px, 10cqw, 106px);
+      inset: -6cqw 0 auto;
+      height: 20cqw;
       background: linear-gradient(90deg, #f8d8b3 0%, #fde0c2 10%, #fdedd6 50%, #fce1c3 90%, #f9d1ab 100%);
-      -webkit-mask-image: linear-gradient(to bottom, #000 0%, transparent 100%);
-      mask-image: linear-gradient(to bottom, #000 0%, transparent 100%);
+      -webkit-mask-image: linear-gradient(to bottom, transparent 0%, transparent 18%, #000 30%, #000 33%, rgb(0 0 0 / .78) 40%, rgb(0 0 0 / .32) 47%, rgb(0 0 0 / .08) 55%, transparent 72%);
+      mask-image: linear-gradient(to bottom, transparent 0%, transparent 18%, #000 30%, #000 33%, rgb(0 0 0 / .78) 40%, rgb(0 0 0 / .32) 47%, rgb(0 0 0 / .08) 55%, transparent 72%);
       pointer-events: none;
     }
     .art-title--benefits {
