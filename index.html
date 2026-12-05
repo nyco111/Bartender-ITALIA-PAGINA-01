@@ -136,6 +136,10 @@
       height: 128cqw;
       overflow: hidden;
     }
+    .pain-scene-transition {
+      height: clamp(64px, 18cqw, 190px);
+      background: linear-gradient(180deg, #ffecd8 0%, #fce1c7 52%, #fcc7ac 100%);
+    }
     .art-title--benefits {
       --art-start: 16cqw;
       --art-end: 35cqw;
@@ -853,6 +857,7 @@
           <img src="assets/02-dores.webp" fetchpriority="low" loading="lazy" decoding="async" alt="Elenco di situazioni dietro al bancone in cui il kit può aiutare, con consigli in italiano." width="1058" height="2726">
         </picture>
       </div>
+      <div class="pain-scene-transition" aria-hidden="true"></div>
       <picture class="responsive-art">
         <source type="image/avif" sizes="min(100vw, 1058px)" srcset="assets/02-dores-mockup-480.avif 480w, assets/02-dores-mockup-800.avif 800w, assets/02-dores-mockup-1058.avif 1058w">
         <img src="assets/02-dores-mockup.webp" loading="lazy" decoding="async" alt="Il Barman Rispettato con le schede di cocktail italiane, il ricettario su computer e smartphone e gli strumenti sul bancone." width="1098" height="1433">
