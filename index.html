@@ -382,6 +382,18 @@
       mask-image: linear-gradient(transparent, #000);
     }
     .social-proof > .art-titled + .art-join::after { display: none; }
+    .social-proof > .art-join--luca {
+      height: clamp(30px, 6cqw, 64px);
+      background: linear-gradient(90deg, #efded6, #f0ddd4 50%, #f0dfd7);
+    }
+    .social-proof > .art-join--luca::before {
+      inset: 0;
+      height: 100%;
+      padding: 0;
+      background: linear-gradient(90deg, #eed9ce, #efd8cb 50%, #f0dbcf);
+      mask-image: linear-gradient(transparent, #000);
+    }
+    .social-proof > .art-join--luca::after { display: none; }
     .preview-panel--more::after {
       content: "";
       position: absolute;
@@ -399,10 +411,17 @@
       mask-image: linear-gradient(#000 calc(100% - 32px), transparent);
     }
     .art-join--offer {
-      --join-bg: linear-gradient(90deg, #f4e8de, #f2e3da 28%, #f2e3d8 50%, #f2e3da 76%, #f5e6dd);
-      --join-before: 3.5%;
-      --join-after: 4%;
+      height: clamp(40px, 8cqw, 85px);
+      background: linear-gradient(90deg, #f1dbd3, #f2ddd2 50%, #f3ded3);
     }
+    .art-join--offer::before {
+      inset: 0;
+      height: 100%;
+      padding: 0;
+      background: linear-gradient(90deg, #f4e7de, #f2e4d8 50%, #f5e7de);
+      mask-image: linear-gradient(transparent, #000);
+    }
+    .art-join--offer::after { display: none; }
     .faq, .site-footer { font-family: Arial, sans-serif; }
     .faq {
       position: relative;
@@ -947,7 +966,7 @@
       <picture class="responsive-art"><source type="image/avif" sizes="min(100vw, 1058px)" srcset="assets/social/03-prova-480.avif 480w, assets/social/03-prova-800.avif 800w, assets/social/03-prova-1058.avif 1058w"><img src="assets/social/03-prova.webp" alt="Diego racconta di avere dosi e passaggi a portata di mano con l’app; sul bancone ci sono le schede Blue Lagoon, Toronto e Grasshopper." width="1058" height="1058" loading="lazy" decoding="async"></picture>
       <span class="art-join" style="--join-bg: #f2e3d8; --join-before: 5%" aria-hidden="true"></span>
       <picture class="responsive-art"><source type="image/avif" sizes="min(100vw, 1058px)" srcset="assets/social/04-prova-480.avif 480w, assets/social/04-prova-800.avif 800w, assets/social/04-prova-1058.avif 1058w"><img src="assets/social/04-prova.webp" alt="Matteo racconta di seguire le ricette passo dopo passo senza indovinare le dosi; sul tavolo ci sono Bramble, Pimm’s Cup e Spritz alla mela e rosmarino." width="1058" height="1058" loading="lazy" decoding="async"></picture>
-      <span class="art-join" style="--join-bg: #f2e2d7" aria-hidden="true"></span>
+      <span class="art-join art-join--luca" aria-hidden="true"></span>
       <picture class="responsive-art"><source type="image/avif" sizes="min(100vw, 1058px)" srcset="assets/social/05-prova-480.avif 480w, assets/social/05-prova-800.avif 800w, assets/social/05-prova-1058.avif 1058w"><img src="assets/social/05-prova.webp" alt="Luca racconta che le schede chiare lo aiutano a preparare cocktail con più sicurezza; sul tavolo, il suo drink accanto all’app aperta sul cellulare." width="1058" height="1058" loading="lazy" decoding="async"></picture>
     </section>
     <span class="art-join art-join--offer" aria-hidden="true"></span>
