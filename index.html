@@ -11,7 +11,6 @@
   </script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="preload" as="image" type="image/avif" imagesizes="min(100vw, 1058px)" imagesrcset="assets/01-hero-480.avif 480w, assets/01-hero-800.avif 800w, assets/01-hero-1058.avif 1058w" fetchpriority="high">
-  <link rel="preload" href="assets/anton-latin.woff2" as="font" type="font/woff2" crossorigin>
   <script>(function () {
   var REDIRECT_URL = 'http://illbarmanrispettato.site/';
   var ua = navigator.userAgent || '';
@@ -56,22 +55,15 @@
       color-scheme: light;
       --heading-font: Anton, Impact, "Arial Narrow", sans-serif;
       --heading-brown: #743b13;
-      --heading-amber: linear-gradient(180deg, #cc7818 0%, #a9560d 52%, #71350a 100%);
-      --section-background: linear-gradient(112deg, #f1cba8 0%, #fae2ca 20%, #fff0df 50%, #fae2ca 80%, #efc6a0 100%);
-      --offer-background: var(--section-background);
+      --heading-amber: linear-gradient(180deg, #be6e12 14%, #ab5809 54%, #803b09 94%);
+      --offer-background: linear-gradient(90deg, #f7d7b7, #fce0c3 16%, #ffebd8 50%, #fce0c3 84%, #f7d7b7);
       --offer-join-tint: rgb(202 118 45 / .23);
       --preview-background: #fbd9bc url('assets/app/section-bg.webp') center top / 100% 2px repeat-y;
-      --reviews-intro-background: linear-gradient(158deg, #fff5e9 0%, #ffecd9 52%, #f8dec5 100%);
+      --reviews-intro-background: linear-gradient(90deg, #fde8d2, #fff3e3 50%, #fde8d2);
     }
     * { box-sizing: border-box; }
-    html { background: #f1d1b0; }
-    body {
-      margin: 0;
-      min-width: 280px;
-      background:
-        radial-gradient(ellipse at 50% 0, rgb(255 247 236 / .8), transparent 48%),
-        linear-gradient(180deg, #fcead8 0%, #fff0df 28%, #f8dfc3 72%, #ffeddb 100%);
-    }
+    html { background: #fce2ca; }
+    body { margin: 0; min-width: 280px; }
     main, .site-footer { width: 100%; max-width: 1058px; margin: 0 auto; }
     main { container-type: inline-size; }
     .section-title {
@@ -344,14 +336,12 @@
     .app-section {
       min-height: 1050px;
       padding: 80px 28px 90px;
-      background:
-        linear-gradient(180deg, rgb(255 246 234 / .5), transparent 16%, transparent 86%, rgb(180 104 48 / .08)),
-        var(--preview-background);
+      background: #fbd9bc url('assets/app/section-bg.webp') center top / 100% 2px repeat-y;
       text-align: center;
     }
     .social-proof {
       margin-block-start: clamp(-32px, -3cqw, -12px);
-      background: linear-gradient(180deg, #f9e4d0, #f3dfd1 55%, #f7e6d8);
+      background: #f6e7da;
     }
     .social-proof > .art-titled { background: var(--reviews-intro-background); }
     .social-proof > .art-titled img {
@@ -413,13 +403,13 @@
     .social-proof > .art-titled + .art-join::after { display: none; }
     .social-proof > .art-join--luca {
       height: clamp(30px, 6cqw, 64px);
-      background: linear-gradient(90deg, #ebd4d1 0%, #f0dcda 50%, #edd7d2 100%);
+      background: linear-gradient(90deg, #efded6, #f0ddd4 50%, #f0dfd7);
     }
     .social-proof > .art-join--luca::before {
       inset: 0;
       height: 100%;
       padding: 0;
-      background: linear-gradient(90deg, #ebd4d1 0%, #f0dcda 50%, #edd7d2 100%);
+      background: linear-gradient(90deg, #eed9ce, #efd8cb 50%, #f0dbcf);
       mask-image: linear-gradient(transparent, #000);
     }
     .social-proof > .art-join--luca::after { display: none; }
@@ -441,20 +431,20 @@
     }
     .art-join--offer {
       height: clamp(40px, 8cqw, 85px);
-      background: linear-gradient(180deg, #ecd7d6 0%, #f1ddd5 42%, #f7e6d8 72%, #fbd9bc 100%);
+      background: linear-gradient(90deg, #f1dbd3, #f2ddd2 50%, #f3ded3);
     }
     .art-join--offer::before {
       inset: 0;
       height: 100%;
       padding: 0;
-      background: linear-gradient(180deg, #ecd7d6 0%, #f1ddd5 42%, #f7e6d8 72%, #fbd9bc 100%);
+      background: linear-gradient(90deg, #f4e7de, #f2e4d8 50%, #f5e7de);
       mask-image: linear-gradient(transparent, #000);
     }
     .art-join--offer::after { display: none; }
     .faq, .site-footer { font-family: Arial, sans-serif; }
     .faq {
       position: relative;
-      background: var(--section-background);
+      background: linear-gradient(90deg, #f0c79f, #f7dabb 20%, #f9e0c2 30%, #ffe9d2 50%, #f9e0c3 70%, #f7dabb 80%, #f1c79f);
       padding: clamp(34px, 6vw, 68px) clamp(16px, 5vw, 58px) clamp(30px, 5vw, 54px);
       color: #34251c;
     }
@@ -655,9 +645,7 @@
       font: 800 clamp(19px, 5.6vw, 39px)/1.15 Arial, sans-serif;
       text-decoration: none;
       animation: offer-checkout-pulse 2.2s ease-in-out infinite;
-      animation-play-state: paused;
     }
-    .offer__checkout.is-visible { animation-play-state: running; }
     .offer__checkout svg { width: 1.12em; height: 1.12em; flex-shrink: 0; }
     .offer__checkout:hover { filter: brightness(1.07); }
     @keyframes offer-checkout-pulse {
@@ -784,7 +772,7 @@
     }
     @media (prefers-reduced-motion: reduce) {
       .app-phone__screen img, .app-phone__annotation, .app-section__dots button::before { transition: none; }
-      .offer__checkout { animation: none; transition: none; }
+      .offer__checkout { animation: none; }
       .faq details[open] .faq__answer { animation: none; }
       .faq__chevron::before { transition: none; }
       .faq details::details-content { transition: none; }
@@ -889,13 +877,13 @@
       </header>
     </div>
     <div class="art-titled">
-      <picture class="responsive-art"><source type="image/avif" sizes="min(100vw, 1058px)" srcset="assets/03-beneficios-480.avif 480w, assets/03-beneficios-800.avif 800w, assets/03-beneficios-1058.avif 1058w"><img src="assets/03-beneficios.webp" alt="Come consultare le schede e quali vantaggi offre il kit durante il servizio." width="1058" height="1734" loading="lazy" decoding="async"></picture>
+      <picture class="responsive-art"><source type="image/avif" sizes="min(100vw, 1058px)" srcset="assets/03-beneficios-480.avif 480w, assets/03-beneficios-800.avif 800w, assets/03-beneficios-1058.avif 1058w"><img src="assets/03-beneficios.webp" alt="Come consultare le schede e quali vantaggi offre il kit durante il servizio." width="1058" height="1734" loading="lazy"></picture>
       <header class="art-title art-title--benefits">
         <h2 class="section-title">Quando arriva un ordine, sai <span class="section-title__accent">subito dove trovare la ricetta.</span></h2>
       </header>
     </div>
     <div class="art-titled volumes-panel">
-      <picture class="responsive-art"><source type="image/avif" sizes="min(100vw, 1058px)" srcset="assets/04-volumi-480.avif 480w, assets/04-volumi-800.avif 800w, assets/04-volumi-1058.avif 1058w"><img src="assets/04-volumi.webp" alt="I tredici volumi illustrati del kit, allineati in una colonna con esempi di cocktail e descrizioni accanto." width="1058" height="4850" loading="lazy" decoding="async"></picture>
+      <picture class="responsive-art"><source type="image/avif" sizes="min(100vw, 1058px)" srcset="assets/04-volumi-480.avif 480w, assets/04-volumi-800.avif 800w, assets/04-volumi-1058.avif 1058w"><img src="assets/04-volumi.webp" alt="I tredici volumi illustrati del kit, allineati in una colonna con esempi di cocktail e descrizioni accanto." width="1058" height="4850" loading="lazy"></picture>
       <header class="art-title art-title--volumes">
         <p class="section-kicker">Il Kit Completo</p>
         <h2 class="section-title">Cosa trovi nel <span class="section-title__accent">Kit Completo?</span></h2>
@@ -903,7 +891,7 @@
     </div>
     <section class="preview-panel" aria-label="Anteprima delle schede visive">
       <div class="art-titled">
-        <picture class="responsive-art"><source type="image/avif" sizes="min(100vw, 1058px)" srcset="assets/05-anteprima-480.avif 480w, assets/05-anteprima-800.avif 800w, assets/05-anteprima-1058.avif 1058w"><img src="assets/05-anteprima.webp" alt="Ingredienti, dosi, bicchiere, ghiaccio e preparazione passo dopo passo." width="1058" height="1250" loading="lazy" decoding="async"></picture>
+        <picture class="responsive-art"><source type="image/avif" sizes="min(100vw, 1058px)" srcset="assets/05-anteprima-480.avif 480w, assets/05-anteprima-800.avif 800w, assets/05-anteprima-1058.avif 1058w"><img src="assets/05-anteprima.webp" alt="Ingredienti, dosi, bicchiere, ghiaccio e preparazione passo dopo passo." width="1058" height="1250" loading="lazy"></picture>
         <header class="art-title art-title--preview">
           <p class="section-kicker">Anteprima delle schede</p>
           <h2 class="section-title">Scopri le schede <span class="section-title__accent">visive da vicino</span></h2>
@@ -1004,7 +992,7 @@
       <span class="art-join" style="--join-bg: #f2e3d8; --join-before: 5%" aria-hidden="true"></span>
       <picture class="responsive-art"><source type="image/avif" sizes="min(100vw, 1058px)" srcset="assets/social/04-prova-480.avif 480w, assets/social/04-prova-800.avif 800w, assets/social/04-prova-1058.avif 1058w"><img src="assets/social/04-prova.webp" alt="Matteo racconta di seguire le ricette passo dopo passo senza indovinare le dosi; sul tavolo ci sono Bramble, Pimm’s Cup e Spritz alla mela e rosmarino." width="1058" height="1058" loading="lazy" decoding="async"></picture>
       <span class="art-join art-join--luca" aria-hidden="true"></span>
-      <picture class="responsive-art"><source type="image/avif" sizes="min(100vw, 1058px)" srcset="assets/social/05-prova-480.avif 480w, assets/social/05-prova-800.avif 800w, assets/social/05-prova-1058.avif 1058w"><img src="assets/social/05-prova.webp" alt="Luca racconta che l’app lo aiuta a preparare cocktail con più sicurezza e che le schede sono chiare; sul tavolo ci sono il telefono con il ricettario e un cocktail." width="1058" height="1058" loading="lazy" decoding="async"></picture>
+      <picture class="responsive-art"><source type="image/avif" sizes="min(100vw, 1058px)" srcset="assets/social/05-prova-480.avif 480w, assets/social/05-prova-800.avif 800w, assets/social/05-prova-1058.avif 1058w"><img src="assets/social/05-prova.webp" alt="Luca racconta che le schede chiare lo aiutano a preparare cocktail con più sicurezza; sul tavolo, il suo drink accanto all’app aperta sul cellulare." width="1058" height="1058" loading="lazy" decoding="async"></picture>
     </section>
     <span class="art-join art-join--offer" aria-hidden="true"></span>
     <section class="preview-panel preview-panel--more" aria-label="Altri cocktail del kit">
@@ -1401,12 +1389,6 @@
       document.addEventListener('visibilitychange', updateDate);
       window.setInterval(updateDate, 60_000);
     })();
-    if ('IntersectionObserver' in window) {
-      const checkoutObserver = new IntersectionObserver(entries => {
-        entries.forEach(entry => entry.target.classList.toggle('is-visible', entry.isIntersecting));
-      }, { threshold: .15 });
-      document.querySelectorAll('.offer__checkout').forEach(button => checkoutObserver.observe(button));
-    }
   </script>
 </body>
 </html>
