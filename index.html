@@ -1190,10 +1190,13 @@
       let cardStep;
       let visible = false;
       let manualMove;
+      let pendingTarget;
       let manualPause;
 
       function position() {
-        return ((drift.currentTime ?? 0) % cycleDuration) / cardDuration;
+        const cardPosition = ((drift.currentTime ?? 0) % cycleDuration) / cardDuration;
+        const wholeCard = Math.round(cardPosition);
+        return Math.abs(cardPosition - wholeCard) < 1e-6 ? wholeCard : cardPosition;
       }
 
       function transform(cardPosition) {
@@ -1220,18 +1223,50 @@
         }
       }
 
+      function settleMove(pause = true) {
+        if (!manualMove) return;
+        const animation = manualMove;
+        animation.onfinish = null;
+        manualMove = undefined;
+        animation.cancel();
+        drift.currentTime = ((pendingTarget % count + count) % count) * cardDuration;
+        pendingTarget = undefined;
+
+        if (pause && !reducedMotion.matches) {
+          const pauseProgress = progressFill.animate(
+            [
+              { transform: 'scaleX(.04)', opacity: 0, offset: 0 },
+              { transform: 'scaleX(.04)', opacity: 1, offset: .12 },
+              { transform: 'scaleX(1)', opacity: 1, offset: 1 }
+            ],
+            { duration: pauseDuration, fill: 'both' }
+          );
+          manualPause = pauseProgress;
+          pauseProgress.onfinish = () => {
+            if (manualPause !== pauseProgress) return;
+            pauseProgress.cancel();
+            manualPause = undefined;
+            cycleProgress.currentTime = drift.currentTime;
+            updatePlayback();
+          };
+        } else {
+          cycleProgress.currentTime = drift.currentTime;
+        }
+        updatePlayback();
+      }
+
       function updateLayout() {
         const first = slides[0].getBoundingClientRect();
         const firstRepeat = trailingClones[0].getBoundingClientRect();
         startX = (viewport.clientWidth - first.width) / 2 - (first.left - track.getBoundingClientRect().left);
         cardStep = (firstRepeat.left - first.left) / count;
         drift.effect.setKeyframes([{ transform: transform(0) }, { transform: transform(count) }]);
-        manualMove?.finish();
+        settleMove();
       }
 
       function move(direction) {
-        if (manualMove) return;
-
+        // Complete an in-flight step before starting the next one. Every click counts.
+        settleMove(false);
         manualPause?.cancel();
         manualPause = undefined;
         drift.pause();
@@ -1242,44 +1277,22 @@
         const target = direction > 0 ? Math.floor(current) + 1 : Math.ceil(current) - 1;
         preloadNearby(target);
 
-        function finishMove() {
-          drift.currentTime = ((target + count) % count) * cardDuration;
-          manualMove?.cancel();
-          manualMove = undefined;
-
-          if (!reducedMotion.matches) {
-            const pauseProgress = progressFill.animate(
-              [
-                { transform: 'scaleX(.04)', opacity: 0, offset: 0 },
-                { transform: 'scaleX(.04)', opacity: 1, offset: .12 },
-                { transform: 'scaleX(1)', opacity: 1, offset: 1 }
-              ],
-              { duration: pauseDuration, fill: 'both' }
-            );
-            manualPause = pauseProgress;
-            pauseProgress.onfinish = () => {
-              if (manualPause !== pauseProgress) return;
-              pauseProgress.cancel();
-              manualPause = undefined;
-              cycleProgress.currentTime = drift.currentTime;
-              updatePlayback();
-            };
-          } else {
-            cycleProgress.currentTime = drift.currentTime;
-          }
-          updatePlayback();
-        }
-
         if (reducedMotion.matches) {
-          finishMove();
+          drift.currentTime = ((target % count + count) % count) * cardDuration;
+          cycleProgress.currentTime = drift.currentTime;
+          updatePlayback();
           return;
         }
 
-        manualMove = track.animate(
+        pendingTarget = target;
+        const animation = track.animate(
           [{ transform: transform(current) }, { transform: transform(target) }],
           { duration: 650, easing: 'cubic-bezier(.2,.7,.2,1)', fill: 'both' }
         );
-        manualMove.onfinish = finishMove;
+        manualMove = animation;
+        animation.onfinish = () => {
+          if (manualMove === animation) settleMove();
+        };
       }
 
       carousel.querySelector('.carousel__arrow--prev').addEventListener('click', () => move(-1));
@@ -1289,7 +1302,7 @@
         if (reducedMotion.matches) {
           manualPause?.cancel();
           manualPause = undefined;
-          manualMove?.finish();
+          settleMove(false);
           cycleProgress.currentTime = drift.currentTime;
         }
         updatePlayback();
