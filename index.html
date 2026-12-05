@@ -132,6 +132,10 @@
       --heading-size: 7.1cqw;
       --art-background: linear-gradient(90deg, #ffe5c2, #feedda 50%, #ffe6c1);
     }
+    .pain-copy-crop {
+      height: 128cqw;
+      overflow: hidden;
+    }
     .art-title--benefits {
       --art-start: 16cqw;
       --art-end: 35cqw;
@@ -843,9 +847,15 @@
       </header>
     </div>
     <div class="art-titled">
-      <picture>
-        <source type="image/avif" sizes="min(100vw, 1058px)" srcset="assets/02-dores-480.avif 480w, assets/02-dores-800.avif 800w, assets/02-dores-1058.avif 1058w">
-        <img src="assets/02-dores.webp" fetchpriority="low" loading="lazy" decoding="async" alt="Situazioni dietro al bancone in cui il kit può aiutarti, con una presentazione delle schede visive." width="1058" height="2726">
+      <div class="pain-copy-crop">
+        <picture>
+          <source type="image/avif" sizes="min(100vw, 1058px)" srcset="assets/02-dores-480.avif 480w, assets/02-dores-800.avif 800w, assets/02-dores-1058.avif 1058w">
+          <img src="assets/02-dores.webp" fetchpriority="low" loading="lazy" decoding="async" alt="Elenco di situazioni dietro al bancone in cui il kit può aiutare, con consigli in italiano." width="1058" height="2726">
+        </picture>
+      </div>
+      <picture class="responsive-art">
+        <source type="image/avif" sizes="min(100vw, 1058px)" srcset="assets/02-dores-mockup-480.avif 480w, assets/02-dores-mockup-800.avif 800w, assets/02-dores-mockup-1058.avif 1058w">
+        <img src="assets/02-dores-mockup.webp" loading="lazy" decoding="async" alt="Il Barman Rispettato con le schede di cocktail italiane, il ricettario su computer e smartphone e gli strumenti sul bancone." width="1098" height="1433">
       </picture>
       <header class="art-title art-title--pain">
         <h2 class="section-title section-title__accent">Questo kit fa per te se…</h2>
