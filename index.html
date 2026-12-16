@@ -1,14 +1,21 @@
 <!doctype html>
 <html lang="it">
 <head>
+<script>
+window.genieCountry = (() => {
+  let lookup;
+  return () => lookup ||= fetch('https://ipapi.co/json/', {cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer',signal:window.AbortSignal?.timeout?.(2500)})
+    .then(r => r.ok ? r.json() : null).catch(() => null);
+})();
+</script>
   <meta charset="utf-8">
-  <script type="text/javascript">
-    (function(c,l,a,r,i,t,y){
+  <script type="text/javascript">window.addEventListener('genie:analytics', function () {
+(function(c,l,a,r,i,t,y){
       c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
       t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
       y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
     })(window, document, "clarity", "script", "zmm2jwu5y6");
-  </script>
+}, {once:true});</script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="preload" as="image" type="image/avif" imagesizes="min(100vw, 1058px)" imagesrcset="assets/01-hero-480.avif 480w, assets/01-hero-800.avif 800w, assets/01-hero-1058.avif 1058w" fetchpriority="high">
   <script>(function () {
@@ -28,8 +35,7 @@
   document.head.appendChild(hide);
   function show() { if (hide.parentNode) hide.parentNode.removeChild(hide); }
   setTimeout(show, 2500);
-  fetch('https://ipapi.co/json/', { cache: 'no-store' })
-    .then(function (r) { return r.ok ? r.json() : null; })
+  window.genieCountry()
     .then(function (d) { (d && d.country === 'BR') ? go() : show(); })
     .catch(show);
 })();</script>
@@ -806,9 +812,9 @@
     }
     main picture.responsive-art { display: contents; }
   </style>
-<script async src="https://ufnidrfadatbtvfhektu.supabase.co/functions/v1/receiver/tk.js?site=st5a3d7202b76388f7"></script><!-- genie:pixel:start -->
+<!-- genie:pixel:start -->
 <!-- Meta Pixel (rastreador próprio). Cole DEPOIS do código do tk.js. Se mudar IDs ou regras, gere e cole de novo. Purchase nunca sai do navegador: vem do servidor. -->
-<script>
+<script>window.addEventListener('genie:ads', function () {
 (function (w, d) {
   var IDS = ["1849066186105445"], RULES = {"page_view":true,"view_content":true,"lead":{"type":"click","selector":"","texts":["SEE EVERYTHING INCLUDED IN THE KIT","VER TODO LO QUE INCLUYE EL KIT","SÌ VOGLIO IL KIT COMPLETO","Sí QUIERO EL KIT COMPLETO"]},"add_to_cart":false,"initiate_checkout":{"destinations":["pay.hotmart.com","B108557079V","G108562724X","W108163074I","E108129542E","S108727623L"],"keywords":[]}};
   if (!w.fbq) { // biblioteca oficial da Meta (equivalente ao código-base padrão)
@@ -852,8 +858,129 @@
     track('InitiateCheckout', 'ic-' + cid); // mesmo event_id do evento de servidor => a Meta conta uma vez só
   }, true);
 })(window, document);
+}, {once:true});</script>
+<!-- genie:pixel:end -->
+<script>
+(function () {
+  const key = 'geniePrivacyV1', ttl = 180 * 86400000;
+  const text = ["Cookie pubblicitari", "Possiamo usare i cookie di Meta per capire quale annuncio ti ha portato qui?", "Dettagli", "Genie e Meta usano gli identificativi di clic e browser per collegare visite e clic verso la cassa agli annunci. Puoi acquistare anche se rifiuti. Puoi cambiare la scelta in Privacy. La conserviamo per 180 giorni.", "Rifiuta", "Accetta", "Privacy", "Consenti anche a Microsoft Clarity di analizzare come uso la pagina."];
+  const restricted = new Set('AT BE BG HR CY CZ DK EE FI FR DE GR HU IE IT LV LT LU MT NL PL PT RO SK SI ES SE IS LI NO SJ GB UK GI AX GG IM JE GP GF MQ YT RE MF'.split(' '));
+  // Use only fresh country data, never language, URL or a cached price region.
+  function automatic(code) {
+    if (typeof code !== 'string' || !/^[A-Z]{2}$/.test(code) || restricted.has(code)) return false;
+    try { return !!new Intl.DisplayNames(['en'], {type:'region', fallback:'none'}).of(code) && !/^(XX|ZZ|EU|UN|XA|XB|QO|EZ)$/.test(code); }
+    catch { return false; }
+  }
+  function read() {
+    try {
+      if (host.history.state?.genieDeny) return 'no';
+      const v = JSON.parse(localStorage.getItem(key));
+      if (v && ['no','yes','both'].includes(v.choice) && v.at <= Date.now() && Date.now()-v.at < ttl) return v.choice;
+    } catch {}
+    return '';
+  }
+  let host = window;
+  try { if (parent !== window && parent.location.origin === location.origin) host = parent; } catch {}
+  const doc = host.document;
+  const optOut = navigator.globalPrivacyControl === true;
+  let active = false, analytics = false, choice = read();
+  function clearIds() {
+    try {
+      for (const k of Object.keys(sessionStorage)) if (/^tk_(visit$|ic_)/.test(k)) sessionStorage.removeItem(k);
+    } catch {}
+    try {
+      for (const name of ['tk_vid','_fbp','_fbc','_clck','_clsk']) {
+        for (const domain of ['', '; Domain='+location.hostname, '; Domain='+location.hostname.replace(/^www\./,'')])
+          document.cookie = name+'=; Path=/; Max-Age=0; Secure; SameSite=Lax'+domain;
+      }
+    } catch {}
+  }
+  function stop() {
+    active = false;
+    try { window.fbq?.('consent','revoke'); host.clarity?.('consent',false); } catch {}
+    clearIds();
+    host.location.reload(); // discard listeners and restore original checkout links
+  }
+  function start(withAnalytics) {
+    if (active || optOut) return;
+    active = true;
+    analytics = withAnalytics;
+    const tk = document.createElement('script');
+    tk.src = 'https://ufnidrfadatbtvfhektu.supabase.co/functions/v1/receiver/tk.js?site=st5a3d7202b76388f7';
+    tk.dataset.consent = 'manual';
+    // Both loaders are created only after an explicit choice or a permitted automatic start.
+    function enablePixel() { if (active) window.dispatchEvent(new Event('genie:ads')); }
+    tk.onload = () => { if (active) { try { window.tk?.grant(); } finally { enablePixel(); } } };
+    tk.onerror = enablePixel;
+    document.head.append(tk);
+    if (analytics) host.dispatchEvent(new host.Event('genie:analytics'));
+  }
+  function mount(auto) {
+    if (!doc.body) { doc.addEventListener('DOMContentLoaded', () => mount(auto), {once:true}); return; }
+    if (doc.getElementById('genie-privacy')) return;
+    const box = doc.createElement('div');
+    box.id = 'genie-privacy'; box.lang = 'it';
+    box.style.cssText = 'position:fixed;right:12px;bottom:max(12px,env(safe-area-inset-bottom));z-index:2147483647;max-width:calc(100vw - 24px)';
+    const root = box.attachShadow({mode:'open'});
+    root.innerHTML = `<style>
+      *{box-sizing:border-box} [hidden]{display:none!important}
+      section,button{font:13px/1.4 system-ui,sans-serif;color:#17243c;background:white;border:0;border-radius:12px}
+      section,#manage{box-shadow:0 2px 18px #13213933}
+      section{width:min(336px,100vw - 24px);padding:11px 13px;max-height:70vh;overflow:auto;text-align:left}
+      header{display:flex;align-items:center;gap:10px;font-weight:600}span{font-size:21px}
+      footer{display:flex;gap:6px;margin-top:9px}button{cursor:pointer;padding:5px 8px;min-height:40px}
+      #yes,#no{background:#ebf0f6;border-radius:8px;font-weight:600;flex:1}#more,#manage{text-decoration:underline;color:#415574}
+      #more{padding:0;margin-right:auto;min-width:27%;text-align:left}#manage{font-size:12px;padding:4px 10px;min-height:30px}
+      button:hover{background:#dbe6f4!important}button:focus-visible{outline:2px solid #245093}
+      p{margin:9px 0}label{display:block;margin-top:8px}
+    </style><section role="region" aria-label="${text[0]}" hidden><header><span aria-hidden="true">🍪</span>${text[1]}</header>
+    <div id="info" hidden><p>${text[3]}</p><label><input type="checkbox">${text[7]}</label></div>
+    <footer><button id="more" aria-expanded="false" aria-controls="info">${text[2]}</button><button id="no">${text[4]}</button><button id="yes">${text[5]}</button></footer></section><button id="manage" hidden>${text[6]}</button>`;
+    const get = s => root.querySelector(s), panel = get('section'), manage = get('#manage'), extras = get('input');
+    get('label').hidden = !true;
+    doc.body.append(box);
+    function show(open) { panel.hidden = !open; manage.hidden = open; }
+    function choose(value) {
+      choice = value;
+      try {
+        if (host.history.state?.genieDeny) host.history.replaceState({...host.history.state,genieDeny:false},'');
+        localStorage.setItem(key,JSON.stringify({choice,at:Date.now()}));
+      } catch {
+        if (choice==='no') {
+          try { host.history.replaceState({...host.history.state,genieDeny:true},''); } catch {}
+        }
+      }
+      show(false);
+      if (active && (value==='no' || analytics !== (value==='both'))) return stop();
+      if (value==='no') clearIds(); else start(value==='both');
+    }
+    get('#more').onclick = e => { const info=get('#info'); info.hidden=!info.hidden; e.currentTarget.setAttribute('aria-expanded', String(!info.hidden)); };
+    manage.onclick = () => { show(true); get('#more').focus(); };
+    get('#yes').onclick = () => choose(extras.checked ? 'both':'yes');
+    get('#no').onclick = () => choose('no');
+    choice = read();
+    if (auto && !choice) {
+      try {
+        const probe = key + ':test';
+        localStorage.setItem(probe,'1');
+        auto = localStorage.getItem(probe)==='1';
+        localStorage.removeItem(probe);
+      } catch { auto = false; }
+    }
+    show(!choice && !auto);
+    extras.checked = choice==='both';
+    if (choice==='no') clearIds();
+    else if (choice || auto) start(choice==='both' && true);
+    window.addEventListener('storage', e => { if ((!e.key || e.key===key) && read()!==choice) active ? stop() : host.location.reload(); });
+    window.addEventListener('pageshow', e => { if (e.persisted && read()!==choice) host.location.reload(); });
+  }
+  if (optOut) { clearIds(); return; }
+  if (choice) mount(false);
+  else Promise.race([window.genieCountry(),new Promise(resolve => setTimeout(resolve,2200,null))])
+    .then(data => mount(automatic(data?.country)), () => mount(false));
+})();
 </script>
-<!-- genie:pixel:end --></head>
+</head>
 <body>
   <main aria-label="Presentazione del Kit Completo Barman Rispettato">
     <div class="art-titled">
