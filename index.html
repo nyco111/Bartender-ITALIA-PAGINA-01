@@ -863,14 +863,10 @@ window.genieCountry = (() => {
 <script>
 (function () {
   const key = 'geniePrivacyV1', ttl = 180 * 86400000;
-  const text = ["Cookie pubblicitari", "Possiamo usare i cookie di Meta per capire quale annuncio ti ha portato qui?", "Dettagli", "Genie e Meta usano gli identificativi di clic e browser per collegare visite e clic verso la cassa agli annunci, e condividono con Meta l’importo del tuo acquisto. Continuiamo a misurare anche se rifiuti. Puoi cambiare la scelta in Privacy. La conserviamo per 180 giorni.", "Rifiuta", "Accetta", "Privacy", "Consenti anche a Microsoft Clarity di analizzare come uso la pagina."];
-  const restricted = new Set('AT BE BG HR CY CZ DK EE FI FR DE GR HU IE IT LV LT LU MT NL PL PT RO SK SI ES SE IS LI NO SJ GB UK GI AX GG IM JE GP GF MQ YT RE MF'.split(' '));
+  const text = ["Cookie pubblicitari","Possiamo usare i cookie di Meta per capire quale annuncio ti ha portato qui?","Dettagli","Genie e Meta usano gli identificativi di clic e browser per collegare visite e clic verso la cassa agli annunci, e condividono con Meta l’importo del tuo acquisto. Continuiamo a misurare anche se rifiuti. Puoi cambiare la scelta in Privacy. La conserviamo per 180 giorni.","Rifiuta","Accetta","Privacy","Consenti anche a Microsoft Clarity di analizzare come uso la pagina."];
+  const restricted = new Set();
   // Use only fresh country data, never language, URL or a cached price region.
-  function automatic(code) {
-    if (typeof code !== 'string' || !/^[A-Z]{2}$/.test(code) || restricted.has(code)) return false;
-    try { return !!new Intl.DisplayNames(['en'], {type:'region', fallback:'none'}).of(code) && !/^(XX|ZZ|EU|UN|XA|XB|QO|EZ)$/.test(code); }
-    catch { return false; }
-  }
+  function automatic(code) { return false; }
   function read() {
     try {
       if (host.history.state?.genieDeny) return 'no';
@@ -977,9 +973,7 @@ window.genieCountry = (() => {
     window.addEventListener('pageshow', e => { if (e.persisted && read()!==choice) host.location.reload(); });
   }
   if (optOut) { clearIds(); return; }
-  if (choice) mount(false);
-  else Promise.race([window.genieCountry(),new Promise(resolve => setTimeout(resolve,2200,null))])
-    .then(data => mount(automatic(data?.country)), () => mount(false));
+  mount(false);
 })();
 </script>
 </head>
