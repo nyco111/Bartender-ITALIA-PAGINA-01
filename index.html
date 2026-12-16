@@ -863,7 +863,7 @@ window.genieCountry = (() => {
 <script>
 (function () {
   const key = 'geniePrivacyV1', ttl = 180 * 86400000;
-  const text = ["Cookie pubblicitari", "Possiamo usare i cookie di Meta per capire quale annuncio ti ha portato qui?", "Dettagli", "Genie e Meta usano gli identificativi di clic e browser per collegare visite e clic verso la cassa agli annunci. Puoi acquistare anche se rifiuti. Puoi cambiare la scelta in Privacy. La conserviamo per 180 giorni.", "Rifiuta", "Accetta", "Privacy", "Consenti anche a Microsoft Clarity di analizzare come uso la pagina."];
+  const text = ["Cookie pubblicitari", "Possiamo usare i cookie di Meta per capire quale annuncio ti ha portato qui?", "Dettagli", "Genie e Meta usano gli identificativi di clic e browser per collegare visite e clic verso la cassa agli annunci, e condividono con Meta l’importo del tuo acquisto. Continuiamo a misurare anche se rifiuti. Puoi cambiare la scelta in Privacy. La conserviamo per 180 giorni.", "Rifiuta", "Accetta", "Privacy", "Consenti anche a Microsoft Clarity di analizzare come uso la pagina."];
   const restricted = new Set('AT BE BG HR CY CZ DK EE FI FR DE GR HU IE IT LV LT LU MT NL PL PT RO SK SI ES SE IS LI NO SJ GB UK GI AX GG IM JE GP GF MQ YT RE MF'.split(' '));
   // Use only fresh country data, never language, URL or a cached price region.
   function automatic(code) {
@@ -951,8 +951,10 @@ window.genieCountry = (() => {
         }
       }
       show(false);
-      if (active && (value==='no' || analytics !== (value==='both'))) return stop();
-      if (value==='no') clearIds(); else start(value==='both');
+      if (value==='no') { if (active && !analytics) return; if (active) return stop(); start(false); return; }
+      if (active && analytics === (value==='both')) return;
+      if (active) return stop();
+      start(value==='both');
     }
     get('#more').onclick = e => { const info=get('#info'); info.hidden=!info.hidden; e.currentTarget.setAttribute('aria-expanded', String(!info.hidden)); };
     manage.onclick = () => { show(true); get('#more').focus(); };
@@ -969,8 +971,8 @@ window.genieCountry = (() => {
     }
     show(!choice && !auto);
     extras.checked = choice==='both';
-    if (choice==='no') clearIds();
-    else if (choice || auto) start(choice==='both' && true);
+    if (choice==='both') start(true);
+    else if (choice || auto) start(false);
     window.addEventListener('storage', e => { if ((!e.key || e.key===key) && read()!==choice) active ? stop() : host.location.reload(); });
     window.addEventListener('pageshow', e => { if (e.persisted && read()!==choice) host.location.reload(); });
   }
