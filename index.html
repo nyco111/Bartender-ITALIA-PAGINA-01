@@ -814,9 +814,9 @@ window.genieCountry = (() => {
   </style>
 <!-- genie:pixel:start -->
 <!-- Meta Pixel (rastreador próprio). Cole DEPOIS do código do tk.js. Se mudar IDs ou regras, gere e cole de novo. Purchase nunca sai do navegador: vem do servidor. -->
-<script>window.addEventListener('genie:ads', function () {
+<script>
 (function (w, d) {
-  var IDS = ["1849066186105445"], RULES = {"page_view":true,"view_content":true,"lead":{"type":"click","selector":"","texts":["SEE EVERYTHING INCLUDED IN THE KIT","VER TODO LO QUE INCLUYE EL KIT","SÌ VOGLIO IL KIT COMPLETO","Sí QUIERO EL KIT COMPLETO"]},"add_to_cart":false,"initiate_checkout":{"destinations":["pay.hotmart.com","B108557079V","G108562724X","W108163074I","E108129542E","S108727623L"],"keywords":[]}};
+  var IDS = ["1849066186105445"], RULES = {"page_view":true,"view_content":true,"lead":{"type":"click","selector":"","texts":["YES GET THE COMPLETE KIT","VER TODO LO QUE INCLUYE EL KIT","SÌ VOGLIO IL KIT COMPLETO","Sí QUIERO EL KIT COMPLETO","JA ICH MÖCHTE DAS KOMPLETTSET"]},"add_to_cart":false,"initiate_checkout":{"destinations":["pay.hotmart.com","B108557079V","G108562724X","W108163074I","E108129542E","S108727623L","R108817739P","S108704783J"],"keywords":[]}};
   if (!w.fbq) { // biblioteca oficial da Meta (equivalente ao código-base padrão)
     var q = w.fbq = function () { q.callMethod ? q.callMethod.apply(q, arguments) : q.queue.push(arguments); };
     if (!w._fbq) w._fbq = q; q.push = q; q.loaded = true; q.version = '2.0'; q.queue = [];
@@ -858,7 +858,7 @@ window.genieCountry = (() => {
     track('InitiateCheckout', 'ic-' + cid); // mesmo event_id do evento de servidor => a Meta conta uma vez só
   }, true);
 })(window, document);
-}, {once:true});</script>
+</script>
 <!-- genie:pixel:end -->
 <!-- genie:gate:start -->
 <script>
