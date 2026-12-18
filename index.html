@@ -909,7 +909,7 @@ window.genieCountry = (() => {
     function enablePixel() { if (active) window.dispatchEvent(new Event('genie:ads')); }
     function ready() { if (active) { try { window.tk?.grant(); } finally { enablePixel(); } } } tk.onload = ready;
     tk.onerror = enablePixel;
-    const direct = Array.from(document.scripts).find(s => s.src === tk.src && s.async && !s.dataset.consent); if (direct && !(typeof window.tk?.clickId === 'function' && window.tk.clickId())) { direct.addEventListener('load', ready, {once:true}); direct.addEventListener('error', () => { if (active && !document.scripts.some(s => s.src === tk.src && s.dataset.consent)) document.head.append(tk); }, {once:true}); } else if (direct) ready(); else document.head.append(tk);
+    const direct = Array.from(document.scripts).find(s => s.src === tk.src && s.async && !s.dataset.consent); if (direct && !window.tk) { let done = false; const finish = () => { if (done || !active) return; done = true; window.removeEventListener('load', finish); if (window.tk) ready(); else if (!Array.from(document.scripts).some(s => s.src === tk.src && s.dataset.consent)) document.head.append(tk); }; direct.addEventListener('load', finish, {once:true}); direct.addEventListener('error', finish, {once:true}); if (document.readyState === 'complete') finish(); else window.addEventListener('load', finish, {once:true}); } else if (direct) ready(); else document.head.append(tk);
     if (analytics) host.dispatchEvent(new host.Event('genie:analytics'));
   }
   function mount(auto) {
