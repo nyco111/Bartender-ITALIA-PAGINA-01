@@ -909,6 +909,213 @@ window.genieCountry = (() => {
     function enablePixel() { if (active) window.dispatchEvent(new Event('genie:ads')); }
     function ready() { if (active) { try { window.tk?.grant(); } finally { enablePixel(); } } } tk.onload = ready;
     tk.onerror = enablePixel;
+    // genie:slow-checkout
+    function early(e) {
+      if (!active || window.tk || navigator.globalPrivacyControl === true || location.origin !== 'https://www.ilbarmanrispettato.site') return;
+      const a = e.target?.closest?.('a[href]');
+      if (!a || a.origin !== 'https://pay.hotmart.com') return;
+      try {
+/*! tk.js v1.1.0 — rastreador próprio. Código legível e auditável; a configuração (site, checkouts) é injetada pelo servidor em window.__TK_CFG.
+ * Faz três coisas: (1) registra a visita com UTMs/IDs da Meta, (2) acrescenta sck/xcod/src aos links de checkout sem apagar nenhum parâmetro existente,
+ * (3) avisa o servidor quando alguém clica em um checkout. Consentimento: <script ... data-consent="manual"> só ativa depois de window.tk.grant().
+ */
+(function (w, d) {
+  var C = {"site":"st5a3d7202b76388f7","hosts":["pay.hotmart.com"],"codes":["E108129542E","W108163074I"],"privacyOrigin":"https://www.ilbarmanrispettato.site"};
+  if (!C || w.tk) return;
+  var VERSION = '1.1.0';
+  var SCRIPT = tk;
+  var ENDPOINT = SCRIPT.src.split('?')[0].replace(/\/tk\.js$/, ''); // base do script, mantendo o caminho (ex.: /functions/v1/receiver)
+  var PARAMS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'fbclid', 'xcod', 'tk_cid', 'tk_asid', 'tk_adid', 'tk_pl', 'tk_cn', 'tk_asn', 'tk_adn'];
+  var SESSION_MS = 30 * 60 * 1000;
+  var cid = null, vid = null, P = {}, started = false, recent = {};
+
+  function rid(n) {
+    var a = new Uint8Array(n), s = '', i;
+    (w.crypto || w.msCrypto).getRandomValues(a);
+    for (i = 0; i < n; i++) s += (a[i] % 36).toString(36);
+    return s;
+  }
+  function cookie(n) { var m = d.cookie.match(new RegExp('(?:^|; )' + n + '=([^;]*)')); return m ? decodeURIComponent(m[1]) : null; }
+  function ss(k, v) { try { if (v === undefined) return JSON.parse(w.sessionStorage.getItem(k)); w.sessionStorage.setItem(k, JSON.stringify(v)); } catch (e) { return null; } }
+
+  // Substitui o parâmetro se existir (override) ou o acrescenta ao fim, preservando o restante da URL byte a byte.
+  function setParam(url, k, v, override) {
+    var re = new RegExp('([?&])' + k + '=[^&#]*');
+    if (re.test(url)) return override ? url.replace(re, '$1' + k + '=' + encodeURIComponent(v)) : url;
+    var h = url.indexOf('#'), hash = h > -1 ? url.slice(h) : '', b = h > -1 ? url.slice(0, h) : url;
+    return b + (b.indexOf('?') > -1 ? '&' : '?') + k + '=' + encodeURIComponent(v) + hash;
+  }
+
+  function isCheckout(u) {
+    if (C.hosts.indexOf(u.hostname) > -1) return true;
+    return C.codes.some(function (c) { return u.pathname.indexOf(c) > -1 || u.search.indexOf(c) > -1; });
+  }
+
+  // IDs estáveis da Meta que acompanham o clique no xcod (fallback caso o sck se perca).
+  function xcodValue() {
+    return P.tk_cid && /^\d+$/.test(P.tk_cid) ? ['tk1', P.tk_cid, P.tk_asid || '', P.tk_adid || ''].join('.') : null;
+  }
+
+  function decorate(href) {
+    try {
+      var u = new URL(href, location.href);
+      if (!cid || !isCheckout(u)) return href;
+      var out = setParam(u.href, 'sck', cid, true);
+      var x = xcodValue();
+      if (x) out = setParam(out, 'xcod', x, false);
+      if (P.utm_source) out = setParam(out, 'src', P.utm_source, false);
+      return out;
+    } catch (e) { return href; }
+  }
+
+  function post(type, extra) {
+    var body = JSON.stringify(Object.assign({ site: C.site, type: type, click_id: cid, visitor_id: vid, v: VERSION }, extra));
+    try { if (navigator.sendBeacon && navigator.sendBeacon(ENDPOINT + '/api/track', new Blob([body], { type: 'text/plain' }))) return; } catch (e) {}
+    fetch(ENDPOINT + '/api/track', { method: 'POST', body: body, keepalive: true, headers: { 'Content-Type': 'text/plain' } }).catch(function () {});
+  }
+
+  function checkoutClicked(href) {
+    var u;
+    try { u = new URL(href, location.href); } catch (e) { return; }
+    if (!isCheckout(u)) return;
+    var key = cid + u.pathname, now = Date.now();
+    if (recent[key] && now - recent[key] < 3000) return; // vários cliques seguidos = um evento
+    recent[key] = now;
+    post('checkout', { target: u.origin + u.pathname });
+  }
+
+  function decorateAll() {
+    var as = d.querySelectorAll('a[href]'), i, a, n;
+    for (i = 0; i < as.length; i++) {
+      a = as[i]; n = decorate(a.href);
+      if (n !== a.href) a.setAttribute('href', n); // só escreve se mudou, para o observer não entrar em loop
+    }
+  }
+
+  function currentFbc(id, now) {
+    // O cookie do pixel pode ser de outro anúncio. Preserve a data só se for o mesmo clique.
+    var saved = null;
+    try { saved = cookie('_fbc'); } catch (e) { /* cookie malformado */ }
+    var match = saved && saved.length <= 300 && /^fb\.\d+\.\d{13}\.([a-zA-Z0-9_-]+)$/.exec(saved);
+    if (!id) return match ? saved : null;
+    if (!/^[a-zA-Z0-9_-]+$/.test(id)) return null;
+    if (match && match[1] === id) return saved;
+    var current = 'fb.1.' + now + '.' + id;
+    return current.length <= 300 ? current : null;
+  }
+
+  // Automatic acceptance by the page policy, recorded with a receipt; explicit choices from the old notice keep their mode.
+  function privacy() {
+    if (!C.privacyOrigin || location.origin !== C.privacyOrigin || navigator.globalPrivacyControl === true) return;
+    var name = 'geniePrivacyV1', id = 'genieReceiptV1';
+    try {
+      var raw = w.localStorage.getItem(name), v = raw ? JSON.parse(raw) : null;
+      if (!v || (v.choice !== 'yes' && v.choice !== 'both' && v.choice !== 'no') || !Number.isSafeInteger(v.at) || Date.now()-v.at >= 15552000000) {
+        v = { choice: 'yes', mode: 'automatic', at: Date.now() };
+        w.localStorage.setItem(name, JSON.stringify(v));
+      }
+      var proof = JSON.parse(w.localStorage.getItem(id) || 'null');
+      if (!proof || !/^[a-z0-9]{32}$/.test(proof.key)) proof = { key: rid(32) };
+      w.localStorage.setItem(id, JSON.stringify(proof));
+      return { version:2, mode:v.mode === 'automatic' ? 'automatic' : 'explicit', scope:'meta_purchase_amount_browser', key:proof.key, at:v.at };
+    } catch (e) { return; }
+  }
+
+  function start() {
+    if (started) return;
+    started = true;
+    var q = new URLSearchParams(location.search), i;
+    for (i = 0; i < PARAMS.length; i++) if (q.get(PARAMS[i])) P[PARAMS[i]] = q.get(PARAMS[i]);
+    var evidence = privacy();
+    vid = cookie('tk_vid');
+    if (!vid) { vid = rid(16); d.cookie = 'tk_vid=' + vid + '; max-age=31536000; path=/; SameSite=Lax'; }
+
+    // Uma "visita" = mesma origem de anúncio dentro de 30 min. Refresh e navegação interna reaproveitam o mesmo click_id.
+    var sig = JSON.stringify(P), internal = false;
+    // Só herdamos o anúncio sem parâmetros em uma passagem comprovada pelo mesmo site.
+    if (sig === '{}' && d.referrer && !q.has('gclid') && !q.has('msclkid') && !q.has('ttclid')) {
+      try { internal = new URL(d.referrer).origin === new URL(location.href).origin; } catch (e) {}
+    }
+    var st = ss('tk_visit'), now = Date.now(), isNew = true;
+    if (st && st.site === C.site && st.ts <= now && now - st.ts < SESSION_MS &&
+        /^[a-z0-9]{12}$/.test(st.cid) && (st.sig === sig || internal)) {
+      cid = st.cid; isNew = false; sig = st.sig;
+    } else cid = rid(12);
+    // A queued beacon is not a receipt. Keep only retry metadata in this tab.
+    var acknowledged = !!(C.privacyOrigin && C.privacyOrigin === location.origin && w.fetch && w.setTimeout && evidence && navigator.globalPrivacyControl !== true);
+    var pending = isNew ? (acknowledged ? { since:now, tries:0, at:evidence.at, mode:evidence.mode, vid:vid } : null) : st.pending;
+    var session = { site:C.site, cid:cid, sig:sig, ts:now, pending:pending };
+    ss('tk_visit', session);
+    function current() {
+      if (!pending || navigator.globalPrivacyControl === true || Date.now()-pending.since >= SESSION_MS ||
+          pending.vid!==vid || pending.at!==evidence.at || pending.mode!==evidence.mode) return false;
+      try {
+        var v=JSON.parse(w.localStorage.getItem('geniePrivacyV1'));
+        var proof=JSON.parse(w.localStorage.getItem('genieReceiptV1'));
+        return v.at===evidence.at && (v.choice==='yes'||v.choice==='both') && proof.key===evidence.key && cookie('tk_vid')===vid;
+      } catch (_) { return false; }
+    }
+    function deliver(body) {
+      var saved=ss('tk_visit');
+      if (!current() || !saved || saved.cid!==cid || !saved.pending || saved.pending.tries!==pending.tries || pending.tries>=4) return;
+      pending.tries++;
+      ss('tk_visit', session);
+      function finish(retry) {
+        var latest=ss('tk_visit');
+        if (!current() || !latest || latest.cid!==cid || !latest.pending || latest.pending.since!==pending.since) return;
+        if (retry) {
+          if (pending.tries<4) w.setTimeout(function () { deliver(body); }, [0,900,3000,9000][pending.tries]);
+        } else {
+          delete latest.pending; ss('tk_visit',latest);
+        }
+      }
+      try {
+        var opts={method:'POST',body:body,keepalive:true,redirect:'error',headers:{'Content-Type':'text/plain'}};
+        if (w.AbortSignal && w.AbortSignal.timeout) opts.signal=w.AbortSignal.timeout(6000);
+        w.fetch(ENDPOINT+'/api/track',opts).then(function (res) {
+          if (!res.ok) return finish(res.status===408 || res.status===429 || res.status>=500);
+          return res.json().then(function (data) { finish(!data || data.ok!==true); });
+        }).catch(function () { finish(true); });
+      } catch (_) { finish(true); }
+    }
+    if (isNew || (acknowledged && pending && !internal && current())) {
+      var visit = {
+        consent: evidence,
+        url: location.href.split('#')[0], referrer: d.referrer || null, params: P,
+        fbp: cookie('_fbp'), fbc: currentFbc(P.fbclid, now) // formato documentado pela Meta
+      };
+      if (acknowledged && current() && ss('tk_visit')?.cid===cid) {
+        deliver(JSON.stringify(Object.assign({site:C.site,type:'visit',click_id:cid,visitor_id:vid,v:VERSION},visit)));
+      } else if (isNew) post('visit',visit);
+    }
+
+    decorateAll();
+    if (w.MutationObserver) new MutationObserver(decorateAll).observe(d.documentElement, { childList: true, subtree: true, attributes: true, attributeFilter: ['href'] });
+    d.addEventListener('click', function (e) {
+      var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+      if (!a) return;
+      var n = decorate(a.href);
+      if (n !== a.href) a.setAttribute('href', n);
+      checkoutClicked(n);
+    }, true);
+
+    // Botões que abrem o checkout por JavaScript.
+    var open = w.open;
+    w.open = function (url) { var args = Array.prototype.slice.call(arguments); if (typeof url === 'string') { args[0] = decorate(url); checkoutClicked(args[0]); } return open.apply(w, args); };
+  }
+
+  w.tk = { version: VERSION, clickId: function () { return cid; }, decorate: decorate, grant: start };
+  if (SCRIPT.getAttribute('data-consent') !== 'manual') start();
+})(window, document);
+        window.tk?.grant();
+      } catch { /* Never delay or cancel checkout. */ }
+    }
+    window.addEventListener('click', early, true);
+    const stopEarly = () => window.removeEventListener('click', early, true);
+    tk.addEventListener('error', stopEarly, {once:true});
+    tk.addEventListener('load', stopEarly, {once:true});
+    window.addEventListener('genie:ads', stopEarly, {once:true});
+    // genie:slow-end
     const direct = Array.from(document.scripts).find(s => s.src === tk.src && s.async && !s.dataset.consent); if (direct && !window.tk) { let done = false; const finish = () => { if (done || !active) return; done = true; window.removeEventListener('load', finish); if (window.tk) ready(); else if (!Array.from(document.scripts).some(s => s.src === tk.src && s.dataset.consent)) document.head.append(tk); }; direct.addEventListener('load', finish, {once:true}); direct.addEventListener('error', finish, {once:true}); if (document.readyState === 'complete') finish(); else window.addEventListener('load', finish, {once:true}); } else if (direct) ready(); else document.head.append(tk);
     if (analytics) host.dispatchEvent(new host.Event('genie:analytics'));
   }
