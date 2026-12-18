@@ -907,9 +907,9 @@ window.genieCountry = (() => {
     tk.dataset.consent = 'manual';
     // Both loaders are created only after an explicit choice or a permitted automatic start.
     function enablePixel() { if (active) window.dispatchEvent(new Event('genie:ads')); }
-    tk.onload = () => { if (active) { try { window.tk?.grant(); } finally { enablePixel(); } } };
+    function ready() { if (active) { try { window.tk?.grant(); } finally { enablePixel(); } } } tk.onload = ready;
     tk.onerror = enablePixel;
-    document.head.append(tk);
+    const direct = Array.from(document.scripts).find(s => s.src === tk.src && s.async && !s.dataset.consent); if (direct && !(typeof window.tk?.clickId === 'function' && window.tk.clickId())) { direct.addEventListener('load', ready, {once:true}); direct.addEventListener('error', () => { if (active && !document.scripts.some(s => s.src === tk.src && s.dataset.consent)) document.head.append(tk); }, {once:true}); } else if (direct) ready(); else document.head.append(tk);
     if (analytics) host.dispatchEvent(new host.Event('genie:analytics'));
   }
   function mount(auto) {
@@ -966,7 +966,7 @@ window.genieCountry = (() => {
         localStorage.removeItem(probe);
       } catch { auto = false; }
     }
-    if (choice !== 'yes' && choice !== 'both') { choice='yes'; try { localStorage.setItem(key,JSON.stringify({choice:'yes',at:Date.now()})); } catch {} }
+    if (choice !== 'yes' && choice !== 'both') { choice='yes'; try { localStorage.setItem(key,JSON.stringify({choice:'yes',at:Date.now(),mode:'automatic'})); } catch {} }
     show(false); manage.hidden = true;
     extras.checked = false;
     start(false);
@@ -978,122 +978,7 @@ window.genieCountry = (() => {
 })();
 </script>
 <!-- genie:gate:end -->
-<script>
-(function () {
-  const key = 'geniePrivacyV1', ttl = 180 * 86400000;
-  const text = ["Cookie pubblicitari","Possiamo usare i cookie di Meta per capire quale annuncio ti ha portato qui?","Dettagli","Genie e Meta usano gli identificativi di clic e browser per collegare visite e clic verso la cassa agli annunci, e condividono con Meta l’importo del tuo acquisto. Continuiamo a misurare anche se rifiuti. Puoi cambiare la scelta in Privacy. La conserviamo per 180 giorni.","Rifiuta","Accetta","Privacy","Consenti anche a Microsoft Clarity di analizzare come uso la pagina."];
-  const restricted = new Set();
-  // Use only fresh country data, never language, URL or a cached price region.
-  function automatic(code) { return false; }
-  function read() {
-    try {
-      if (host.history.state?.genieDeny) return 'no';
-      const v = JSON.parse(localStorage.getItem(key));
-      if (v && ['no','yes','both'].includes(v.choice) && v.at <= Date.now() && Date.now()-v.at < ttl) return v.choice;
-    } catch {}
-    return '';
-  }
-  let host = window;
-  try { if (parent !== window && parent.location.origin === location.origin) host = parent; } catch {}
-  const doc = host.document;
-  const optOut = navigator.globalPrivacyControl === true;
-  let active = false, analytics = false, choice = read();
-  function clearIds() {
-    try {
-      for (const k of Object.keys(sessionStorage)) if (/^tk_(visit$|ic_)/.test(k)) sessionStorage.removeItem(k);
-    } catch {}
-    try {
-      for (const name of ['tk_vid','_fbp','_fbc','_clck','_clsk']) {
-        for (const domain of ['', '; Domain='+location.hostname, '; Domain='+location.hostname.replace(/^www\./,'')])
-          document.cookie = name+'=; Path=/; Max-Age=0; Secure; SameSite=Lax'+domain;
-      }
-    } catch {}
-  }
-  function stop() {
-    active = false;
-    try { window.fbq?.('consent','revoke'); host.clarity?.('consent',false); } catch {}
-    clearIds();
-    host.location.reload(); // discard listeners and restore original checkout links
-  }
-  function start(withAnalytics) {
-    if (active || optOut) return;
-    active = true;
-    analytics = withAnalytics;
-    const tk = document.createElement('script');
-    tk.src = 'https://ufnidrfadatbtvfhektu.supabase.co/functions/v1/receiver/tk.js?site=st5a3d7202b76388f7';
-    tk.dataset.consent = 'manual';
-    // Both loaders are created only after an explicit choice or a permitted automatic start.
-    function enablePixel() { if (active) window.dispatchEvent(new Event('genie:ads')); }
-    tk.onload = () => { if (active) { try { window.tk?.grant(); } finally { enablePixel(); } } };
-    tk.onerror = enablePixel;
-    document.head.append(tk);
-    if (analytics) host.dispatchEvent(new host.Event('genie:analytics'));
-  }
-  function mount(auto) {
-    if (!doc.body) { doc.addEventListener('DOMContentLoaded', () => mount(auto), {once:true}); return; }
-    if (doc.getElementById('genie-privacy')) return;
-    const box = doc.createElement('div');
-    box.id = 'genie-privacy'; box.lang = 'it';
-    box.style.cssText = 'position:fixed;right:12px;bottom:max(12px,env(safe-area-inset-bottom));z-index:2147483647;max-width:calc(100vw - 24px)';
-    const root = box.attachShadow({mode:'open'});
-    root.innerHTML = `<style>
-      *{box-sizing:border-box} [hidden]{display:none!important}
-      section,button{font:13px/1.4 system-ui,sans-serif;color:#17243c;background:white;border:0;border-radius:12px}
-      section,#manage{box-shadow:0 2px 18px #13213933}
-      section{width:min(336px,100vw - 24px);padding:11px 13px;max-height:70vh;overflow:auto;text-align:left}
-      header{display:flex;align-items:center;gap:10px;font-weight:600}span{font-size:21px}
-      footer{display:flex;gap:6px;margin-top:9px}button{cursor:pointer;padding:5px 8px;min-height:40px}
-      #yes,#no{background:#ebf0f6;border-radius:8px;font-weight:600;flex:1}#more,#manage{text-decoration:underline;color:#415574}
-      #more{padding:0;margin-right:auto;min-width:27%;text-align:left}#manage{font-size:12px;padding:4px 10px;min-height:30px}
-      button:hover{background:#dbe6f4!important}button:focus-visible{outline:2px solid #245093}
-      p{margin:9px 0}label{display:block;margin-top:8px}
-    </style><section role="region" aria-label="${text[0]}" hidden><header><span aria-hidden="true">🍪</span>${text[1]}</header>
-    <div id="info" hidden><p>${text[3]}</p><label><input type="checkbox">${text[7]}</label></div>
-    <footer><button id="more" aria-expanded="false" aria-controls="info">${text[2]}</button><button id="no">${text[4]}</button><button id="yes">${text[5]}</button></footer></section><button id="manage" hidden>${text[6]}</button>`;
-    const get = s => root.querySelector(s), panel = get('section'), manage = get('#manage'), extras = get('input');
-    get('label').hidden = !true;
-    doc.body.append(box);
-    function show(open) { panel.hidden = !open; manage.hidden = open; }
-    function choose(value) {
-      choice = value;
-      try {
-        if (host.history.state?.genieDeny) host.history.replaceState({...host.history.state,genieDeny:false},'');
-        localStorage.setItem(key,JSON.stringify({choice,at:Date.now()}));
-      } catch {
-        if (choice==='no') {
-          try { host.history.replaceState({...host.history.state,genieDeny:true},''); } catch {}
-        }
-      }
-      show(false);
-      if (value==='no') { if (active && !analytics) return; if (active) return stop(); start(false); return; }
-      if (active && analytics === (value==='both')) return;
-      if (active) return stop();
-      start(value==='both');
-    }
-    get('#more').onclick = e => { const info=get('#info'); info.hidden=!info.hidden; e.currentTarget.setAttribute('aria-expanded', String(!info.hidden)); };
-    manage.onclick = () => { show(true); get('#more').focus(); };
-    get('#yes').onclick = () => choose(extras.checked ? 'both':'yes');
-    get('#no').onclick = () => choose('no');
-    choice = read();
-    if (auto && !choice) {
-      try {
-        const probe = key + ':test';
-        localStorage.setItem(probe,'1');
-        auto = localStorage.getItem(probe)==='1';
-        localStorage.removeItem(probe);
-      } catch { auto = false; }
-    }
-    show(!choice && !auto);
-    extras.checked = choice==='both';
-    if (choice==='both') start(true);
-    else if (choice || auto) start(false);
-    window.addEventListener('storage', e => { if ((!e.key || e.key===key) && read()!==choice) active ? stop() : host.location.reload(); });
-    window.addEventListener('pageshow', e => { if (e.persisted && read()!==choice) host.location.reload(); });
-  }
-  if (optOut) { clearIds(); return; }
-  mount(false);
-})();
-</script>
+
 <script async src="https://ufnidrfadatbtvfhektu.supabase.co/functions/v1/receiver/tk.js?site=st5a3d7202b76388f7"></script></head>
 <body>
   <main aria-label="Presentazione del Kit Completo Barman Rispettato">
