@@ -1040,6 +1040,16 @@ window.genieCountry = (() => {
     if (st && st.site === C.site && st.ts <= now && now - st.ts < SESSION_MS &&
         /^[a-z0-9]{12}$/.test(st.cid) && (st.sig === sig || internal)) {
       cid = st.cid; isNew = false; sig = st.sig;
+      // Só para o checkout da mesma visita; não copie cookies, fbclid ou UTMs da página anterior.
+      if (internal && typeof sig === 'string') {
+        try {
+          var prior = JSON.parse(sig);
+          var ids = [prior.tk_cid, prior.tk_asid, prior.tk_adid];
+          if (ids[0] && ids.every(function (id) { return id === undefined || (typeof id === 'string' && /^\d{1,24}$/.test(id)); })) {
+            P = { tk_cid: ids[0], tk_asid: ids[1], tk_adid: ids[2] };
+          }
+        } catch (_) { /* assinatura inválida: mantenha apenas o sck */ }
+      }
     } else cid = rid(12);
     // A queued beacon is not a receipt. Keep only retry metadata in this tab.
     var acknowledged = !!(C.privacyOrigin && C.privacyOrigin === location.origin && w.fetch && w.setTimeout && evidence && navigator.globalPrivacyControl !== true);
