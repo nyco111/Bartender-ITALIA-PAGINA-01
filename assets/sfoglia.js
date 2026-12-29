@@ -7,13 +7,17 @@
   const turns = lite ? [[0,790],[950,610],[1840,780]] : [[0,790],[860,405],[1180,455],[1580,515],[2100,620],[2830,825]];
 
   function init(book, index) {
+    const sample = book.classList.contains('flipbook--sample');
+    const canPlay = () => !document.hidden && (sample
+      ? reader.open && book.closest('.sample-end')?.dataset.side === '0'
+      : !reader.open);
     const id = Number(book.dataset.book);
     const hero = book.classList.contains('flipbook--hero');
     const count = turns.length;
     const offset = lite ? 0 : index * 4;
     const sources = Array.from({length: 2 * count}, (_, i) =>
       'assets/sfoglia/' + (compact ? 'compact/' : '') + id + '-' + ((i + offset) % (2 * count) + 1) + '.webp');
-    const cover = book.parentElement.querySelector('picture img');
+    const cover = sample ? book.querySelector('img') : book.parentElement.querySelector('picture img');
     const binding = document.createElement('span');
     binding.className = 'binding';
     binding.hidden = true;
@@ -73,7 +77,8 @@
         animations.push(animation);
         return animation;
       };
-      const open = 'translate(' + (hero ? 73 : 45) + '%, -1.8%) scaleY(' + (hero ? 1.07 : 1.15) + ')';
+      const open = sample ? 'translate(50%, -1.8%)'
+        : 'translate(' + (hero ? 73 : 45) + '%, -1.8%) scaleY(' + (hero ? 1.07 : 1.15) + ')';
       binding.hidden = false;
       if (spread) {
         binding.style.transform = open;
@@ -148,7 +153,7 @@
       step = 0;
     }
     async function flip() {
-      if (document.hidden || reader.open || (!binding.hidden && !motion.matches)) return;
+      if (!canPlay() || (!binding.hidden && !motion.matches)) return;
       clearTimeout(timer);
       const token = ++run;
       try {
@@ -158,7 +163,7 @@
         loading = null; // Leave the static artwork intact and allow a retry.
         return;
       }
-      if (run !== token || reader.open) return;
+      if (run !== token || !canPlay()) return;
       if (motion.matches) {
         step = (step + 1) % (count + 1);
         if (step) play(step);
@@ -172,7 +177,7 @@
     }
     function cue() {
       stop();
-      if (!visible || motion.matches || document.hidden || reader.open) return;
+      if ((!sample && !visible) || motion.matches || !canPlay()) return;
       timer = setTimeout(flip, index ? 280 : 720);
     }
     book.disabled = false;
@@ -180,6 +185,15 @@
     book.addEventListener('pointerenter', e => {
       if (e.pointerType === 'mouse' && !motion.matches) flip();
     });
+    // The reader controls the lifetime of its book, including for deep links.
+    if (sample) return {
+      cue, stop,
+      warm() {
+        if (motion.matches || navigator.connection?.saveData || loading) return;
+        loading = prepare();
+        loading.catch(() => { loading = null; }); // A tap retries if preloading failed.
+      }
+    };
     book.addEventListener('keydown', e => { if (e.key === 'Escape') stop(); });
     document.addEventListener('visibilitychange', cue);
     motion.addEventListener('change', cue);
@@ -200,8 +214,6 @@
     near.disconnect();
   }, {rootMargin: '600px 0px'});
   near.observe(document.querySelector('#bonus'));
-
-})();
 
 // Bonus notebooks and full-screen sample reader.
 (() => {
@@ -230,43 +242,17 @@ const gentleMotion = matchMedia('(prefers-reduced-motion: reduce)')
    if(link && index===sources.length && link.href!==checkout.href)link.href=checkout.href
  }
  new MutationObserver(syncCheckout).observe(checkout,{attributes:true,attributeFilter:['href']})
- // Use only thumbnails already loaded by the shelf or mockup.
- // The visible book takes one pass, with no timer, per-frame JS or video.
- function openSampleBook(page){
-   if(gentleMotion.matches||document.hidden)return
-   const bookEl=page.querySelector('.sample-cover')
-   if(!bookEl.firstChild){
-     const loaded=img=>img.complete&&img.naturalWidth>0
-     const thumbs=all('#bonus .book-page').filter(loaded)
-     if(thumbs.length<2)return
-     if(!lite){
-       const extras=all('.flipbook--hero .face:not(.cover) img').filter(loaded)
-       if(extras.length>=2)thumbs.unshift(extras[0],extras[1])
-     }
-     const limit=navigator.deviceMemory<=2||navigator.hardwareConcurrency<=2?2:lite?4:6
-     const count=Math.min(limit,thumbs.length-thumbs.length%2)
-     const art=i=>'url("'+thumbs[i].currentSrc+'")'
-     bookEl.style.setProperty('--last-page',art(count-1))
-     for(let i=0;i<count;i+=2){
-       const leaf=document.createElement('span')
-       leaf.className='sample-turn'
-       if(i)leaf.style.setProperty('--front',art(i-1))
-       leaf.style.setProperty('--reverse',art(i))
-       bookEl.append(leaf)
-     }
-     const wire=document.createElement('span')
-     wire.className='spiral'
-     wire.innerHTML='<i></i>'.repeat(12)
-     bookEl.append(wire)
-     bookEl.addEventListener('animationend',e=>{
-       if(e.target===bookEl)bookEl.classList.remove('flipping')
-     })
-   }
-   bookEl.classList.add('flipping')
- }
- document.addEventListener('visibilitychange',()=>{
-   if(document.hidden)viewer.querySelector('.flipping')?.classList.remove('flipping')
- })
+ // Reuse the main mockup's images, timing and low-memory variant for every guide.
+ const sampleCover=document.createElement('button')
+ sampleCover.type='button'
+ sampleCover.className='flipbook flipbook--sample'
+ sampleCover.dataset.book='0'
+ sampleCover.setAttribute('aria-label','Sfoglia il ricettario dei cocktail')
+ sampleCover.innerHTML='<img class="kit-cover" alt="">'
+ const sampleBook=init(sampleCover,0)
+ const refreshSample=()=>sampleBook.cue()
+ document.addEventListener('visibilitychange',refreshSample)
+ gentleMotion.addEventListener('change',refreshSample)
  function pageAt(i){
    // "Inizio" is a small side preview here. Reuse the first page from the shelf.
    const thumb=index===sources.length&&i===0
@@ -280,8 +266,11 @@ const gentleMotion = matchMedia('(prefers-reduced-motion: reduce)')
    page.className='reader-page'
    if(end){
      page.classList.add('sample-end')
-     page.innerHTML='<div class="sample-summary"><div class="sample-cover"></div><strong>'+prompts[book]+'</strong><p>Il kit include 312 schede in PDF, l’app e le 4 guide complete.</p><a class="sample-checkout">Voglio il kit completo <span aria-hidden="true">→</span></a><small>Pagamento unico · Nessun abbonamento</small></div>'
-
+     page.innerHTML='<div class="sample-summary"><strong>'+prompts[book]+'</strong><p>Il kit include 312 schede in PDF, l’app e le 4 guide complete.</p><a class="sample-checkout">Voglio il kit completo <span aria-hidden="true">→</span></a><small>Pagamento unico · Nessun abbonamento</small></div>'
+     const kit=sampleCover.querySelector('.kit-cover')
+     if(!kit.hasAttribute('src'))kit.src='assets/sfoglia/kit.webp'
+     page.firstElementChild.prepend(sampleCover)
+     sampleBook.warm()
    }else{
      page.draggable=false
      page.decoding='async'
@@ -312,7 +301,9 @@ const gentleMotion = matchMedia('(prefers-reduced-motion: reduce)')
        else link.removeAttribute('href')
      }
    })
-   if(end)openSampleBook(pages.get(n))
+   sampleCover.disabled=!end
+   if(end)sampleBook.cue()
+   else sampleBook.stop()
    label.textContent=end?'Fine dell’anteprima':(index+1)+' / '+n+' · '+name
    forward.firstChild.nodeValue=end?'Inizio':index===n-1?'Vedi il kit':'Avanti'
  }
@@ -348,6 +339,7 @@ const gentleMotion = matchMedia('(prefers-reduced-motion: reduce)')
  function dismiss(){
    if(!dialog.open||closing)return
    closing=true
+   sampleBook.stop()
    drag=null
    launch?.cancel()
    dialog.classList.add('leaving')
@@ -453,3 +445,4 @@ shelfGuides.forEach(g=>{
 window.addEventListener('resize',queueShelf)
 gentleMotion.addEventListener('change',queueShelf)
 })()
+})();

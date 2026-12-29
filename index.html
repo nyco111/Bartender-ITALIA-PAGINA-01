@@ -49,8 +49,8 @@ window.genieCountry = (() => {
   <link rel="alternate" type="text/plain" hreflang="it" href="/testo-pagina-vendita.txt">
   <link rel="icon" type="image/x-icon" sizes="16x16 32x32 48x48" href="/favicon.ico">
   <title>Barman Rispettato — Kit Completo</title>
-  <link rel="stylesheet" href="assets/sfoglia.css?v=3">
-  <script defer src="assets/sfoglia.js?v=3"></script>
+  <link rel="stylesheet" href="assets/sfoglia.css?v=4">
+  <script defer src="assets/sfoglia.js?v=4"></script>
   <style>
     @font-face {
       font-family: Anton;
@@ -1410,6 +1410,35 @@ window.genieCountry = (() => {
         </a>
       </div>
     </section>
+    <!-- Clip the original poster at the foot of each glass and at the counter line. -->
+    <svg width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute">
+      <defs>
+        <clipPath id="glassware" clipPathUnits="objectBoundingBox">
+          <path transform="scale(.0019607843 .0078125) translate(-375 -346)" d="
+            M429 389 Q466 385 504 389 Q512 409 482 417 Q469 420 469 429 L469 453 Q469 463 493 466 Q500 473 467 473 Q435 473 441 467 Q464 464 464 454 L464 428 Q464 420 449 417 Q422 410 429 389Z
+            M500 360 Q540 357 579 360 L548 401 Q542 406 542 427 L542 453 Q542 463 567 466 Q573 473 540 473 Q506 473 513 467 Q537 463 537 454 L537 425 Q537 406 530 400Z
+            M581 365 Q604 362 627 365 L626 470 Q605 474 583 470Z
+            M637 404 Q669 400 701 404 L700 470 Q668 475 639 470Z
+            M715 352 Q738 350 760 352 C777 386 773 403 752 413 Q740 417 740 429 L740 454 Q740 463 763 466 Q770 473 738 473 Q705 473 713 466 Q736 463 736 454 L736 429 Q736 417 723 413 C698 403 699 385 715 352Z
+            M781 350 Q806 346 833 350 Q820 372 833 405 Q839 422 815 436 Q809 441 809 454 Q809 464 831 466 Q837 473 807 473 Q777 473 783 466 Q805 463 805 454 Q805 440 798 436 Q775 423 781 405 Q794 371 781 350Z"/>
+        </clipPath>
+        <clipPath id="cocktails" clipPathUnits="objectBoundingBox">
+          <path transform="scale(.0019607843 .007751938) translate(-375 -944)" d="
+            M468 1071 L464 980 L457 982 Q456 975 464 971 Q454 967 451 957 L461 959 L459 951 L474 956 Q481 948 489 948 L489 964 L499 963 L496 969 L518 973 L517 1071 Q491 1074 468 1071Z
+            M534 950 Q557 948 580 950 Q605 1000 570 1015 Q560 1019 560 1031 L560 1052 Q560 1062 582 1065 Q588 1072 558 1072 Q528 1072 534 1065 Q556 1062 556 1052 L556 1031 Q556 1019 546 1015 Q510 1001 534 950Z
+            M593 999 L625 997 L625 994 L643 997 L657 999 L656 1070 Q625 1074 594 1070Z
+            M653 972 L705 970 A17 18 0 1 1 718 994 L708 997 Q702 1012 695 1016 L693 1024 L693 1052 Q693 1062 718 1065 Q722 1072 691 1072 Q659 1072 666 1065 Q689 1062 689 1052 L689 1024 L686 1016 Q679 1011 674 999 Q653 994 653 972Z
+            M736 960 L800 960 L806 953 A4 4 0 1 1 810 956 L805 960 L813 961 L782 1004 Q777 1013 777 1020 L777 1051 Q777 1061 799 1065 Q805 1072 775 1072 Q743 1072 750 1065 Q773 1061 773 1051 L773 1020 Q773 1011 766 1004Z"/>
+        </clipPath>
+        <clipPath id="conversation" clipPathUnits="objectBoundingBox">
+          <path transform="scale(.0013513514 .005) translate(-267 -1237)" d="
+            M280 1437 C277 1400 269 1346 285 1331 Q299 1319 334 1318 L324 1305 C300 1290 312 1252 342 1247 Q362 1235 380 1249 Q389 1256 384 1272 L390 1284 L388 1290 L394 1301 L391 1309 Q398 1329 392 1331 Q430 1336 437 1365 L441 1394 Q455 1417 454 1437Z
+            M841 1437 L849 1412 Q839 1356 870 1357 Q866 1349 876 1335 L865 1317 Q862 1311 868 1300 Q870 1265 894 1266 Q916 1254 941 1267 Q956 1251 975 1288 Q983 1303 972 1313 L963 1314 Q967 1338 942 1340 L942 1346 Q993 1348 996 1364 Q1001 1377 989 1437Z
+            M453 1304 V1297 Q453 1282 469 1282 H737 Q753 1282 753 1298 V1320 Q753 1335 737 1335 H468 Q453 1335 453 1319 L430 1300Z
+            M565 1360 Q565 1344 581 1344 H808 Q824 1344 824 1360 V1367 L844 1360 L824 1380 Q824 1397 807 1397 H580 Q565 1397 565 1381Z"/>
+        </clipPath>
+      </defs>
+    </svg>
     <section class="bonus-guides" aria-labelledby="bonus-title" id="bonus">
       <h2 class="section-title" id="bonus-title">Acquista oggi e ricevi <span>4 bonus esclusivi</span><small>Apri un quaderno per vedere un’anteprima.</small></h2>
       <button type="button" class="guide guide--1" data-guide="1" aria-haspopup="dialog">

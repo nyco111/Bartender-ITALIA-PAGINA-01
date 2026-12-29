@@ -329,20 +329,44 @@
 }
 .guide--2 .book-front img { width: 130%; left: -23%; }
 .guide--1 .guide-copy strong, .guide--2 .guide-copy strong { font-size: 4.17cqw; }
-/* Reuse just the illustrations in the original bonus artwork. */
+/* Illustration windows in the 1058 x 1468 Italian poster. The SVG outlines
+   follow the objects down to their bases and exclude the printed shelves. */
 .guide-art {
-  width: 51cqw; height: 14.9cqw;
-  display: block; margin: auto auto 0;
+  width: 51cqw;
+  display: block;
+  margin: auto auto 0;
+  background-repeat: no-repeat;
+  background-size: 105.8cqw 146.8cqw;
+  background-position: -37.5cqw var(--art-y);
+  clip-path: var(--art-clip);
+}
+.guide--1 .guide-art {
+  height: 12.8cqw;
+  --art-y: -34.6cqw;
+  --art-clip: url(#glassware);
+}
+.guide--4 .guide-art {
+  height: 12.9cqw;
+  --art-y: -94.4cqw;
+  --art-clip: url(#cocktails);
+}
+.guide--2 .guide-art {
+  height: 14cqw;
+  background-size: 74.06cqw 102.76cqw;
+  background-position: -18.69cqw -86.59cqw;
+  width: 51.8cqw;
+  position: relative;
+  top: .9cqw;
+  --art-clip: url(#conversation);
+}
+.guide--3 .guide-art {
+  height: 14.9cqw;
+  background-size: 106cqw auto;
+  background-position: -38cqw -64.5cqw;
   filter: brightness(1.18) contrast(1.15);
   mix-blend-mode: multiply;
-  background: no-repeat var(--art-x) var(--art-y) / var(--art-width) auto;
-
   mask-image: linear-gradient(to right, transparent, black 8% 92%, transparent);
 }
-.guide--1 { --art-x: -37.6cqw; --art-y: -34.35cqw; --art-width: 106cqw; }
-.guide--3 { --art-x: -38cqw; --art-y: -64.5cqw; --art-width: 106cqw; }
-.guide--4 { --art-x: -37.6cqw; --art-y: -94.5cqw; --art-width: 106cqw; }
-.guide--2 { --art-x: -18.5cqw; --art-y: -86.78cqw; --art-width: 74cqw; }
 /* The dialog stays in the top layer while the backdrop and the pages fade out. */
 html:has(.guide-reader[open]) {
   overflow: hidden;
@@ -591,52 +615,35 @@ html:has(.guide-reader[open]) {
 @media(max-width:760px){.guide-reader .reader-page{--shift:68%}}
 .guide-reader .sample-end{container-type:inline-size;background:radial-gradient(ellipse at top,#fff7eb,#ffdcac);color:#532407;text-align:center;border:2px solid #ffdd9e}
 .sample-summary{display:flex;height:100%;align-items:center;justify-content:center;flex-direction:column;gap:4cqw;padding:4cqw}
-.sample-cover{
-  --front:url('sfoglia/kit.webp');position:relative;flex:none;width:38%;aspect-ratio:500/685;margin-bottom:1.55cqw;
-  transform:rotate(-3deg);background:#271307 var(--front) center/123% 105% no-repeat;
-  border-radius:2% 4% 4% 2%;box-shadow:1px 1px #ffedab,2px 2px #643613,2px 5px 7px #421c044d;
-  pointer-events:none
+/* Keep the reader centered as the same recipe book opens to a full spread. */
+.guide-reader .sample-summary .flipbook--sample {
+  position: relative;
+  flex: none;
+  width: 38%;
+  aspect-ratio: 500 / 685;
+  margin: 0 0 1.55cqw;
+  min-width: 0;
+  min-height: 0;
+  padding: 0;
+  border-radius: 2% 4% 4% 2%;
+  background: transparent;
+  box-shadow: none;
+  display: block;
 }
-.sample-cover .spiral{z-index:10;left:-5%;width:9%;transform:none}
-.sample-cover .spiral i{height:1.65%}
-.sample-turn,.sample-turn::before,.sample-turn::after{position:absolute;inset:0;border-radius:inherit}
-.sample-turn{display:none;transform-origin:0 50%;transform-style:preserve-3d;z-index:7;--turn:cta-cover;--stack:cta-behind}
-.sample-turn:nth-child(2){z-index:6;--turn:cta-leaf;--stack:cta-behind-second}
-.sample-turn:nth-child(3){--turn:cta-last}
-.sample-turn:nth-last-child(2){z-index:4;--stack:none}
-.sample-turn::before,.sample-turn::after{
-  content:"";background:#200601 var(--front) center/100% 100% no-repeat;
-  -webkit-backface-visibility:hidden;backface-visibility:hidden
+.flipbook--sample .kit-cover {
+  position: absolute;
+  width: 123%;
+  height: 105%;
+  left: -11.5%;
+  top: -2.5%;
+  pointer-events: none;
 }
-.sample-turn::after{transform:rotateY(180deg);background-image:var(--reverse);box-shadow:-1px 1px #e4ba7b,-1px 4px 5px #4624053b}
-@media (prefers-reduced-motion:no-preference){
-  .guide-reader.present .sample-end[data-side="0"] .flipping{
-    --cycle:4.4s .4s;--depth:355cqw;
-    background-image:var(--last-page);
-    animation:cta-center var(--cycle)
-  }
-  .guide-reader.present.lite .sample-end[data-side="0"] .flipping{--cycle:3.6s .3s}
-  .guide-reader.present .sample-end[data-side="0"] .flipping .sample-turn{
-    display:block;animation:var(--turn) var(--cycle) ease-in-out,var(--stack) var(--cycle) step-end
-  }
-}
-@keyframes cta-behind{0%,90%,100%{z-index:7}19%{z-index:1}}
-@keyframes cta-behind-second{0%,90%,100%{z-index:6}40%{z-index:2}}
-@keyframes cta-center{
-  0%,100%{transform:translateX(0) rotate(-3deg)}
-  19%,78%{transform:translateX(50%) rotate(0)}
-}
-@keyframes cta-cover{
-  0%,100%{transform:perspective(var(--depth)) rotateY(0)}
-  19%,78%{transform:perspective(var(--depth)) rotateY(-178deg)}
-}
-@keyframes cta-leaf{
-  0%,25%,100%{transform:perspective(var(--depth)) rotateY(0)}
-  40%,78%{transform:perspective(var(--depth)) rotateY(-177deg)}
-}
-@keyframes cta-last{
-  0%,44%,100%{transform:perspective(var(--depth)) rotateY(0)}
-  64%,78%{transform:perspective(var(--depth)) rotateY(-176deg)}
+.flipbook--sample .binding:not([hidden]) + .kit-cover { visibility: hidden; }
+.flipbook--sample .cover img {
+  inset: -2.5% auto auto -17%;
+  width: 126%;
+  height: 105%;
+  clip-path: none;
 }
 .sample-summary strong{font:400 9.3cqw/1.08 Anton,Impact,sans-serif;text-wrap:balance}
 .sample-summary p{font:600 4.9cqw/1.28 DM,Arial;text-wrap:balance;color:#3c2112;margin:0}
@@ -658,22 +665,7 @@ html:has(.guide-reader[open]) {
   .guide-reader .sample-summary p{font:600 calc(var(--paper)*.049)/1.22 DM,Arial}
   .guide-reader .sample-summary small{font:600 calc(var(--paper)*.04)/1.15 DM,Arial}
   .guide-reader .sample-summary .sample-checkout{font-size:calc(var(--paper)*.052);min-height:42px}
-  .guide-reader.present .sample-end[data-side="0"] .flipping{--depth:950px}
 }
-
-/* Keep reverse artwork out of view until its leaf has passed the spine on WebKit. */
-.sample-turn { --reveal: reverse-cover; }
-.sample-turn:nth-child(2) { --reveal: reverse-middle; }
-.sample-turn:nth-child(3) { --reveal: reverse-last; }
-@media (prefers-reduced-motion: no-preference) {
-  .guide-reader.present .sample-end[data-side="0"] .flipping .sample-turn::after {
-    visibility: hidden;
-    animation: var(--reveal) var(--cycle) step-end;
-  }
-}
-@keyframes reverse-cover { 9.5% { visibility: visible; } 89% { visibility: hidden; } }
-@keyframes reverse-middle { 32.5% { visibility: visible; } 89% { visibility: hidden; } }
-@keyframes reverse-last { 54% { visibility: visible; } 89% { visibility: hidden; } }
 
 .bonus-guides.near { --walnut: url("sfoglia/noce.webp"); }
 .bonus-guides.near .guide-art {
