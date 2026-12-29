@@ -356,7 +356,8 @@
   background-position: -18.69cqw -86.59cqw;
   width: 51.8cqw;
   position: relative;
-  top: .9cqw;
+  /* The shelf starts 4.6cqw above the row bottom, including 3cqw of padding. */
+  bottom: 1.6cqw;
   --art-clip: url(#conversation);
 }
 .guide--3 .guide-art {
