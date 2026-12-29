@@ -1,19 +1,18 @@
 (() => {
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   const reader = document.querySelector('.guide-reader');
-  const turns = [[0,790],[860,405],[1180,455],[1580,515],[2100,620],[2830,825]];
-  function progress(t, start, duration) {
-    const x = Math.max(0, Math.min(1, (t - start) / duration));
-    return x * x * (3 - 2 * x);
-  }
+  const lite = navigator.deviceMemory <= 4 || navigator.hardwareConcurrency <= 4 ||
+    navigator.connection?.saveData || /(^|-)2g$/.test(navigator.connection?.effectiveType);
+  const compact = lite || (matchMedia('(max-width: 500px)').matches && devicePixelRatio <= 2);
+  const turns = lite ? [[0,790],[950,610],[1840,780]] : [[0,790],[860,405],[1180,455],[1580,515],[2100,620],[2830,825]];
 
   function init(book, index) {
     const id = Number(book.dataset.book);
     const hero = book.classList.contains('flipbook--hero');
-    const count = 6;
-    const offset = index * 4;
+    const count = turns.length;
+    const offset = lite ? 0 : index * 4;
     const sources = Array.from({length: 2 * count}, (_, i) =>
-      'assets/sfoglia/' + id + '-' + ((i + offset) % (2 * count) + 1) + '.webp');
+      'assets/sfoglia/' + (compact ? 'compact/' : '') + id + '-' + ((i + offset) % (2 * count) + 1) + '.webp');
     const cover = book.parentElement.querySelector('picture img');
     const binding = document.createElement('span');
     binding.className = 'binding';
@@ -21,7 +20,8 @@
     binding.setAttribute('aria-hidden', 'true');
     book.prepend(binding);
     const leaves = [];
-    let frame, timer, loading, visible = false, step = 0, run = 0;
+    let timer, loading, visible = false, step = 0, run = 0;
+    const animations = [];
 
     // The back of one leaf and the front of the next form a spread.
     async function prepare() {
@@ -33,7 +33,11 @@
         img.src = src;
         return img;
       });
-      await Promise.all(pictures.map(img => img.decode()));
+      // Keep network requests concurrent but limit simultaneous image decodes.
+      const batch = lite ? 2 : 4;
+      for (let i = 0; i < pictures.length; i += batch) {
+        await Promise.all(pictures.slice(i, i + batch).map(img => img.decode()));
+      }
       for (let i = 0; i <= count; i++) {
         const leaf = document.createElement('span');
         leaf.className = 'leaf';
@@ -44,6 +48,11 @@
           face.append(pictures[j]);
           leaf.append(face);
         }
+        if (!lite && i < count) {
+          const sheen = document.createElement('span');
+          sheen.className = 'sheen';
+          leaf.append(sheen);
+        }
         leaves.push(leaf);
         binding.append(leaf);
       }
@@ -53,29 +62,88 @@
       binding.append(wire);
     }
 
-    const closeAt = 4510;
-    function pose(t, spread = 0) {
-      // Keep the original printed book concealed until the cover passes vertical.
-      const open = progress(t, 395, 395) * (1 - progress(t, closeAt + 165, 350));
-      const x = hero ? 73 : 45;
-      const height = 1 + (hero ? .07 : .15) * open;
-      binding.style.transform = 'translate(' + (x * open) + '%, ' + (-1.8 * open) + '%) scaleY(' + height + ')';
-      for (let i = 0; i < count; i++) {
-        const turn = spread ? Number(i < spread) : progress(t, ...turns[i]) * (1 - progress(t, closeAt + i * 21, 900));
-        const angle = turn * (177.8 - i * .64);
-        const leaf = leaves[i];
-        if (leaf.angle === angle) continue;
-        leaf.angle = angle;
-        leaf.classList.toggle('turned', angle >= 90);
-        leaf.style.zIndex = angle < 90 ? 20 - i : i + 1;
-        leaf.style.transform = 'perspective(218cqw) rotateY(' + -angle + 'deg)';
-        leaf.style.setProperty('--gloss', Math.sin(turn * Math.PI) * .92);
+    // Drive the page turns on the browser's animation timeline. Stack order
+    // and the visible face only change when a leaf passes the spine.
+    function play(spread = 0) {
+      const closeAt = lite ? 3300 : 4510;
+      const duration = closeAt + 1030;
+      const easing = 'cubic-bezier(.33333,0,.66667,1)';
+      const animate = (el, frames) => {
+        const animation = el.animate(frames, {duration, fill: 'both'});
+        animations.push(animation);
+        return animation;
+      };
+      const open = 'translate(' + (hero ? 73 : 45) + '%, -1.8%) scaleY(' + (hero ? 1.07 : 1.15) + ')';
+      binding.hidden = false;
+      if (spread) {
+        binding.style.transform = open;
+      } else {
+        const move = animate(binding, [
+          {offset: 395 / duration, transform: 'none', easing},
+          {offset: 790 / duration, transform: open},
+          {offset: (closeAt + 165) / duration, transform: open, easing},
+          {offset: (closeAt + 515) / duration, transform: 'none'}
+        ]);
+        move.onfinish = stop;
       }
+      turns.forEach(([start, length], i) => {
+        const leaf = leaves[i];
+        const end = closeAt + i * 21;
+        const front = 'perspective(218cqw) rotateY(0deg)';
+        const back = 'perspective(218cqw) rotateY(' + (-177.8 + i * .64) + 'deg)';
+        if (spread) {
+          const turned = i < spread;
+          leaf.classList.toggle('turned', turned);
+          leaf.style.zIndex = turned ? i + 1 : 20 - i;
+          leaf.style.transform = turned ? back : front;
+          return;
+        }
+        animate(leaf, [
+          {offset: 0, transform: front},
+          {offset: start / duration, transform: front, easing},
+          {offset: (start + length) / duration, transform: back},
+          {offset: end / duration, transform: back, easing},
+          {offset: (end + 900) / duration, transform: front},
+          {offset: 1, transform: front}
+        ]);
+        const switchAt = (key, a, b) => [
+          {offset: 0, [key]: a, easing: 'step-end'},
+          {offset: (start + length / 2) / duration, [key]: b, easing: 'step-end'},
+          {offset: (end + 450) / duration, [key]: a},
+          {offset: 1, [key]: a}
+        ];
+        animate(leaf, switchAt('zIndex', 20 - i, i + 1));
+        animate(leaf.firstElementChild, switchAt('visibility', 'visible', 'hidden'));
+        animate(leaf.children[1], switchAt('visibility', 'hidden', 'visible'));
+        if (!lite) {
+          const sheen = leaf.querySelector('.sheen');
+          animate(sheen, [
+            {offset: start / duration, opacity: 0},
+            {offset: (start + length / 2) / duration, opacity: .9},
+            {offset: (start + length) / duration, opacity: 0},
+            {offset: end / duration, opacity: 0},
+            {offset: (end + 450) / duration, opacity: .9},
+            {offset: (end + 900) / duration, opacity: 0}
+          ]);
+        }
+      });
+    }
+    function clearSpread() {
+      binding.style.transform = '';
+      leaves.forEach(leaf => {
+        leaf.classList.remove('turned');
+        leaf.style.cssText = '';
+      });
     }
     function stop() {
       run++;
       clearTimeout(timer);
-      cancelAnimationFrame(frame);
+      for (const animation of animations) {
+        animation.onfinish = null;
+        animation.cancel();
+      }
+      animations.length = 0;
+      if (step) clearSpread();
       binding.hidden = true;
       step = 0;
     }
@@ -93,19 +161,14 @@
       if (run !== token || reader.open) return;
       if (motion.matches) {
         step = (step + 1) % (count + 1);
-        binding.hidden = !step;
-        if (step) pose(805, step);
+        if (step) play(step);
+        else {
+          binding.hidden = true;
+          clearSpread();
+        }
         return;
       }
-      const start = performance.now();
-      binding.hidden = false;
-      function tick(now) {
-        const t = now - start;
-        if (t >= closeAt + 1030) return stop();
-        pose(t);
-        frame = requestAnimationFrame(tick);
-      }
-      tick(start);
+      play();
     }
     function cue() {
       stop();
@@ -131,6 +194,13 @@
     }, { threshold: [.06, .51] }).observe(book);
   }
   document.querySelectorAll('.flipbook').forEach(init);
+  const near = new IntersectionObserver(([entry]) => {
+    if (!entry.isIntersecting) return;
+    entry.target.classList.add('near');
+    near.disconnect();
+  }, {rootMargin: '600px 0px'});
+  near.observe(document.querySelector('#bonus'));
+
 })();
 
 // Bonus notebooks and full-screen sample reader.
@@ -142,7 +212,7 @@ const shelfGuides = all('#bonus .guide')
 const gentleMotion = matchMedia('(prefers-reduced-motion: reduce)')
 {
  const viewer=dialog.querySelector('.viewer'), label=$('.reader-head span'), forward=$('.forward')
- const lite=navigator.deviceMemory<=4 || navigator.hardwareConcurrency<=4 || !!navigator.connection?.saveData ||
+ const lite=/Android/i.test(navigator.userAgent) || navigator.deviceMemory<=4 || navigator.hardwareConcurrency<=4 || !!navigator.connection?.saveData ||
    (!navigator.deviceMemory&&!navigator.hardwareConcurrency) || !CSS.supports('width','1cqw')
  dialog.classList.toggle('lite',lite)
  let index=0,book=null,sources=[],name='',drag,closing=false,launch
@@ -153,6 +223,13 @@ const gentleMotion = matchMedia('(prefers-reduced-motion: reduce)')
    4: 'Impara a preparare 20 cocktail classici'
  }
  const pages=new Map()
+ const checkout=$('.offer__checkout')
+ // Mirror the live URL, including any campaign parameters added after page load.
+ function syncCheckout(){
+   const link=viewer.querySelector('.sample-checkout')
+   if(link && index===sources.length && link.href!==checkout.href)link.href=checkout.href
+ }
+ new MutationObserver(syncCheckout).observe(checkout,{attributes:true,attributeFilter:['href']})
  // Use only thumbnails already loaded by the shelf or mockup.
  // The visible book takes one pass, with no timer, per-frame JS or video.
  function openSampleBook(page){
@@ -203,8 +280,8 @@ const gentleMotion = matchMedia('(prefers-reduced-motion: reduce)')
    page.className='reader-page'
    if(end){
      page.classList.add('sample-end')
-     page.innerHTML='<div class="sample-summary"><div class="sample-cover"></div><strong>'+prompts[book]+'</strong><p>Il kit include 312 schede in PDF, l’app e le 4 guide complete.</p><button type="button">Voglio il kit completo <span aria-hidden="true">→</span></button><small>Pagamento unico · Nessun abbonamento</small></div>'
-     page.querySelector('button').onclick=()=>dismiss(true)
+     page.innerHTML='<div class="sample-summary"><div class="sample-cover"></div><strong>'+prompts[book]+'</strong><p>Il kit include 312 schede in PDF, l’app e le 4 guide complete.</p><a class="sample-checkout">Voglio il kit completo <span aria-hidden="true">→</span></a><small>Pagamento unico · Nessun abbonamento</small></div>'
+
    }else{
      page.draggable=false
      page.decoding='async'
@@ -229,7 +306,11 @@ const gentleMotion = matchMedia('(prefers-reduced-motion: reduce)')
      const page=pageAt(i)
      page.dataset.side=['0','-1','1'][k]
      page.setAttribute('aria-hidden',String(k!==0))
-     if(i===n)page.querySelector('button').disabled=k!==0
+     if(i===n){
+       const link=page.querySelector('.sample-checkout')
+       if(k===0)syncCheckout()
+       else link.removeAttribute('href')
+     }
    })
    if(end)openSampleBook(pages.get(n))
    label.textContent=end?'Fine dell’anteprima':(index+1)+' / '+n+' · '+name
@@ -249,7 +330,9 @@ const gentleMotion = matchMedia('(prefers-reduced-motion: reduce)')
    if(dialog.open)return
    book=Number(trigger.dataset.guide)
    name=trigger.querySelector('strong').textContent.trim()
-   sources=Array.from({length:6},(_,i)=>'assets/sfoglia/'+book+'-'+(i+1)+'.webp')
+   const compact=navigator.deviceMemory<=4 || navigator.hardwareConcurrency<=4 || navigator.connection?.saveData
+   const folder=compact?'assets/sfoglia/compact/':'assets/sfoglia/'
+   sources=Array.from({length:6},(_,i)=>folder+book+'-'+(i+1)+'.webp')
    index=0
    dialog.dataset.mode='guide'
    dialog.setAttribute('aria-label',name)
@@ -262,7 +345,7 @@ const gentleMotion = matchMedia('(prefers-reduced-motion: reduce)')
    }
    requestAnimationFrame(()=>{if(dialog.open&&!closing)dialog.classList.add('present')})
  }
- function dismiss(offer=false){
+ function dismiss(){
    if(!dialog.open||closing)return
    closing=true
    drag=null
@@ -275,12 +358,6 @@ const gentleMotion = matchMedia('(prefers-reduced-motion: reduce)')
      pages.clear()
      dialog.classList.remove('leaving')
      closing=false
-     if(offer){
-       const action=all('.offer__action').at(-1)
-       action.tabIndex=-1
-       action.focus({preventScroll:true})
-       action.scrollIntoView({behavior:'instant',block:'center'})
-     }
    }
    if(gentleMotion.matches)return finish()
    setTimeout(finish,lite?130:230)
@@ -316,7 +393,7 @@ const gentleMotion = matchMedia('(prefers-reduced-motion: reduce)')
  }
  viewer.addEventListener('pointerdown',e=>{
    drag=null
-   if(closing||!e.isPrimary||e.button||window.visualViewport?.scale>1.01||e.target.closest('button'))return
+   if(closing||!e.isPrimary||e.button||window.visualViewport?.scale>1.01||e.target.closest('button, a'))return
    drag={id:e.pointerId,x:e.clientX,y:e.clientY,side:Number(e.target.closest('.reader-page')?.dataset.side)}
    viewer.setPointerCapture(e.pointerId)
  })

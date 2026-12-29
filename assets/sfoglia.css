@@ -22,7 +22,7 @@
   left: 36.2%; top: 28.2cqw; width: 30.5%; height: 36.9cqw;
   --cover-x: -36.2cqw; --cover-y: -64.7cqw;
 }
-.binding, .leaf, .face, .face::after { position: absolute; inset: 0; }
+.binding, .leaf, .face, .sheen { position: absolute; inset: 0; }
 .binding {
   display: block;
   transform-origin: left center;
@@ -49,13 +49,14 @@
 }
 /* Explicitly hide the far face on WebKit when the leaf crosses 90 degrees. */
 .leaf:not(.turned) .back, .leaf.turned .face:first-child { visibility: hidden; }
-.face::after {
+.sheen {
   content: "";
   box-shadow: inset 1.6cqw 0 1.1cqw -1cqw #000a;
   background: linear-gradient(108deg, #0004, #fff5be66 45%, #41230744 76%, #1b0e0380);
-  opacity: var(--gloss,0);
+  opacity: 0;
+  pointer-events: none;
 }
-.face.back::after { transform: scaleX(-1); }
+
 .flipbook .face img {
   display: block;
   position: absolute;
@@ -102,7 +103,7 @@
 }
 .guide:focus-visible { outline: 3px solid #ac5510; outline-offset: -3px; }
 .bonus-guides {
-  --walnut: url("sfoglia/noce.webp");
+  --walnut: linear-gradient(#88481f, #3c1807);
   position: relative;
   isolation: isolate;
   font-family: DM, Arial, sans-serif;
@@ -334,8 +335,8 @@
   display: block; margin: auto auto 0;
   filter: brightness(1.18) contrast(1.15);
   mix-blend-mode: multiply;
-  background: url("07-guide-bonus.webp") no-repeat var(--art-x) var(--art-y) / var(--art-width) auto;
-  background-image: image-set(url("07-guide-bonus-1058.avif") type("image/avif"), url("07-guide-bonus.webp") type("image/webp"));
+  background: no-repeat var(--art-x) var(--art-y) / var(--art-width) auto;
+
   mask-image: linear-gradient(to right, transparent, black 8% 92%, transparent);
 }
 .guide--1 { --art-x: -37.6cqw; --art-y: -34.35cqw; --art-width: 106cqw; }
@@ -640,8 +641,8 @@ html:has(.guide-reader[open]) {
 .sample-summary strong{font:400 9.3cqw/1.08 Anton,Impact,sans-serif;text-wrap:balance}
 .sample-summary p{font:600 4.9cqw/1.28 DM,Arial;text-wrap:balance;color:#3c2112;margin:0}
 .sample-summary small{font:650 4cqw/1.15 DM,Arial}
-.sample-summary button{background:linear-gradient(#178c3a,#066325);color:white;width:97%;font-size:5.2cqw;padding:0;min-height:max(42px,15cqw);border-radius:50px;box-shadow:0 4px 9px #51240842}
-.sample-summary button:hover{background:#086d2b}
+.sample-summary .sample-checkout{background:linear-gradient(#178c3a,#066325);color:white;width:97%;font-size:5.2cqw;padding:0;min-height:max(42px,15cqw);border-radius:50px;box-shadow:0 4px 9px #51240842}
+.sample-summary .sample-checkout:hover{background:#086d2b}
 .sample-end[aria-hidden=true] *{pointer-events:none}
 .guide-reader.lite{--duration:120ms}
 .guide-reader.lite::before{-webkit-backdrop-filter:none;backdrop-filter:none;background:#211007a6}
@@ -656,7 +657,7 @@ html:has(.guide-reader[open]) {
   .guide-reader .sample-summary strong{font:400 calc(var(--paper)*.09)/1.1 Anton,Impact,sans-serif}
   .guide-reader .sample-summary p{font:600 calc(var(--paper)*.049)/1.22 DM,Arial}
   .guide-reader .sample-summary small{font:600 calc(var(--paper)*.04)/1.15 DM,Arial}
-  .guide-reader .sample-summary button{font-size:calc(var(--paper)*.052);min-height:42px}
+  .guide-reader .sample-summary .sample-checkout{font-size:calc(var(--paper)*.052);min-height:42px}
   .guide-reader.present .sample-end[data-side="0"] .flipping{--depth:950px}
 }
 
@@ -673,3 +674,23 @@ html:has(.guide-reader[open]) {
 @keyframes reverse-cover { 9.5% { visibility: visible; } 89% { visibility: hidden; } }
 @keyframes reverse-middle { 32.5% { visibility: visible; } 89% { visibility: hidden; } }
 @keyframes reverse-last { 54% { visibility: visible; } 89% { visibility: hidden; } }
+
+.bonus-guides.near { --walnut: url("sfoglia/noce.webp"); }
+.bonus-guides.near .guide-art {
+  background-image: url("07-guide-bonus.webp");
+  background-image: image-set(url("07-guide-bonus-800.avif") type("image/avif"), url("07-guide-bonus.webp") type("image/webp"));
+}
+.sample-checkout {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-weight: 800;
+  line-height: 1;
+  text-decoration: none;
+  touch-action: manipulation;
+}
+.sample-checkout:focus-visible { outline: 3px solid #743b13; outline-offset: 3px; }
+
+html:has(.guide-reader[open]) .offer__checkout.in-view,
+html:has(.guide-reader[open]) .offer__checkout.in-view::before { animation-play-state: paused; }
