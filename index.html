@@ -49,8 +49,8 @@ window.genieCountry = (() => {
   <link rel="alternate" type="text/plain" hreflang="it" href="/testo-pagina-vendita.txt">
   <link rel="icon" type="image/x-icon" sizes="16x16 32x32 48x48" href="/favicon.ico">
   <title>Barman Rispettato — Kit Completo</title>
-  <link rel="stylesheet" href="assets/sfoglia.css">
-  <script defer src="assets/sfoglia.js"></script>
+  <link rel="stylesheet" href="assets/sfoglia.css?v=2">
+  <script defer src="assets/sfoglia.js?v=2"></script>
   <style>
     @font-face {
       font-family: Anton;
@@ -622,9 +622,6 @@ window.genieCountry = (() => {
       padding-bottom: clamp(104px, 15vw, 164px);
       background: linear-gradient(transparent, rgb(202 118 45 / .17) 55%, transparent)
         center bottom clamp(12px, 2cqw, 24px) / 100% clamp(36px, 5.5vw, 62px) no-repeat;
-    }
-    .bonus-guides {
-      background: var(--offer-background);
     }
     .offer__checkout {
       display: flex;
@@ -1405,73 +1402,52 @@ window.genieCountry = (() => {
       </div>
     </section>
     <section class="bonus-guides" aria-labelledby="bonus-title" id="bonus">
-      <h2 class="section-title" id="bonus-title">Acquista oggi e ricevi <span class="section-title__accent">4 bonus esclusivi</span></h2>
-      <article class="guide guide--1">
-        <div class="guide-preview">
-          <button type="button" class="flipbook flipbook--guide" data-book="1" aria-label="Sfoglia Il codice della cristalleria" disabled><img class="guide-cover" src="assets/sfoglia/guida-1.webp" loading="lazy" width="480" height="720" alt=""></button>
-          <button class="guide-zoom" type="button" aria-label="Ingrandisci l’anteprima di Il codice della cristalleria" aria-haspopup="dialog" hidden>
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 7 7M6 10h8m-4-4v8"/></svg>
-            Ingrandisci
-          </button>
-        </div>
-        <div class="guide-info">
-          <h3>Il codice della cristalleria</h3>
-          <p>Il bicchiere giusto per ogni cocktail, con consigli su ghiaccio e temperatura.</p>
-          <div class="guide-art" aria-hidden="true"></div>
-        </div>
-      </article>
-      <article class="guide guide--3">
-        <div class="guide-preview">
-          <button type="button" class="flipbook flipbook--guide" data-book="3" aria-label="Sfoglia Operazione senza caos" disabled><img class="guide-cover" src="assets/sfoglia/guida-3.webp" loading="lazy" width="480" height="720" alt=""></button>
-          <button class="guide-zoom" type="button" aria-label="Ingrandisci l’anteprima di Operazione senza caos" aria-haspopup="dialog" hidden>
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 7 7M6 10h8m-4-4v8"/></svg>
-            Ingrandisci
-          </button>
-        </div>
-        <div class="guide-info">
-          <h3>Operazione senza caos</h3>
-          <p>Organizza il turno, calcola i costi e tieni sotto controllo scorte e margini.</p>
-          <div class="guide-art" aria-hidden="true"></div>
-        </div>
-      </article>
-      <article class="guide guide--4">
-        <div class="guide-preview">
-          <button type="button" class="flipbook flipbook--guide" data-book="4" aria-label="Sfoglia I 20 cocktail per iniziare" disabled><img class="guide-cover" src="assets/sfoglia/guida-4.webp" loading="lazy" width="480" height="720" alt=""></button>
-          <button class="guide-zoom" type="button" aria-label="Ingrandisci l’anteprima di I 20 cocktail per iniziare" aria-haspopup="dialog" hidden>
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 7 7M6 10h8m-4-4v8"/></svg>
-            Ingrandisci
-          </button>
-        </div>
-        <div class="guide-info">
-          <h3>I 20 cocktail per iniziare</h3>
-          <p>Impara le tecniche di base e prepara 20 cocktail classici passo dopo passo.</p>
-          <div class="guide-art" aria-hidden="true"></div>
-        </div>
-      </article>
-      <article class="guide guide--2">
-        <div class="guide-preview">
-          <button type="button" class="flipbook flipbook--guide" data-book="2" aria-label="Sfoglia Conversazioni da bartender" disabled><img class="guide-cover" src="assets/sfoglia/guida-2.webp" loading="lazy" width="480" height="720" alt=""></button>
-          <button class="guide-zoom" type="button" aria-label="Ingrandisci l’anteprima di Conversazioni da bartender" aria-haspopup="dialog" hidden>
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 7 7M6 10h8m-4-4v8"/></svg>
-            Ingrandisci
-          </button>
-        </div>
-        <div class="guide-info">
-          <h3>Conversazioni da bartender</h3>
-          <p>Fai le domande giuste, consiglia un cocktail e conferma l’ordine.</p>
-          <div class="guide-art" role="img" aria-label="Il bartender chiede «Ti va un Daiquiri?». La cliente risponde «Sì, perfetto!»."></div>
-        </div>
-      </article>
+      <h2 class="section-title" id="bonus-title">Acquista oggi e ricevi <span>4 bonus esclusivi</span><small>Apri un quaderno per vedere un’anteprima.</small></h2>
+      <button type="button" class="guide guide--1" data-guide="1" aria-haspopup="dialog">
+        <span class="notebook" aria-hidden="true">
+          <img class="book-page" src="assets/sfoglia/mini-1.webp" loading="lazy" alt="">
+          <span class="book-front"><img src="assets/sfoglia/guida-1.webp" loading="lazy" alt=""></span>
+          <span class="spiral"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+        </span>
+        <span class="guide-copy">
+          <strong>Il codice della cristalleria</strong>Il bicchiere giusto per ogni cocktail, con consigli su ghiaccio e temperatura.
+          <span class="guide-art" aria-hidden="true"></span>
+        </span>
+      </button>
+      <button type="button" class="guide guide--3" data-guide="3" aria-haspopup="dialog">
+        <span class="notebook" aria-hidden="true">
+          <img class="book-page" src="assets/sfoglia/mini-3.webp" loading="lazy" alt="">
+          <span class="book-front"><img src="assets/sfoglia/guida-3.webp" loading="lazy" alt=""></span>
+          <span class="spiral"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+        </span>
+        <span class="guide-copy">
+          <strong>Operazione senza caos</strong>Organizza il turno, calcola i costi e tieni sotto controllo scorte e margini.
+          <span class="guide-art" aria-hidden="true"></span>
+        </span>
+      </button>
+      <button type="button" class="guide guide--4" data-guide="4" aria-haspopup="dialog">
+        <span class="notebook" aria-hidden="true">
+          <img class="book-page" src="assets/sfoglia/mini-4.webp" loading="lazy" alt="">
+          <span class="book-front"><img src="assets/sfoglia/guida-4.webp" loading="lazy" alt=""></span>
+          <span class="spiral"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+        </span>
+        <span class="guide-copy">
+          <strong>I 20 cocktail per iniziare</strong>Impara le tecniche di base e prepara 20 cocktail classici passo dopo passo.
+          <span class="guide-art" aria-hidden="true"></span>
+        </span>
+      </button>
+      <button type="button" class="guide guide--2" data-guide="2" aria-haspopup="dialog">
+        <span class="notebook" aria-hidden="true">
+          <img class="book-page" src="assets/sfoglia/mini-2.webp" loading="lazy" alt="">
+          <span class="book-front"><img src="assets/sfoglia/guida-2.webp" loading="lazy" alt=""></span>
+          <span class="spiral"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+        </span>
+        <span class="guide-copy">
+          <strong>Conversazioni da bartender</strong>Fai le domande giuste, consiglia un cocktail e conferma l’ordine.
+          <span class="guide-art" aria-hidden="true"></span>
+        </span>
+      </button>
     </section>
-    <dialog class="guide-reader" aria-labelledby="sample-title">
-      <header><h2 id="sample-title"></h2><button type="button" aria-label="Chiudi">×</button></header>
-      <img alt="">
-      <footer>
-        <button type="button" aria-label="Pagina precedente">‹</button>
-        <span aria-live="polite"></span>
-        <button type="button" aria-label="Pagina successiva">›</button>
-      </footer>
-    </dialog>
     <section class="recap art-titled" aria-labelledby="recap-title">
       <picture>
         <source type="image/avif" sizes="min(100vw, 1058px)" srcset="assets/10-riepilogo-480.avif 480w, assets/10-riepilogo-800.avif 800w, assets/10-riepilogo-1058.avif 1058w">
@@ -1809,5 +1785,16 @@ window.genieCountry = (() => {
       window.setInterval(updateDate, 60_000);
     })();
   </script>
+<dialog class="guide-reader" aria-label="Anteprima della guida">
+  <div class="reader-head">
+    <span aria-live="polite" aria-atomic="true"></span>
+    <button class="close" type="button" autofocus><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 5L19 19M5 19L19 5"/></svg>Chiudi</button>
+  </div>
+  <section class="viewer" aria-label="Pagine della guida" aria-roledescription="carosello"></section>
+  <div class="reader-tools">
+    <button type="button" class="back"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M15 4L7 12L15 20"/></svg>Indietro</button>
+    <button type="button" class="forward">Avanti<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 4L17 12L9 20"/></svg></button>
+  </div>
+</dialog>
 </body>
 </html>
