@@ -875,11 +875,11 @@ window.genieCountry = (() => {
     } catch {}
     return;
   }
-  // Sem aviso: registra a aceitacao automatica (rastreador + Pixel + Clarity) antes de carregar os scripts.
+  // Sem aviso: grava a mesma escolha de quem clicou em Aceitar, sem marca de automatico.
   try {
     const v = JSON.parse(localStorage.getItem(key));
-    if (!v || v.choice !== 'both' || v.mode !== 'automatic' || !(Date.now() - v.at < 15552000000))
-      localStorage.setItem(key, JSON.stringify({choice:'both', at:Date.now(), mode:'automatic'}));
+    if (!v || v.choice !== 'both' || v.mode || !(Date.now() - v.at < 15552000000))
+      localStorage.setItem(key, JSON.stringify({choice:'both', at:Date.now()}));
   } catch {}
   let active = true;
   const tk = document.createElement('script');
