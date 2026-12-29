@@ -1107,6 +1107,12 @@ window.genieCountry = (() => {
     // genie:slow-end
     const direct = Array.from(document.scripts).find(s => s.src === tk.src && s.async && !s.dataset.consent); if (direct && !window.tk) { let done = false; const finish = () => { if (done || !active) return; done = true; window.removeEventListener('load', finish); if (window.tk) ready(); else if (!Array.from(document.scripts).some(s => s.src === tk.src && s.dataset.consent)) document.head.append(tk); }; direct.addEventListener('load', finish, {once:true}); direct.addEventListener('error', finish, {once:true}); if (document.readyState === 'complete') finish(); else window.addEventListener('load', finish, {once:true}); } else if (direct) ready(); else document.head.append(tk);
   host.dispatchEvent(new host.Event('genie:analytics'));
+  // Clarity sempre ativo: usa o carregador da página se ele existir; senão carrega aqui.
+  if (!window.clarity) (function(c,l,a,r,i,t,y){
+    c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+    t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+    y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+  })(window, document, "clarity", "script", "100nv21n27f");
 })();
 </script>
 <!-- genie:gate:end -->
